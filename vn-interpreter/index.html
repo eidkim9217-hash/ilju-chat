@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f3f5f9">
-<title>하노이 국제학교 한↔베 통역 — 입학처·학부모 소통</title>
-<meta name="description" content="하노이 국제학교 입학처(Admissions)·한국인 학부모 연락(Korean Liaison) 담당을 위한 한국어↔베트남어 실시간 통역 보조. 음성 받아쓰기, 무료 번역, 국제학교 용어집, 숫자·날짜·금액 강조, 회의록 저장. 설치 없이 브라우저에서 바로 열립니다.">
+<title>국제학교 한↔영 실시간 통역 — Admission & Korean Liaison</title>
+<meta name="description" content="국제학교 입학처(Admissions)·한국인 학부모 연락(Korean Liaison) 담당을 위한 한국어↔English 실시간 통역 보조. 음성 받아쓰기, 무료 번역, 국제학교 용어집, 숫자·날짜·금액·시간 강조, 회의록 저장. 설치 없이 브라우저에서 바로 열립니다.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="하노이 국제학교 한↔베 통역">
-<meta property="og:title" content="하노이 국제학교 한↔베 통역 — 입학처·학부모 소통">
-<meta property="og:description" content="Admission and Liaison Korean 현장용 한↔베 실시간 통역 보조. 용어집·자주 쓰는 문구·숫자 강조·회의록 저장. 설치 없이 링크로 바로 열림.">
+<meta property="og:site_name" content="국제학교 한↔영 실시간 통역">
+<meta property="og:title" content="국제학교 한↔영 실시간 통역 — Admission & Korean Liaison">
+<meta property="og:description" content="Admission & Korean Liaison 현장용 한↔영 실시간 통역 보조. 용어집·자주 쓰는 문구·숫자 강조·회의록 저장. 설치 없이 링크로 바로 열림.">
 <meta property="og:url" content="https://eidkim9217-hash.github.io/ilju-chat/vn-interpreter/">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMwYjE2MjInLz48cmVjdCB4PScyNScgeT0nMTInIHdpZHRoPScxNCcgaGVpZ2h0PScyNScgcng9JzcnIGZpbGw9JyNmZGUwNDcnLz48cGF0aCBkPSdNMTcgMzFhMTUgMTUgMCAwIDAgMzAgMCcgZmlsbD0nbm9uZScgc3Ryb2tlPScjZmRlMDQ3JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxwYXRoIGQ9J00zMiA0NnY4TTIzIDU0aDE4JyBzdHJva2U9JyNmZGUwNDcnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PC9zdmc+">
 <style>
@@ -22,7 +22,7 @@ html{-webkit-text-size-adjust:100%}
   --fs:1;
   --bg:#f3f5f9; --surface:#ffffff; --surface-2:#edf1f7; --line:#d5dee9; --line-strong:#b6c3d4;
   --ink:#0b1622; --ink-2:#3b4a5c; --muted:#66768a;
-  --kr:#1d4ed8; --kr-soft:#e6eefe; --vi:#b42318; --vi-soft:#fdebe9;
+  --kr:#1d4ed8; --kr-soft:#e6eefe; --en:#b42318; --en-soft:#fdebe9;
   --hl-bg:#fde047; --hl-ink:#3a2a00;
   --term:#6d28d9; --term-soft:#f1eafe;
   --ok:#157f3c; --warn:#a16207; --err:#c81e1e;
@@ -33,7 +33,7 @@ html{-webkit-text-size-adjust:100%}
 :root[data-theme="dark"]{
   --bg:#0c1117; --surface:#141b24; --surface-2:#1c2531; --line:#293544; --line-strong:#3a4a5d;
   --ink:#eef3f9; --ink-2:#b4c0ce; --muted:#8a98aa;
-  --kr:#8db1ff; --kr-soft:#18284a; --vi:#ff9d93; --vi-soft:#3a1b18;
+  --kr:#8db1ff; --kr-soft:#18284a; --en:#ff9d93; --en-soft:#3a1b18;
   --hl-bg:#7a5b00; --hl-ink:#fff1b8;
   --term:#cab1ff; --term-soft:#281f3d;
   --ok:#4ade80; --warn:#fbbf24; --err:#f87171;
@@ -65,10 +65,10 @@ h2,h3,p{margin:0}
 .dside{flex:1 1 0;min-width:0;padding:10px 6px;font-size:calc(16px * var(--fs));font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .darrow{flex:0 0 auto;padding:0 6px;font-size:18px;font-weight:800;color:var(--muted)}
 .dswap{flex:0 0 auto;align-self:stretch;display:grid;place-items:center;padding:0 10px;border-left:1px solid var(--line);font-size:17px;font-weight:800;color:var(--ink-2);background:var(--surface-2)}
-body[data-dir="ko-vi"] .dsrc{background:var(--kr-soft);color:var(--kr)}
-body[data-dir="ko-vi"] .ddst{background:var(--vi-soft);color:var(--vi)}
-body[data-dir="vi-ko"] .dsrc{background:var(--vi-soft);color:var(--vi)}
-body[data-dir="vi-ko"] .ddst{background:var(--kr-soft);color:var(--kr)}
+body[data-dir="ko-en"] .dsrc{background:var(--kr-soft);color:var(--kr)}
+body[data-dir="ko-en"] .ddst{background:var(--en-soft);color:var(--en)}
+body[data-dir="en-ko"] .dsrc{background:var(--en-soft);color:var(--en)}
+body[data-dir="en-ko"] .ddst{background:var(--kr-soft);color:var(--kr)}
 .dirhint{max-width:760px;margin:5px auto 0;font-size:12px;color:var(--muted);text-align:center}
 
 /* ---------- 레이아웃 ---------- */
@@ -99,12 +99,12 @@ body[data-dir="vi-ko"] .ddst{background:var(--kr-soft);color:var(--kr)}
 .empty{padding:34px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line-strong);border-radius:var(--radius);line-height:1.65;font-size:14px}
 .card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line-strong);border-radius:var(--radius);padding:9px 12px 10px;box-shadow:var(--shadow)}
 .card.kr{border-left-color:var(--kr)}
-.card.vi{border-left-color:var(--vi)}
+.card.en{border-left-color:var(--en)}
 .card.pinned{outline:2px solid var(--hl-bg);outline-offset:0}
 .card-head{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
 .lang{font-weight:800;font-size:12px}
 .card.kr .lang{color:var(--kr)}
-.card.vi .lang{color:var(--vi)}
+.card.en .lang{color:var(--en)}
 .card-tools{margin-left:auto;display:flex;gap:4px}
 .ibtn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:3px 7px;font-size:12px;font-weight:600;color:var(--ink-2)}
 .src{margin:7px 0 3px;font-size:calc(16px * var(--fs));line-height:1.5;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
@@ -122,7 +122,7 @@ body[data-dir="vi-ko"] .ddst{background:var(--kr-soft);color:var(--kr)}
 /* ---------- 입력·마이크 ---------- */
 .composer{position:sticky;bottom:0;z-index:18;display:flex;align-items:center;gap:8px;margin-top:12px;padding:8px 0 4px;background:var(--bg)}
 .mic{flex:0 0 auto;width:60px;height:60px;border-radius:50%;border:0;background:var(--kr);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow)}
-body[data-dir="vi-ko"] .mic{background:var(--vi)}
+body[data-dir="en-ko"] .mic{background:var(--en)}
 .mic.on{background:var(--err);animation:pulse 1.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,30,30,.45)}70%{box-shadow:0 0 0 14px rgba(200,30,30,0)}100%{box-shadow:0 0 0 0 rgba(200,30,30,0)}}
 .tinput{flex:1;min-width:0;height:46px;border:1px solid var(--line-strong);border-radius:12px;padding:0 12px;background:var(--surface);font-size:16px}
@@ -154,8 +154,8 @@ body[data-dir="vi-ko"] .mic{background:var(--vi)}
 .gitem{border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--surface)}
 .g-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .g-ko{font-size:14px;font-weight:800;color:var(--ink)}
-.g-en{font-size:11.5px;font-weight:800;color:var(--term);background:var(--term-soft);border-radius:6px;padding:1px 6px}
-.g-vi{font-size:15px;font-weight:700;color:var(--vi);margin-top:1px;overflow-wrap:anywhere}
+.g-abbr{font-size:11.5px;font-weight:800;color:var(--term);background:var(--term-soft);border-radius:6px;padding:1px 6px}
+.g-en{font-size:15px;font-weight:700;color:var(--en);margin-top:1px;overflow-wrap:anywhere}
 .g-note{font-size:11.5px;color:var(--muted);margin-top:2px}
 .g-del{float:right;border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:0 6px;font-size:12px;color:var(--muted)}
 .addbox{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
@@ -169,12 +169,12 @@ body[data-dir="vi-ko"] .mic{background:var(--vi)}
 .qbtn{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 8px;display:flex;flex-direction:column;gap:2px}
 .qbtn .qcat{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
 .qbtn .qko{font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.35}
-.qbtn .qvi{font-size:11.5px;color:var(--vi);line-height:1.35;overflow-wrap:anywhere}
+.qbtn .qen{font-size:11.5px;color:var(--en);line-height:1.35;overflow-wrap:anywhere}
 .slist{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:44vh;overflow:auto}
 .sitem{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 9px;display:block}
 .sitem .ssit{font-size:10.5px;font-weight:800;color:var(--warn)}
 .sitem .sko{font-size:13px;font-weight:700;color:var(--ink);line-height:1.4}
-.sitem .svi{font-size:12.5px;color:var(--vi);line-height:1.4;overflow-wrap:anywhere}
+.sitem .sen{font-size:12.5px;color:var(--en);line-height:1.4;overflow-wrap:anywhere}
 .fold{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
 .fold summary{font-size:12.5px;font-weight:800;cursor:pointer;color:var(--ink-2);padding:3px 0}
 .fold ol,.fold ul{margin:4px 0 4px;padding-left:18px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
@@ -243,14 +243,14 @@ body[data-dir="vi-ko"] .mic{background:var(--vi)}
 }
 </style>
 </head>
-<body data-dir="ko-vi" data-tab="interp">
+<body data-dir="ko-en" data-tab="interp">
 <header class="topbar">
   <div class="logo" aria-hidden="true">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg>
   </div>
   <div class="brand">
-    <b>하노이 국제학교 통역</b>
-    <small>입학처 Admissions · 한국인 학부모 연락 Korean Liaison</small>
+    <b>국제학교 한↔영 통역</b>
+    <small>Admission &amp; Korean Liaison · 입학처 · 한국인 학부모 연락</small>
   </div>
   <div class="top-actions">
     <span id="modeBadge" class="badge">무료 모드</span>
@@ -263,10 +263,10 @@ body[data-dir="vi-ko"] .mic{background:var(--vi)}
   <button id="dirToggle" class="dirtoggle" type="button" aria-label="언어 방향 바꾸기">
     <span class="dside dsrc" id="dirSrc">🇰🇷 한국어</span>
     <span class="darrow" aria-hidden="true">→</span>
-    <span class="dside ddst" id="dirDst">🇻🇳 Tiếng Việt</span>
+    <span class="dside ddst" id="dirDst">🇺🇸 English</span>
     <span class="dswap" aria-hidden="true">⇄</span>
   </button>
-  <p id="dirHint" class="dirhint">한국어로 말하거나 입력하면 베트남어로 번역합니다.</p>
+  <p id="dirHint" class="dirhint">한국어로 말하거나 입력하면 영어로 번역합니다.</p>
 </div>
 
 <div class="app">
@@ -282,7 +282,7 @@ body[data-dir="vi-ko"] .mic{background:var(--vi)}
 
     <div id="introCard" class="intro">
       <ol>
-        <li>위의 언어 방향(한국어 → 베트남어)을 먼저 확인합니다.</li>
+        <li>위의 언어 방향(한국어 → 영어)을 먼저 확인합니다.</li>
         <li>아래 마이크를 누르고 말하거나, 입력창에 직접 입력한 뒤 <b>번역</b>을 누릅니다.</li>
         <li>용어집·자주 쓰는 문구는 노트북에서는 오른쪽, 폰에서는 아래 탭에서 꺼내 씁니다.</li>
       </ol>
@@ -312,19 +312,19 @@ body[data-dir="vi-ko"] .mic{background:var(--vi)}
     </div>
 
     <section id="panel-glossary" class="panel active" data-panel="glossary">
-      <h2 class="ph">국제학교 한↔베 용어집</h2>
-      <p class="psub">입학·학비 / 학사·수업 / 생활·안전 / 행정·비자 — 영문 약어(TRC, PTC, ECA, WIDA, MAP)와 함께 찾습니다.</p>
-      <input id="gSearch" class="search" type="search" placeholder="검색: TRC, 환불, WIDA, học phí…" autocomplete="off">
+      <h2 class="ph">국제학교 한↔영 용어집</h2>
+      <p class="psub">입학·학비 / 학사·수업 / 생활·안전 / 행정·비자 — 한국어와 English, 영문 약어(TRC, PTC, ECA, WIDA, MAP)를 함께 찾습니다.</p>
+      <input id="gSearch" class="search" type="search" placeholder="검색: TRC, 환불, WIDA, tuition…" autocomplete="off">
       <div id="gCats" class="chips"></div>
       <div id="gList" class="glist"></div>
       <div class="addbox">
         <h3 class="sh">고유명사·용어 직접 추가</h3>
         <div class="row2">
           <input id="cKo" placeholder="한국어 (예: 김민수 입학처장)" autocomplete="off">
-          <input id="cVi" placeholder="베트남어/영어 (예: Mr. Kim, Trưởng phòng tuyển sinh)" autocomplete="off">
+          <input id="cEn" placeholder="English (예: Mr. Kim, Director of Admissions)" autocomplete="off">
         </div>
         <div class="row2">
-          <input id="cEn" placeholder="영문 약어 (선택)" autocomplete="off">
+          <input id="cAbbr" placeholder="영문 약어·다른 표현 (선택)" autocomplete="off">
           <input id="cNote" placeholder="메모 (선택)" autocomplete="off">
         </div>
         <button id="addTermBtn" class="btn primary" type="button">+ 내 용어집에 저장</button>
@@ -444,230 +444,238 @@ body[data-dir="vi-ko"] .mic{background:var(--vi)}
 (function(){
 'use strict';
 
-/* ================= 데이터: 국제학교 한↔베 용어집 =================
-   [한국어, Tiếng Việt, 영문/약어, 분류, 메모] — ChatGPT 초안 + Claude 교차검증 반영 + 직무 특화 보강 */
+/* ================= 데이터: 국제학교 한↔영 용어집 =================
+   [한국어, English, 영문 약어/다른 표현, 분류, 메모] — Admission & Korean Liaison 직무 특화 */
 var GLOSSARY = [
-/* A. 입학·학비 (admission) */
-["입학 문의","hỏi thông tin tuyển sinh","Admission Inquiry","admission","tuyển sinh = 입학 모집 맥락"],
-["지원 / 원서","hồ sơ đăng ký dự tuyển","Application","admission","hồ sơ = 서류 세트"],
-["원서 접수","nộp hồ sơ đăng ký","Application Submission","admission","접수 완료 확인 필요"],
-["학교 투어","tham quan trường","Campus Tour","admission",""],
-["입학 설명회","buổi giới thiệu tuyển sinh","Open House / Info Session","admission",""],
-["입학 평가","bài kiểm tra đầu vào","Placement Test","admission","현장 구어는 kiểm tra"],
-["WIDA 평가","bài đánh giá WIDA","WIDA","admission","영어 수준 평가"],
-["MAP 평가","bài đánh giá MAP","MAP","admission","학업 성장 평가"],
-["체험 수업","ngày học thử","Trial Day","admission",""],
-["입학 사정","xét tuyển","Admission Review","admission","서류·평가 종합 심사"],
-["합격 통지","thư mời nhập học","Offer Letter","admission",""],
-["입학 허가서","thư xác nhận nhập học","Admission Letter","admission","비자 서류에도 사용"],
-["대기자 명단","danh sách chờ","Waitlist","admission","waiting list도 현장에서 씀"],
-["입학금","lệ phí nhập học","Enrollment Fee","admission","học phí(등록금)와 구분"],
-["등록비","phí ghi danh","Registration Fee","admission",""],
-["원서 전형료","lệ phí xét tuyển","Application Fee","admission","환불 불가인 경우 많음"],
-["등록금 / 학비","học phí","Tuition Fee","admission","VND 금액 확인"],
-["학기별 납부","đóng theo học kỳ","Semester Payment","admission","đóng = 납부"],
-["납부 기한","hạn nộp phí","Payment Deadline","admission","날짜 재확인"],
-["계좌이체","chuyển khoản ngân hàng","Bank Transfer","admission","입금자명 확인"],
-["카드 수수료","phí thanh toán thẻ","Card Fee","admission",""],
-["납부 영수증","biên lai thanh toán","Receipt","admission","hóa đơn(세금계산서)과 구분"],
-["세금계산서","hóa đơn VAT","VAT Invoice","admission",""],
-["보증금 / 예치금","tiền đặt cọc / phí giữ chỗ","Deposit","admission","환불 조건 확인"],
-["예약금","phí giữ chỗ","Reservation Deposit","admission","자리 확보금"],
-["환불 규정","chính sách hoàn phí","Refund Policy","admission","hoàn tiền도 통용"],
-["환불 신청","yêu cầu hoàn phí","Refund Request","admission","서면 신청 권장"],
-["분할 납부","thanh toán chia đợt","Installment Payment","admission","학교 승인 필요"],
-["장학금","học bổng","Scholarship","admission","감면과 구분"],
-["형제 할인","ưu đãi dành cho anh chị em","Sibling Discount","admission",""],
-["조기등록 할인","ưu đãi đăng ký sớm","Early-bird Discount","admission","기간 한정"],
-["재학증명서","giấy xác nhận đang học","Enrollment Certificate","admission","비자·은행용"],
-["재등록","đăng ký nhập học lại","Re-enrollment","admission","다음 학년 등록"],
-["학비 인상","điều chỉnh học phí","Tuition Increase","admission","공식 문서 완곡어"],
-["환율","tỷ giá hối đoái","Exchange Rate","admission","VND/USD 혼동 주의"],
-["이전 학교 성적증명서","bảng điểm trường trước","Transcript","admission","입학 서류"],
-["예방접종 기록","hồ sơ tiêm chủng","Vaccination Record","admission","입학 서류"],
-["건강 확인서","phiếu thông tin sức khỏe","Medical Form","admission","입학 서류"],
-["전학 서류","giấy chuyển trường","Transfer Certificate","admission","전학 시"],
-["학부모 포털","cổng thông tin phụ huynh","Parent Portal","admission","온라인 안내"],
-["국제학교","trường quốc tế","International School","admission",""],
-
-/* B. 학사·수업 (academic) */
-["교육과정","chương trình học","Curriculum","academic","IB/AP 등 포함"],
-["학사일정","lịch năm học","Academic Calendar","academic","휴일·방학 확인"],
-["학기","học kỳ","Semester / Term","academic","kỳ 1, kỳ 2"],
-["학년","khối lớp","Grade Level","academic","khối 10"],
-["반","lớp","Class","academic","lớp 10A"],
-["반 배정","xếp lớp","Class Placement","academic","수준별 배정 가능"],
-["시간표","thời khóa biểu","Timetable","academic","북부 표준"],
-["교시","tiết học","Period","academic","tiết 3"],
-["담임교사","giáo viên chủ nhiệm","Homeroom Teacher","academic","GVCN 약어 가능"],
-["교과담당","giáo viên bộ môn","Subject Teacher","academic","과목별 교사"],
-["성적표","bảng điểm","Report Card","academic","학기 성적"],
-["생활기록부","học bạ","School Record","academic","한국 생활기록부와 1:1 대응은 아님"],
-["성적 상담회","buổi trao đổi về bảng điểm","Report Card Conference","academic",""],
-["중간고사","kiểm tra giữa kỳ","Midterm Exam","academic","thi보다 kiểm tra"],
-["기말고사","kiểm tra cuối kỳ","Final Exam","academic","학기말 평가"],
-["수행평가","đánh giá quá trình","Continuous Assessment","academic","과제·발표 포함"],
-["과제","bài tập","Assignment / Homework","academic","숙제"],
-["출석","điểm danh / chuyên cần","Attendance","academic","điểm danh=출석 체크, chuyên cần=출석률"],
-["지각","đi học muộn","Tardy / Late","academic","muộn = 북부 표준"],
-["조퇴","về sớm","Early Leave","academic","사전 허가"],
-["결석","nghỉ học","Absence","academic","lý do nghỉ học = 결석 사유"],
-["병결 통보","thông báo nghỉ ốm","Sick Leave Notification","academic",""],
-["보충수업","lớp phụ đạo","Remedial Class","academic",""],
-["학부모 상담","buổi trao đổi với phụ huynh","Parent Meeting","academic","PTC 포함"],
-["학부모-교사 면담","họp phụ huynh với giáo viên","PTC (Parent-Teacher Conference)","academic",""],
-["방과후 활동","hoạt động ngoại khóa sau giờ học","ECA / ASA","academic","약어 병기"],
-["현장학습","chuyến học tập thực tế","Field Trip","academic","dã ngoại보다 공식적"],
-["방학","kỳ nghỉ","School Break","academic","hè/đông 등"],
-["개학","khai giảng / bắt đầu năm học","School Opening","academic","행사와 시작 구분"],
-["오리엔테이션","buổi định hướng","Orientation","academic","입학 전 안내"],
-["IB PYP","Chương trình Tiểu học IB","IB PYP","academic","Primary Years Programme"],
-["IB MYP","Chương trình Trung học cơ sở IB","IB MYP","academic","Middle Years Programme"],
-["IB DP","Chương trình Tú tài Quốc tế","IB DP","academic","현장은 영문 약어 사용"],
-["AP","chương trình AP","AP","academic","Advanced Placement"],
-["IGCSE","chương trình IGCSE","IGCSE","academic","Cambridge 계열"],
-["케임브리지","Cambridge","Cambridge","academic",""],
-["학점","tín chỉ","Credit","academic","고등 과정"],
-["진로 상담","tư vấn hướng nghiệp","Career Counseling","academic","진학 포함"],
-["대학 입시 원서","hồ sơ ứng tuyển đại học","University Application","academic",""],
-
-/* C. 생활·안전·보건 (life) */
-["통학버스","xe đưa đón học sinh","School Bus","life","공식 표현"],
-["스쿨버스 노선","tuyến xe đưa đón","School Bus Route","life","노선번호 확인"],
-["등교","đến trường","Arrival","life",""],
-["하교","giờ tan học","Dismissal","life","하교 픽업"],
-["승하차 장소","điểm đón/trả học sinh","Pick-up / Drop-off Point","life","장소 재확인"],
-["조기 하교","ra về sớm","Early Dismissal","life","허가 필요"],
-["픽업 위임","ủy quyền đón học sinh","Pick-up Authorization","life","신분증 확인"],
-["급식","bữa ăn tại trường","School Meal","life","점심 포함"],
-["식당 / 카페테리아","căng tin","Cafeteria","life","북부 공식 표기는 căng tin"],
-["식단표","thực đơn","Menu","life","주간 식단"],
-["알레르기","dị ứng","Allergy","life","음식·약물"],
-["음식 알레르기","dị ứng thực phẩm","Food Allergy","life","보건실 공유"],
-["보건실 / 양호실","phòng y tế","Nurse’s Office","life","y tế = 의료"],
-["간호사","y tá trường học","School Nurse","life",""],
-["투약","cho uống thuốc","Medication","life","학부모 동의 필요"],
-["응급처치","sơ cứu","First Aid","life",""],
-["보호자 연락처","số liên hệ của người giám hộ","Guardian Contact","life","최신화 필요"],
-["비상 연락","liên hệ khẩn cấp","Emergency Contact","life",""],
-["교복","đồng phục","Uniform","life","사이즈 확인"],
-["복장 규정","quy định trang phục","Dress Code","life",""],
-["실내화","dép đi trong nhà","Indoor Shoes","life","학교별 용어"],
-["체험학습","hoạt động trải nghiệm","Experiential Learning","life","현장학습과 유사"],
-["학교 폭력","bạo lực học đường","School Violence","life","민감 표현"],
-["또래 괴롭힘","bắt nạt","Bullying","life","민감 표현, 완곡하게"],
-["상담실","phòng tư vấn học đường","Counseling Office","life","정서 지원"],
-["안전 교육","giáo dục an toàn","Safety Education","life","버스·화재 등"],
-["사고 보고서","báo cáo sự cố","Incident Report","life","부상 포함"],
-["출입증","thẻ ra vào","Access Pass","life","방문객용"],
-["방문객 등록","đăng ký khách thăm","Visitor Registration","life","보안 데스크"],
-
-/* D. 행정·비자 (admin) */
-["비자","thị thực / visa","Visa","admin","문서는 thị thực, 구어는 visa"],
-["임시거주증","thẻ tạm trú","TRC (Temporary Residence Card)","admin",""],
-["비자 연장","gia hạn thị thực","Visa Extension","admin","만료 전"],
-["비자 만료","hết hạn thị thực","Visa Expiry","admin","날짜 확인"],
-["체류 기간","thời hạn lưu trú","Stay Duration","admin","여권 스탬프 확인"],
-["노동허가증","giấy phép lao động","Work Permit","admin","학부모 서류 맥락"],
-["여권","hộ chiếu","Passport","admin","유효기간 확인"],
-["초청장","thư mời","Invitation Letter","admin","비자용"],
-["학생 재학증명서","giấy xác nhận học sinh đang theo học","Student Enrollment Letter","admin","긴 공식 표현"],
-["학생증","thẻ học sinh","Student ID","admin","발급 안내"],
-["보험","bảo hiểm","Insurance","admin","종류 확인"],
-["건강보험","bảo hiểm y tế","Health Insurance","admin","민간보험과 구분"],
-["법정 대리인","người đại diện theo pháp luật","Legal Representative","admin","공식 서류"],
-["현지 후견인","người giám hộ tại Việt Nam","Local Guardian","admin","부모 부재 시"],
-["주소 등록","đăng ký địa chỉ cư trú","Address Registration","admin","거주지 등록"],
-["전입신고","khai báo tạm trú","Temporary Residence Declaration","admin","베트남 체류 신고"],
-["공증","công chứng","Notarization","admin","원본 확인"],
-["번역 공증","công chứng bản dịch","Notarized Translation","admin","서류 제출용"],
-["아포스티유","chứng nhận Apostille","Apostille","admin","베트남 적용 여부는 기관 확인"],
-["세금 코드","mã số thuế","Tax Code","admin","개인/법인"],
-["은행 계좌","tài khoản ngân hàng","Bank Account","admin","환불 계좌"],
-["행정실","văn phòng hành chính","Administration Office","admin",""],
-["입학처","phòng tuyển sinh","Admissions Office","admin","학교별 공식 부서명 확인"],
-["연락 담당자","nhân viên liên lạc","Korean Liaison / Liaison Officer","admin",""],
-["통역 요청","yêu cầu phiên dịch","Interpretation Request","admin","구두/회의"],
-["학부모 민원·건의","phản ánh và góp ý của phụ huynh","Parent Feedback / Complaint","admin","완곡하게 전달"],
-["교장","hiệu trưởng","Principal","admin",""],
-["부교장","phó hiệu trưởng","Vice Principal","admin",""],
-["학부모","phụ huynh","Parent","admin","quý phụ huynh로 호칭"]
+["입학 문의","Admission Inquiry","","admission","입학처 첫 문의 · 이메일 제목에도 사용"],
+["지원 / 원서","Application","Application Form","admission","원서 한 부 = one application"],
+["원서 접수","Application Submission","Submit Application","admission","접수 확인 이메일 확인"],
+["학교 투어","Campus Tour","","admission",""],
+["입학 설명회","Open House","Information Session","admission",""],
+["입학 평가","Placement Test","Entrance Assessment","admission","구어로는 entrance test"],
+["WIDA 평가","WIDA Assessment","WIDA","admission","영어 수준 평가"],
+["MAP 평가","MAP Test","MAP","admission","학업 성장 평가"],
+["체험 수업","Trial Day","Shadow Day","admission",""],
+["입학 사정","Admission Review","","admission","서류·평가 종합 심사"],
+["합격 통지","Offer Letter","Acceptance Letter","admission",""],
+["입학 허가서","Admission Letter","","admission","비자 서류에도 사용"],
+["대기자 명단","Waitlist","Waiting List","admission",""],
+["입학금","Enrollment Fee","","admission","Tuition(등록금)와 구분"],
+["등록비","Registration Fee","","admission",""],
+["원서 전형료","Application Fee","","admission","환불 불가인 경우 많음"],
+["등록금 / 학비","Tuition Fee","Tuition","admission","USD·VND·KRW 금액 확인"],
+["학기별 납부","Semester Payment","Per-Semester Payment","admission",""],
+["납부 기한","Payment Deadline","Due Date","admission","날짜 재확인"],
+["계좌이체","Bank Transfer","Wire Transfer","admission","입금자명(sender name) 확인"],
+["카드 수수료","Card Fee","Card Processing Fee","admission",""],
+["납부 영수증","Receipt","Payment Receipt","admission","VAT Invoice(세금계산서)와 구분"],
+["세금계산서","VAT Invoice","Tax Invoice","admission",""],
+["보증금 / 예치금","Deposit","Enrollment Deposit","admission","환불 조건 확인"],
+["예약금","Reservation Deposit","Seat Deposit","admission","자리 확보금"],
+["환불 규정","Refund Policy","","admission",""],
+["환불 신청","Refund Request","","admission","서면(in writing) 신청 권장"],
+["분할 납부","Installment Payment","Payment Plan","admission","학교 승인 필요"],
+["장학금","Scholarship","","admission","감면(tuition discount)과 구분"],
+["형제 할인","Sibling Discount","","admission",""],
+["조기등록 할인","Early-Bird Discount","Early Enrollment Discount","admission","기간 한정"],
+["재학증명서","Enrollment Certificate","Proof of Enrollment","admission","비자·은행용"],
+["재등록","Re-enrollment","Re-registration","admission","다음 학년 등록"],
+["학비 인상","Tuition Increase","Tuition Adjustment","admission","공식 문서 완곡어"],
+["환율","Exchange Rate","","admission","USD·VND·KRW 혼동 주의"],
+["이전 학교 성적증명서","Transcript","School Transcript","admission","입학 서류"],
+["예방접종 기록","Vaccination Record","Immunization Record","admission","입학 서류"],
+["건강 확인서","Medical Form","Health Form","admission","입학 서류"],
+["전학 서류","Transfer Certificate","Transfer Form","admission","전학 시"],
+["학부모 포털","Parent Portal","","admission","온라인 안내"],
+["국제학교","International School","","admission",""],
+["신입생","New Student","Incoming Student","admission",""],
+["전학","Transfer","Transfer Student","admission","전학생 = transfer student"],
+["교육과정","Curriculum","","academic","IB/AP 등 포함"],
+["학사일정","Academic Calendar","School Calendar","academic","휴일·방학 확인"],
+["학기","Semester","Term","academic","Semester 1 / Semester 2 또는 Term 1"],
+["학년","Grade Level","Grade","academic","Grade 10 = 10학년 (영국식 Year 11)"],
+["반","Class","Homeroom","academic","Class 10A = 10A반"],
+["반 배정","Class Placement","Section Placement","academic","수준별 배정 가능"],
+["시간표","Timetable","Schedule","academic","미국식은 schedule"],
+["교시","Period","","academic","3rd period = 3교시"],
+["담임교사","Homeroom Teacher","Advisory Teacher","academic","국제학교는 advisory teacher도 씀"],
+["교과담당","Subject Teacher","","academic","과목별 교사"],
+["성적표","Report Card","Report","academic","학기 성적"],
+["생활기록부","School Record","Student Records","academic","한국 생활기록부와 1:1 대응은 아님"],
+["성적 상담회","Report Card Conference","Parent-Teacher Conference","academic",""],
+["중간고사","Midterm Exam","Midterms","academic",""],
+["기말고사","Final Exam","Finals","academic","학기말 평가"],
+["수행평가","Continuous Assessment","Coursework","academic","과제·발표 포함"],
+["과제","Homework","Assignment","academic",""],
+["출석","Attendance","","academic","attendance record = 출석부"],
+["지각","Tardy","Late Arrival","academic","미국식 tardy · 영국식 late"],
+["조퇴","Early Leave","Early Dismissal","academic","사전 허가 필요"],
+["결석","Absence","","academic","excused absence = 인정 결석"],
+["병결 통보","Sick Leave Notification","Absence Note","academic","아침 이메일로 통보"],
+["보충수업","Remedial Class","Extra Help Session","academic",""],
+["학부모 상담","Parent Meeting","Parent Conference","academic","PTC 포함"],
+["학부모-교사 면담","Parent-Teacher Conference","PTC","academic","약어 PTC를 현장에서 자주 씀"],
+["방과후 활동","After-School Activity","ECA / ASA","academic","ECA = Extracurricular Activity · ASA = After-School Activity"],
+["현장학습","Field Trip","","academic",""],
+["방학","School Break","Vacation","academic","winter break / summer break"],
+["개학","First Day of School","School Opening","academic","첫 등교일"],
+["오리엔테이션","Orientation","","academic","입학 전 안내"],
+["IB PYP","IB PYP","Primary Years Programme","academic","IB 초등 과정"],
+["IB MYP","IB MYP","Middle Years Programme","academic","IB 중등 과정"],
+["IB DP","IB DP","Diploma Programme","academic","IB 고등 과정"],
+["AP","AP","Advanced Placement","academic",""],
+["IGCSE","IGCSE","Cambridge IGCSE","academic","Cambridge 계열"],
+["케임브리지","Cambridge","","academic",""],
+["학점","Credit","","academic","고등 과정"],
+["진로 상담","Career Counseling","College Counseling","academic","진학 포함"],
+["대학 입시 원서","University Application","College Application","academic",""],
+["교사","Teacher","Faculty Member","academic","호칭: Mr./Ms. + 성"],
+["재학생","Current Student","Enrolled Student","academic",""],
+["학부모 총회","Parent Association Meeting","PA Meeting","academic",""],
+["통학버스","School Bus","","life",""],
+["스쿨버스 노선","School Bus Route","","life","노선번호 확인"],
+["등교","Arrival","Drop-off","life","아침 등교"],
+["하교","Dismissal","Pick-up","life","하교 픽업"],
+["승하차 장소","Pick-up / Drop-off Point","","life","장소 재확인"],
+["조기 하교","Early Dismissal","Early Pick-up","life","허가 필요"],
+["픽업 위임","Pick-up Authorization","Authorized Pick-up","life","신분증 확인"],
+["급식","School Lunch","School Meal","life","점심 포함"],
+["식당 / 카페테리아","Cafeteria","","life",""],
+["식단표","Menu","Lunch Menu","life","주간 식단"],
+["알레르기","Allergy","","life","음식·약물"],
+["음식 알레르기","Food Allergy","","life","보건실 공유"],
+["보건실 / 양호실","Nurse's Office","Health Office","life",""],
+["간호사","School Nurse","","life",""],
+["투약","Medication","Medication Administration","life","학부모 동의 필요"],
+["응급처치","First Aid","","life",""],
+["보호자 연락처","Guardian Contact","Guardian Contact Information","life","최신화 필요"],
+["비상 연락","Emergency Contact","","life",""],
+["교복","Uniform","School Uniform","life","사이즈 확인"],
+["복장 규정","Dress Code","","life",""],
+["실내화","Indoor Shoes","Indoor Footwear","life","학교별 용어"],
+["체험학습","Experiential Learning","","life","현장학습과 유사"],
+["학교 폭력","School Violence","","life","민감 표현"],
+["또래 괴롭힘","Bullying","","life","민감 표현, 완곡하게 전달"],
+["상담실","Counseling Office","Student Support Office","life","정서 지원"],
+["안전 교육","Safety Education","Safety Drill","life","버스·화재 등"],
+["사고 보고서","Incident Report","","life","부상 포함"],
+["출입증","Access Pass","Visitor Badge","life","방문객용"],
+["방문객 등록","Visitor Registration","Sign-in","life","보안 데스크"],
+["등하교 시간","School Hours","Drop-off and Pick-up Times","life",""],
+["방과후 돌봄","After-School Care","Extended Day Program","life",""],
+["비자","Visa","","admin",""],
+["임시거주증","Temporary Residence Card","TRC","admin","하노이 체류 자격 카드"],
+["비자 연장","Visa Extension","","admin","만료 전"],
+["비자 만료","Visa Expiry","Visa Expiration","admin","날짜 확인"],
+["체류 기간","Stay Duration","Length of Stay","admin","여권 스탬프 확인"],
+["노동허가증","Work Permit","","admin","학부모 서류 맥락"],
+["여권","Passport","","admin","유효기간 확인"],
+["초청장","Invitation Letter","","admin","비자용"],
+["학생 재학증명서","Student Enrollment Letter","Proof of Enrollment","admin","긴 공식 표현"],
+["학생증","Student ID","Student ID Card","admin","발급 안내"],
+["보험","Insurance","","admin","종류 확인"],
+["건강보험","Health Insurance","","admin","민간보험과 구분"],
+["법정 대리인","Legal Guardian","Legal Representative","admin","공식 서류"],
+["현지 후견인","Local Guardian","","admin","부모 부재 시"],
+["주소 등록","Address Registration","","admin","거주지 등록"],
+["전입신고","Temporary Residence Declaration","Residence Registration","admin","하노이 체류지 신고"],
+["공증","Notarization","Notarized","admin","원본 확인"],
+["번역 공증","Notarized Translation","","admin","서류 제출용"],
+["아포스티유","Apostille","","admin","적용 여부는 기관 확인"],
+["세금 코드","Tax Code","Tax ID","admin","개인/법인"],
+["은행 계좌","Bank Account","","admin","환불 계좌"],
+["행정실","Administration Office","Front Office","admin",""],
+["입학처","Admissions Office","Admissions","admin","학교별 공식 부서명 확인"],
+["연락 담당자","Korean Liaison","Liaison Officer","admin","한국인 학부모 연락 담당"],
+["통역 요청","Interpretation Request","","admin","구두/회의"],
+["학부모 민원·건의","Parent Feedback / Complaint","Parent Concern","admin","완곡하게 전달"],
+["교장","Principal","Head of School","admin","국제학교는 Head of School도 씀"],
+["부교장","Vice Principal","Assistant Principal","admin",""],
+["학부모","Parent","Guardian","admin","호칭: Mr./Ms. + 성"],
+["입학처장","Director of Admissions","Head of Admissions","admin",""],
+["입학 담당자","Admissions Officer","Admissions Coordinator","admin",""],
+["등록 담당자","Registrar","Registration Officer","admin",""],
+["교무실","Faculty Office","Staff Room","admin",""],
+["학부모 동의서","Parent Consent Form","Permission Slip","admin","현장학습·투약 등"]
 ];
 
-/* 자주 쓰는 통역 표현 16 — Gemini 안 + Claude 교정 */
+/* 자주 쓰는 통역 표현 18 — 입학처·학비·학사·방과후·상담 */
 var QUICK = [
-["통역 조율","잠시만요, 다시 말씀해 주세요.","Xin vui lòng nhắc lại giúp tôi."],
-["통역 조율","조금만 천천히 말씀해 주세요.","Xin vui lòng nói chậm lại một chút ạ."],
-["통역 조율","제가 통역해 드리겠습니다.","Tôi sẽ phiên dịch giúp anh/chị."],
-["통역 조율","발언이 정확히 전달되었는지 확인하겠습니다.","Tôi xin phép xác nhận lại nội dung vừa trao đổi."],
-["입학처","원서 접수 절차를 안내해 드리겠습니다.","Tôi xin hướng dẫn quy trình nộp hồ sơ nhập học."],
-["입학처","학교 투어를 예약하고 싶습니다.","Tôi muốn đặt lịch tham quan trường (Campus Tour)."],
-["입학처","입학 평가(WIDA/MAP) 일정을 안내드립니다.","Xin thông báo lịch kiểm tra đầu vào (WIDA/MAP)."],
-["입학처","필요 서류(성적표, 예방접종 기록)를 제출해 주세요.","Vui lòng nộp bảng điểm và hồ sơ tiêm chủng."],
-["학비·행정","등록금 납부 기한과 환불 규정을 확인해 주세요.","Xin kiểm tra hạn nộp học phí và chính sách hoàn phí."],
-["학비·행정","비자 및 거주증(TRC) 발급용 서류가 필요합니다.","Tôi cần giấy tờ hỗ trợ làm thẻ tạm trú (TRC)."],
-["학사·생활","아이 컨디션 난조로 오늘 결석합니다.","Cháu hôm nay không khỏe nên xin phép nghỉ học."],
-["학사·생활","오늘 하교 시 픽업 담당자를 변경합니다.","Tôi xin phép thay đổi người đón cháu chiều nay."],
-["학사·생활","아이의 식품 알레르기 정보를 전달합니다.","Tôi xin thông báo thông tin dị ứng thực phẩm của cháu."],
-["학사·생활","스쿨버스 탑승 위치와 시간을 확인하고 싶습니다.","Tôi muốn kiểm tra lại điểm đón và giờ xe buýt đưa đón học sinh."],
-["방과후·상담","방과 후 활동(ECA/ASA) 신청은 언제까지인가요?","Hạn đăng ký hoạt động ngoại khóa sau giờ học (ECA/ASA) là khi nào?"],
-["방과후·상담","담임 선생님과의 학부모 면담(PTC)을 요청합니다.","Tôi muốn yêu cầu buổi họp phụ huynh với giáo viên chủ nhiệm (PTC)."]
+["통역 조율","잠시만요, 다시 말씀해 주세요.","Sorry, could you say that again, please?"],
+["통역 조율","조금만 천천히 말씀해 주세요.","Could you speak a little more slowly, please?"],
+["통역 조율","제가 통역해 드리겠습니다.","I'll interpret for you."],
+["통역 조율","방금 하신 말씀을 확인하겠습니다.","Let me just confirm what you said."],
+["통역 조율","한 번에 한 문장씩 말씀해 주시면 정확히 통역하겠습니다.","If you speak one sentence at a time, I can interpret more accurately."],
+["입학처","원서 접수 절차를 안내해 드리겠습니다.","I'll walk you through the application process."],
+["입학처","학교 투어를 예약하고 싶습니다.","I'd like to book a campus tour."],
+["입학처","입학 평가(WIDA/MAP) 일정을 안내드리겠습니다.","I'll share the schedule for the placement assessments (WIDA/MAP)."],
+["입학처","필요 서류(성적표, 예방접종 기록)를 제출해 주세요.","Please submit the required documents — the transcript and vaccination record."],
+["입학처","합격 통지서와 등록금 납부 안내를 이메일로 보내드렸습니다.","We've emailed you the offer letter and tuition payment details."],
+["학비·행정","등록금 납부 기한과 환불 규정을 확인해 주세요.","Please check the tuition payment deadline and refund policy."],
+["학비·행정","비자 및 거주증(TRC) 발급용 서류가 필요합니다.","I need the documents for the visa and temporary residence card (TRC) application."],
+["학사·생활","아이 컨디션 난조로 오늘 결석합니다.","My child is unwell today, so they will be absent."],
+["학사·생활","오늘 하교 시 픽업 담당자를 변경합니다.","We'd like to change the person picking up our child this afternoon."],
+["학사·생활","아이의 식품 알레르기 정보를 전달합니다.","I'd like to let you know about my child's food allergies."],
+["학사·생활","스쿨버스 탑승 위치와 시간을 확인하고 싶습니다.","I'd like to confirm the school bus stop and time."],
+["방과후·상담","방과 후 활동(ECA/ASA) 신청은 언제까지인가요?","When is the deadline to sign up for after-school activities (ECA/ASA)?"],
+["방과후·상담","담임 선생님과의 학부모 면담(PTC)을 요청합니다.","I'd like to request a parent-teacher conference (PTC) with the homeroom teacher."]
 ];
 
-/* 학부모 상담·회의 빈출 문장 31 — ChatGPT 초안 + Claude 보충 */
+/* 학부모 상담·회의 빈출 문장 31 */
 var SENTENCES = [
-["인사","안녕하세요. 오늘 면담에 참석해 주셔서 감사합니다.","Xin chào quý phụ huynh. Cảm ơn anh chị đã tham dự buổi trao đổi hôm nay."],
-["자기소개","저는 오늘 한국어와 베트남어 통역을 맡은 담당자입니다.","Tôi là người phụ trách phiên dịch tiếng Hàn và tiếng Việt hôm nay."],
-["통역 시작","선생님 말씀을 먼저 듣고, 제가 순서대로 통역하겠습니다.","Tôi sẽ nghe ý kiến của thầy/cô trước, sau đó phiên dịch lần lượt."],
-["발화 요청","한 번에 한 문장씩 말씀해 주시면 정확히 통역하겠습니다.","Xin anh chị và thầy/cô nói từng câu một để tôi phiên dịch chính xác."],
-["담임 소개","이분은 학생의 담임 선생님입니다.","Đây là giáo viên chủ nhiệm của em."],
-["목적 안내","오늘은 학생의 학교생활과 학업 상황을 함께 확인하겠습니다.","Hôm nay chúng ta sẽ cùng trao đổi về tình hình học tập và sinh hoạt của em tại trường."],
-["칭찬","학생은 수업 태도가 좋고 친구들과도 잘 지냅니다.","Em có thái độ học tập tốt và hòa đồng với các bạn."],
-["참여도","수업 중 발표와 참여가 점점 좋아지고 있습니다.","Mức độ phát biểu và tham gia trong giờ học của em đang tiến bộ dần."],
-["성적 설명","이번 성적표는 학업 성취도와 과제 수행을 함께 반영했습니다.","Bảng điểm lần này phản ánh cả kết quả học tập và việc hoàn thành bài tập của em."],
-["출석","최근 결석과 지각 기록을 함께 확인하겠습니다.","Chúng ta sẽ cùng kiểm tra lại số buổi nghỉ học và đi học muộn gần đây."],
-["과제","과제 제출 기한을 지키는 것이 중요합니다.","Việc nộp bài tập đúng hạn là rất quan trọng."],
-["주의","다만 수업 집중도가 떨어지는 시간이 있어 지도가 필요합니다.","Tuy nhiên, có một số thời điểm em chưa thật sự tập trung trong giờ học nên cần được hỗ trợ thêm."],
-["완곡 표현","학교에서는 이 부분을 개선할 수 있도록 함께 도와드리고 싶습니다.","Nhà trường mong muốn phối hợp để hỗ trợ em cải thiện điểm này."],
-["행동 문제","친구와의 갈등이 있었고, 현재 선생님이 상황을 확인하고 있습니다.","Đã có mâu thuẫn giữa em và bạn, hiện thầy/cô đang xác minh tình hình."],
-["보건","보건실 방문 기록이 있어 학부모님께 공유드립니다.","Nhà trường xin chia sẻ với quý phụ huynh về việc em đã đến phòng y tế."],
-["급식","알레르기 정보가 있으면 반드시 학교에 알려 주셔야 합니다.","Nếu em có thông tin dị ứng, anh chị vui lòng thông báo cho nhà trường."],
-["버스","스쿨버스 승하차 장소와 시간을 다시 확인하겠습니다.","Tôi xin xác nhận lại điểm đón/trả và thời gian xe đưa đón học sinh."],
-["입학평가","입학 평가는 학생의 현재 수준을 확인하기 위한 절차입니다.","Bài kiểm tra đầu vào nhằm xác định trình độ hiện tại của em."],
-["서류","추가로 제출하실 서류는 이전 학교 성적증명서와 예방접종 기록입니다.","Hồ sơ cần bổ sung gồm bảng điểm trường trước và hồ sơ tiêm chủng."],
-["학비","등록금 납부 기한과 환불 규정을 다시 안내드리겠습니다.","Tôi xin thông tin lại về hạn thanh toán học phí và chính sách hoàn phí."],
-["질문 유도","궁금하신 점이 있으시면 편하게 말씀해 주세요.","Nếu anh chị có câu hỏi, xin cứ trao đổi thoải mái."],
-["재확인","제가 이해한 내용이 맞는지 다시 확인하겠습니다.","Tôi xin phép xác nhận lại xem mình đã hiểu đúng chưa."],
-["일정","다음 상담은 다음 주 수요일 오후 2시에 가능합니다.","Buổi trao đổi tiếp theo có thể vào 14 giờ thứ Tư tuần sau."],
-["오리엔테이션","입학 전 오리엔테이션에서 등교 절차를 안내드립니다.","Trong buổi định hướng trước khi nhập học, nhà trường sẽ hướng dẫn quy trình đến trường."],
-["ECA","방과후 활동 신청 기간은 이번 주 금요일까지입니다.","Thời hạn đăng ký hoạt động ngoại khóa sau giờ học là đến thứ Sáu tuần này."],
-["PTC","학부모-교사 면담 예약은 온라인으로 하실 수 있습니다.","Anh chị có thể đặt lịch họp phụ huynh với giáo viên trực tuyến."],
-["통역 정정","방금 통역한 표현을 더 정확히 정정하겠습니다.","Tôi xin chỉnh lại phần vừa phiên dịch cho chính xác hơn."],
-["민원 접수","말씀해 주신 내용은 담당 부서에 전달하겠습니다.","Tôi sẽ chuyển ý kiến của anh chị đến bộ phận phụ trách."],
-["정중한 거절","학교 정책상 어려운 점을 정중히 말씀드리겠습니다.","Rất tiếc, theo quy định của nhà trường thì việc này chưa thể thực hiện được ạ."],
-["마무리","오늘 논의한 내용은 학교에서 기록하고 후속 안내를 드리겠습니다.","Nội dung trao đổi hôm nay sẽ được nhà trường ghi nhận và thông tin tiếp theo."],
-["인사","참석해 주셔서 감사합니다. 안전하게 돌아가십시오.","Cảm ơn anh chị đã tham dự. Chúc anh chị về nhà an toàn."]
+["인사","안녕하세요. 오늘 면담에 참석해 주셔서 감사합니다.","Hello, and thank you for coming in for today's meeting."],
+["자기소개","저는 오늘 한국어와 영어 통역을 맡은 담당자입니다.","I'll be interpreting between Korean and English for today's meeting."],
+["통역 시작","선생님 말씀을 먼저 듣고, 제가 순서대로 통역하겠습니다.","I'll listen to the teacher first and then interpret in order."],
+["발화 요청","한 번에 한 문장씩 말씀해 주시면 정확히 통역하겠습니다.","If you can speak one sentence at a time, I'll be able to interpret accurately."],
+["담임 소개","이분은 학생의 담임 선생님입니다.","This is your child's homeroom teacher."],
+["목적 안내","오늘은 학생의 학교생활과 학업 상황을 함께 확인하겠습니다.","Today we'll go over your child's school life and academic progress together."],
+["칭찬","학생은 수업 태도가 좋고 친구들과도 잘 지냅니다.","Your child has a great attitude in class and gets along well with classmates."],
+["참여도","수업 중 발표와 참여가 점점 좋아지고 있습니다.","Their participation and contributions in class are improving steadily."],
+["성적 설명","이번 성적표는 학업 성취도와 과제 수행을 함께 반영했습니다.","This report card reflects both academic achievement and completed assignments."],
+["출석","최근 결석과 지각 기록을 함께 확인하겠습니다.","Let's review the recent absences and tardies together."],
+["과제","과제 제출 기한을 지키는 것이 중요합니다.","Submitting homework on time is important."],
+["주의","다만 수업 집중도가 떨어지는 시간이 있어 지도가 필요합니다.","However, there are times when your child has trouble focusing in class, so some support is needed."],
+["완곡 표현","학교에서는 이 부분을 개선할 수 있도록 함께 도와드리고 싶습니다.","The school would like to work with you to help improve this."],
+["행동 문제","친구와의 갈등이 있었고, 현재 선생님이 상황을 확인하고 있습니다.","There was a conflict with a classmate, and the teacher is looking into the situation."],
+["보건","보건실 방문 기록이 있어 학부모님께 공유드립니다.","I'd like to share with you that your child visited the nurse's office."],
+["급식","알레르기 정보가 있으면 반드시 학교에 알려 주셔야 합니다.","If your child has any allergies, please be sure to inform the school."],
+["버스","스쿨버스 승하차 장소와 시간을 다시 확인하겠습니다.","Let's confirm the school bus pick-up and drop-off point and time again."],
+["입학평가","입학 평가는 학생의 현재 수준을 확인하기 위한 절차입니다.","The placement test is designed to assess your child's current level."],
+["서류","추가로 제출하실 서류는 이전 학교 성적증명서와 예방접종 기록입니다.","The additional documents needed are the transcript from the previous school and the vaccination record."],
+["학비","등록금 납부 기한과 환불 규정을 다시 안내드리겠습니다.","I'll go over the tuition payment deadline and refund policy again."],
+["질문 유도","궁금하신 점이 있으시면 편하게 말씀해 주세요.","Please feel free to ask if you have any questions."],
+["재확인","제가 이해한 내용이 맞는지 다시 확인하겠습니다.","Let me just confirm that I understood you correctly."],
+["일정","다음 상담은 다음 주 수요일 오후 2시에 가능합니다.","The next meeting can be scheduled for Wednesday next week at 2:00 PM."],
+["오리엔테이션","입학 전 오리엔테이션에서 등교 절차를 안내드립니다.","We'll explain the arrival procedures at the orientation before school starts."],
+["ECA","방과후 활동 신청 기간은 이번 주 금요일까지입니다.","The sign-up period for after-school activities ends this Friday."],
+["PTC","학부모-교사 면담 예약은 온라인으로 하실 수 있습니다.","You can book a parent-teacher conference online."],
+["통역 정정","방금 통역한 표현을 더 정확히 정정하겠습니다.","Let me correct the interpretation I just gave to make it more precise."],
+["민원 접수","말씀해 주신 내용은 담당 부서에 전달하겠습니다.","I'll pass your feedback on to the relevant department."],
+["정중한 거절","학교 정책상 어려운 점을 정중히 말씀드리겠습니다.","I'm sorry, but under school policy this isn't something we're able to do."],
+["마무리","오늘 논의한 내용은 학교에서 기록하고 후속 안내를 드리겠습니다.","The school will record what we discussed today and follow up with you."],
+["인사","참석해 주셔서 감사합니다. 안전하게 돌아가십시오.","Thank you for coming. Have a safe trip home."]
 ];
 
 var TONE = [
-"교장: Hiệu trưởng, 부교장: Phó hiệu trưởng, 교사: thầy/cô, 학부모: quý phụ huynh / anh chị 로 부릅니다.",
-"통역사는 1인칭임을 분명히 합니다: “Tôi xin phiên dịch lại…” / “제가 통역드리겠습니다.”",
-"타인의 말을 옮길 때는 출처를 밝힙니다: “Thầy/cô cho biết rằng…”, “Phụ huynh chia sẻ rằng…”",
-"민감한 내용은 단정 대신 완곡하게: “cần được hỗ trợ thêm”, “có thể cải thiện”.",
-"못 들었을 때: “Xin lỗi, tôi chưa nghe rõ phần cuối. Anh chị có thể nhắc lại không ạ?”",
-"실수 정정: “Tôi xin đính chính lại cho chính xác hơn.”",
-"끼어들 때: “Xin phép được ngắt lời một chút để xác nhận thông tin.”",
-"숫자·날짜·금액은 반드시 복창하고 화면·서류와 대조합니다.",
-"한국식 직역을 피하고 베트남 학교 행정 표현으로 바꿉니다: 입학처 = phòng tuyển sinh.",
-"남부 구어체(hổng, ảnh, dzậy) 대신 북부 표준(không, anh ấy, như vậy)을 공식 자리에서 씁니다."
+"교직원은 Mr./Ms. + 성(예: Ms. Carter), 학부모님도 Mr./Ms. + 성 또는 ‘parents’로 부릅니다. 교장은 Principal 또는 Head of School.",
+"통역사는 1인칭으로 말합니다: “I'll interpret for you.” / “제가 통역해 드리겠습니다.”",
+"타인의 말을 옮길 때는 출처를 밝힙니다: “The teacher says…”, “The parent is asking…”",
+"민감한 내용은 단정 대신 완곡하게: “needs some extra support”, “could improve with a little help”.",
+"못 들었을 때: “Sorry, I missed the last part. Could you repeat that, please?”",
+"실수 정정: “Let me correct that — what I meant was…”",
+"끼어들 때: “May I jump in for a moment to confirm that?”",
+"숫자·날짜·금액은 반드시 복창하고 화면·서류와 대조합니다: “Just to confirm — December 20th, twenty-five million VND, correct?”",
+"한국식 직역을 피하고 국제학교에서 쓰는 표현으로: 담임교사 = homeroom teacher, 3교시 = third period, 등록금 = tuition.",
+"영어는 짧고 정중한 문장으로. 학부모님 발화는 부드럽게 옮기세요: “Could you kindly…”, “We'd appreciate it if…”"
 ];
 
 var NUMGUIDE = [
-"2,500,000 đồng = hai triệu năm trăm nghìn đồng (250만 동) / 25.000.000 đồng = hai mươi lăm triệu đồng (2,500만 동)",
-"베트남식 표기는 점(.)을 천 단위에 씁니다: 2.500.000 = 한국식 2,500,000 (소수점과 혼동 금지)",
-"12월 20일 = ngày 20 tháng 12 · 요일: thứ Hai, thứ Ba, thứ Tư, thứ Năm, thứ Sáu, thứ Bảy, Chủ nhật",
-"3교시 = tiết 3 · 14:30 = 14 giờ 30 phút · 10% = mười phần trăm · 10학년 = khối 10 / lớp 10",
-"숫자 복창 확인: “Tôi xin phép xác nhận lại con số: số tiền là hai mươi lăm triệu đồng, hạn là ngày 20 tháng 12, đúng không ạ?”"
+"금액 읽기: $1,500 = fifteen hundred dollars (one thousand five hundred dollars) · USD 25,000 = twenty-five thousand dollars · 25M VND = twenty-five million VND · 500,000원 = five hundred thousand won",
+"날짜 읽기: Dec 20 = December twentieth (December 20) · 12/20/2026 = 미국식 December 20, 2026 · 20/12/2026 = 영국식 20 December 2026 — 미국식·영국식 순서 혼동 주의",
+"시간·교시: 10:30 AM = ten thirty a.m. · 2:00 PM = two p.m. · 3rd period = third period · Grade 10 = tenth grade (10학년) · Year 11 = 영국식 11학년",
+"수량·비율: 10% = ten percent · 1st, 2nd, 3rd, 4th … 21st · K-12 = kindergarten through Grade 12 · a 2:1 ratio = two to one",
+"숫자 복창 확인: “Just to confirm — the amount is twenty-five million VND, due by December 20th, correct?”",
+"금액·날짜·전화번호는 한 글자씩 끊어 복창: “Three — one — two …” 필요하면 종이에 적어 보여 주세요."
 ];
 
 var CATS = [["all","전체"],["admission","입학·학비"],["academic","학사·수업"],["life","생활·안전"],["admin","행정·비자"],["custom","내 용어집"]];
@@ -697,7 +705,7 @@ function lsDel(k){ try { LS.removeItem(k); } catch(e){} }
 function lsJson(k, d){ try { var v = LS.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
 
 var S = {
-  dir: lsGet(K.dir, "ko-vi") === "vi-ko" ? "vi-ko" : "ko-vi",
+  dir: (lsGet(K.dir, "ko-en") === "en-ko" || lsGet(K.dir, "ko-en") === "vi-ko") ? "en-ko" : "ko-en",
   theme: lsGet(K.theme, "light") === "dark" ? "dark" : "light",
   font: lsGet(K.font, "normal"),
   mode: lsGet(K.mode, "free") === "ai" ? "ai" : "free",
@@ -724,6 +732,9 @@ var __lines = lsJson(K.lines, []);
 if (__lines instanceof Array) S.lines = __lines;
 if (["normal","large","xlarge"].indexOf(S.font) < 0) S.font = "normal";
 for (var __i = 0; __i < S.lines.length; __i++){
+  /* 이전 한↔베 버전에 저장된 줄(from/to = "vi")을 한↔영으로 이어받는다. */
+  if (S.lines[__i].from === "vi") S.lines[__i].from = "en";
+  if (S.lines[__i].to === "vi") S.lines[__i].to = "en";
   if (S.lines[__i].state === "pending"){
     S.lines[__i].state = "error";
     S.lines[__i].err = "이전에 번역이 끝나지 않았습니다. [다시 시도]를 눌러 주세요.";
@@ -745,23 +756,23 @@ function fmtTime(ts){ var d = new Date(ts); return pad2(d.getHours()) + ":" + pa
 function fmtDate(ts){ var d = new Date(ts); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
 function fmtDateTime(ts){ return fmtDate(ts) + " " + fmtTime(ts); }
 function newId(){ return "l" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
-function curFrom(){ return S.dir === "ko-vi" ? "ko" : "vi"; }
-function curTo(){ return S.dir === "ko-vi" ? "vi" : "ko"; }
-function langLabel(code){ return code === "ko" ? "🇰🇷 한국어" : "🇻🇳 Tiếng Việt"; }
-function dirLabel(from){ return from === "ko" ? "한국어 → 베트남어" : "베트남어 → 한국어"; }
+function curFrom(){ return S.dir === "ko-en" ? "ko" : "en"; }
+function curTo(){ return S.dir === "ko-en" ? "en" : "ko"; }
+function langLabel(code){ return code === "ko" ? "🇰🇷 한국어" : "🇺🇸 English"; }
+function dirLabel(from){ return from === "ko" ? "한국어 → English" : "English → 한국어"; }
 
 /* ================= 용어집 인덱스 ================= */
 function allTerms(){
   var out = [];
   for (var i = 0; i < GLOSSARY.length; i++){
     var g = GLOSSARY[i];
-    out.push({id: "g" + i, ko: g[0], vi: g[1], en: g[2], cat: g[3], note: g[4], custom: false});
+    out.push({id: "g" + i, ko: g[0], en: g[1], abbr: g[2], cat: g[3], note: g[4], custom: false});
   }
   for (var j = 0; j < S.customIds.length; j++){
     var id = S.customIds[j];
     var c = S.custom[id];
     if (c && c instanceof Array){
-      out.push({id: id, ko: c[0], vi: c[1], en: c[2] || "", cat: "custom", note: c[3] || "", custom: true});
+      out.push({id: id, ko: c[0], en: c[1], abbr: c[2] || "", cat: "custom", note: c[3] || "", custom: true});
     }
   }
   return out;
@@ -783,46 +794,69 @@ function buildTermIndex(){
   var all = allTerms();
   for (var i = 0; i < all.length; i++){
     var t = all[i];
-    var srcs = [t.ko, t.vi, t.en];
+    var srcs = [t.ko, t.en, t.abbr];
     for (var j = 0; j < srcs.length; j++){
       var raw = String(srcs[j] || "");
       if (!raw || raw === "—") continue;
       var parts = raw.split(/\s*\/\s*/);
       for (var m = 0; m < parts.length; m++){
-        var k = parts[m].split(" (")[0].trim();
+        /* esc()가 작은따옴표를 ’로 바꾸므로 색인 키도 맞춘다. */
+        var k = parts[m].split(" (")[0].trim().replace(/'/g, "\u2019");
         if (k.length >= 2 && !/[<>]/.test(k)) TERM_INDEX.push({key: k, t: t});
       }
     }
   }
   TERM_INDEX.sort(function(a, b){ return b.key.length - a.key.length; });
 }
+function termKeyPattern(k){
+  var p = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  /* 영문 키는 단어 경계로 묶어 "AP"가 "application" 안에서 걸리지 않게 한다. */
+  if (/^[A-Za-z0-9]/.test(k)) p = "\\b" + p;
+  if (/[A-Za-z0-9]$/.test(k)) p = p + "\\b";
+  return p;
+}
 function termRegex(){
   if (!TERM_INDEX.length) return null;
   if (_termRe) return _termRe;
   var keys = [];
   for (var i = 0; i < TERM_INDEX.length; i++){
-    keys.push(TERM_INDEX[i].key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    keys.push(termKeyPattern(TERM_INDEX[i].key));
   }
   _termRe = new RegExp(keys.join("|"), "gi");
   return _termRe;
 }
 function termTip(t){
-  var s = t.ko + " = " + t.vi;
-  if (t.en && t.en !== "—") s += " (" + t.en + ")";
+  var s = t.ko + " = " + t.en;
+  if (t.abbr && t.abbr !== "—") s += " (" + t.abbr + ")";
   if (t.note && t.note !== "—") s += " · " + t.note;
   return s;
 }
 
-/* ================= 숫자·날짜·금액 하이라이트 ================= */
-var NUM_RE = new RegExp(
-  "ngày\\s+\\d{1,2}\\s+tháng\\s+\\d{1,2}(?:\\s+năm\\s+\\d{4})?" + "|" +
-  "\\d{1,2}\\s+tháng\\s+\\d{1,2}(?:\\s+năm\\s+\\d{4})?" + "|" +
-  "tháng\\s+\\d{1,2}(?:\\s+năm\\s+\\d{4})?" + "|" +
-  "\\d{1,2}월\\s*\\d{1,2}일" + "|" +
-  "\\d{4}[-./]\\d{1,2}[-./]\\d{1,2}" + "|" +
-  "\\d{1,2}:\\d{2}(?::\\d{2})?" + "|" +
-  "(?:\\d{1,3}(?:[.,]\\d{3})+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?)(?:\\s*(?:%|만\\s*동|억\\s*동|만\\s*원|동|VND|triệu\\s*đồng|nghìn\\s*đồng|tỷ\\s*đồng|triệu|tỷ|nghìn|đồng|USD|달러|원|đ|교시|학년|번째|번|명|개월|개|주일|주|일|시|분|초|점|년|월|층|호|회|차|박|권|쪽|페이지|tiết|khối|lớp|giờ|phút|ngày|tháng|năm|tuần|điểm|phần trăm))?",
-  "gi");
+/* ================= 숫자·날짜·금액·시간 하이라이트 ================= */
+var MONTHS_EN = "(?:January|February|March|April|May|June|July|August|September|October|November|December)|(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\\.?";
+var NUM_PATTERNS = [
+  "(?:" + MONTHS_EN + "),?\\s+\\d{4}",                                             /* December 2026 / Dec 2026 */
+  "(?:" + MONTHS_EN + ")\\s+\\d{1,2}(?:st|nd|rd|th)?(?!\\d)(?:,?\\s+\\d{4})?",   /* Dec 20 / December 20, 2026 */
+  "\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?(?:" + MONTHS_EN + ")(?:,?\\s+\\d{4})?", /* 20 December 2026 / 20th of December */
+  "\\d{1,2}월\\s*\\d{1,2}일",
+  "\\d{4}[-./]\\d{1,2}[-./]\\d{1,2}",
+  "\\d{1,2}/\\d{1,2}/\\d{2,4}",
+  "\\d{1,2}\\.\\d{1,2}\\.\\d{2,4}",
+  "\\d{1,2}:\\d{2}(?::\\d{2})?(?:\\s*(?:A\\.M\\.|P\\.M\\.|[AP]M)(?![A-Za-z]))?",          /* 10:30 AM / 14:30 */
+  "\\d{1,2}\\s*(?:A\\.M\\.|P\\.M\\.|[AP]M)(?![A-Za-z])",                              /* 2 PM / 9 a.m. */
+  "[$₩]\\s?\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?(?:\\s?(?:M|K|B|million|billion|thousand))?", /* $1,500 / $1.5M */
+  "\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?\\s*(?:USD|VND|KRW|dollars?|won)",              /* 25,000,000 VND */
+  "\\d+(?:\\.\\d+)?\\s?(?:M|K|B|million|billion|thousand)\\s*(?:VND|USD|KRW|dong|won|dollars?)", /* 25M VND */
+  "\\d+(?:\\.\\d+)?\\s*(?:USD|VND|KRW|dollars?|won)",                              /* 500 USD */
+  "K-\\d{1,2}",                                                                    /* K-12 */
+  "(?:Grade|Year|Class|Room)\\s+\\d{1,2}[A-Za-z]?(?!\\d)",                          /* Grade 10 / Class 10A */
+  "\\d{1,2}(?:st|nd|rd|th)\\s+(?:period|grade|semester|term|quarter|week|day|month|year|floor)", /* 3rd period */
+  "(?:Period|Semester|Term|Quarter|Unit|Chapter|Week)\\s+\\d{1,2}",                /* Period 3 */
+  "\\d+(?:\\.\\d+)?\\s?%",                                                         /* 10% */
+  "\\d{1,2}(?:st|nd|rd|th)\\b",                                                    /* 20th */
+  "(?:\\d{1,3}(?:[.,]\\d{3})+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?)(?:\\s*(?:%|만\\s*동|억\\s*동|만\\s*원|동|VND|USD|달러|원|교시|학년|번째|번|명|개월|개|주일|주|일|시|분|초|점|년|월|층|호|회|차|박|권|쪽|페이지))?"
+];
+var NUM_RE = new RegExp(NUM_PATTERNS.join("|"), "gi");
 
 function hiNums(html){
   var parts = html.split(/(<[^>]+>)/g);
@@ -906,7 +940,7 @@ function renderPin(){
 
 function cardHTML(e){
   var pinned = S.pinned === e.id;
-  var cls = "card " + (e.from === "ko" ? "kr" : "vi") + (pinned ? " pinned" : "");
+  var cls = "card " + (e.from === "ko" ? "kr" : "en") + (pinned ? " pinned" : "");
   var h = '<article class="' + cls + '" data-id="' + esc(e.id) + '">';
   h += '<div class="card-head">';
   h += '<span class="time">' + esc(fmtTime(e.ts)) + "</span>";
@@ -1023,7 +1057,7 @@ function glossaryContext(text){
   function add(t){ if (!seen[t.ko]){ seen[t.ko] = 1; picked.push(t); } }
   for (var i = 0; i < all.length && picked.length < 16; i++){
     var t = all[i];
-    var keys = [t.ko, t.vi, t.en];
+    var keys = [t.ko, t.en, t.abbr];
     for (var j = 0; j < keys.length; j++){
       var kk = String(keys[j] || "").toLowerCase();
       if (kk && kk.length >= 2 && low.indexOf(kk) >= 0){ add(t); break; }
@@ -1037,16 +1071,16 @@ function glossaryContext(text){
   var out = [];
   for (var n = 0; n < picked.length; n++){
     var x = picked[n];
-    out.push("- " + x.ko + " = " + x.vi + (x.en ? " (" + x.en + ")" : ""));
+    out.push("- " + x.ko + " = " + x.en + (x.abbr ? " (" + x.abbr + ")" : ""));
   }
   return out.join("\n");
 }
 function systemPrompt(from, to, text){
   var L = [];
-  L.push("당신은 하노이의 국제학교(입학처 Admissions · 한국인 학부모 연락 Korean Liaison)에서 쓰는 " + (from === "ko" ? "한국어→베트남어" : "베트남어→한국어") + " 통역 보조입니다.");
-  L.push("- 자연스럽고 정확하게 번역하세요. 베트남어는 하노이(북부) 표준 표기와 성조 부호를 지키세요.");
-  L.push("- 국제학교 행정·학사 용어와 영문 약어(TRC, PTC, ECA/ASA, WIDA, MAP, Tuition 등)는 현장에서 쓰는 그대로 두세요.");
-  L.push("- 숫자·날짜·금액은 빠뜨리지 말고 정확히 옮기세요. 베트남 숫자 표기는 2.500.000처럼 점을 천 단위에 씁니다.");
+  L.push("당신은 하노이의 국제학교(입학처 Admissions · 한국인 학부모 연락 Korean Liaison)에서 쓰는 " + (from === "ko" ? "한국어→English" : "English→한국어") + " 통역 보조입니다.");
+  L.push("- 자연스럽고 정확한 국제학교 실무 영어/한국어로 번역하세요. 미국식·영국식 표현이 섞여도 현장에서 통하는 표현을 우선합니다.");
+  L.push("- 국제학교 행정·학사 용어와 영문 약어(TRC, PTC, ECA/ASA, WIDA, MAP, Tuition, Offer Letter, Homeroom Teacher 등)는 현장에서 쓰는 그대로 두세요.");
+  L.push("- 숫자·날짜·금액은 빠뜨리지 말고 정확히 옮기세요. 날짜는 December 20, 2026 형식, 금액은 $1,500 · 25,000,000 VND처럼 원문 통화를 유지합니다.");
   L.push("- 설명·따옴표·머리말 없이 번역문만 출력하세요.");
   L.push("[용어집 참고]");
   L.push(glossaryContext(text));
@@ -1263,20 +1297,20 @@ function renderNoteMeta(){
 function updateDirUI(){
   document.body.setAttribute("data-dir", S.dir);
   var src = $("dirSrc"), dst = $("dirDst"), hint = $("dirHint"), ti = $("textInput");
-  if (S.dir === "ko-vi"){
+  if (S.dir === "ko-en"){
     if (src) src.textContent = "🇰🇷 한국어";
-    if (dst) dst.textContent = "🇻🇳 Tiếng Việt";
-    if (hint) hint.textContent = "한국어로 말하거나 입력하면 베트남어로 번역합니다.";
+    if (dst) dst.textContent = "🇺🇸 English";
+    if (hint) hint.textContent = "한국어로 말하거나 입력하면 영어로 번역합니다.";
     if (ti) ti.setAttribute("placeholder", "여기에 한국어를 입력하세요");
   } else {
-    if (src) src.textContent = "🇻🇳 Tiếng Việt";
+    if (src) src.textContent = "🇺🇸 English";
     if (dst) dst.textContent = "🇰🇷 한국어";
-    if (hint) hint.textContent = "베트남어로 말하거나 입력하면 한국어로 번역합니다.";
-    if (ti) ti.setAttribute("placeholder", "Nhập tiếng Việt ở đây…");
+    if (hint) hint.textContent = "영어로 말하거나 입력하면 한국어로 번역합니다.";
+    if (ti) ti.setAttribute("placeholder", "Type in English here…");
   }
 }
 function toggleDir(){
-  S.dir = S.dir === "ko-vi" ? "vi-ko" : "ko-vi";
+  S.dir = S.dir === "ko-en" ? "en-ko" : "ko-en";
   lsSet(K.dir, S.dir);
   updateDirUI();
   if (S.recRunning){ restartRecognition(); }
@@ -1376,7 +1410,7 @@ function glossaryFilter(){
     var t = all[i];
     if (S.gcat !== "all" && t.cat !== S.gcat) continue;
     if (q){
-      var hay = (t.ko + " " + t.vi + " " + t.en + " " + t.note).toLowerCase();
+      var hay = (t.ko + " " + t.en + " " + t.abbr + " " + t.note).toLowerCase();
       if (hay.indexOf(q) < 0) continue;
     }
     out.push(t);
@@ -1396,8 +1430,8 @@ function renderGlossary(){
     var t = list[i];
     h += '<div class="gitem" data-cat="' + esc(t.cat) + '">';
     if (t.custom) h += '<button class="g-del" type="button" data-del="' + esc(t.id) + '" aria-label="용어 삭제">삭제</button>';
-    h += '<div class="g-top"><span class="g-ko">' + esc(t.ko) + "</span>" + (t.en && t.en !== "—" ? '<span class="g-en">' + esc(t.en) + "</span>" : "") + "</div>";
-    h += '<div class="g-vi">' + esc(t.vi) + "</div>";
+    h += '<div class="g-top"><span class="g-ko">' + esc(t.ko) + "</span>" + (t.abbr && t.abbr !== "—" ? '<span class="g-abbr">' + esc(t.abbr) + "</span>" : "") + "</div>";
+    h += '<div class="g-en">' + esc(t.en) + "</div>";
     if (t.note && t.note !== "—") h += '<div class="g-note">' + esc(t.note) + "</div>";
     h += "</div>";
   }
@@ -1409,19 +1443,19 @@ function renderGlossary(){
 }
 function addCustom(){
   var ko = String(($("cKo") || {}).value || "").trim();
-  var vi = String(($("cVi") || {}).value || "").trim();
   var en = String(($("cEn") || {}).value || "").trim();
+  var abbr = String(($("cAbbr") || {}).value || "").trim();
   var note = String(($("cNote") || {}).value || "").trim();
-  if (!ko || !vi){ toast("한국어와 베트남어(또는 영문)를 모두 입력해 주세요."); return; }
+  if (!ko || !en){ toast("한국어와 English를 모두 입력해 주세요."); return; }
   var id = "c" + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36);
   S.customIds.push(id);
-  S.custom[id] = [ko, vi, en, note];
-  lsSet("vni_custom_" + id, JSON.stringify([ko, vi, en, note]));
+  S.custom[id] = [ko, en, abbr, note];
+  lsSet("vni_custom_" + id, JSON.stringify([ko, en, abbr, note]));
   lsSet(K.custom, JSON.stringify(S.customIds));
   buildTermIndex();
   if ($("cKo")) $("cKo").value = "";
-  if ($("cVi")) $("cVi").value = "";
   if ($("cEn")) $("cEn").value = "";
+  if ($("cAbbr")) $("cAbbr").value = "";
   if ($("cNote")) $("cNote").value = "";
   if (S.gcat !== "all" && S.gcat !== "custom") S.gcat = "custom";
   renderCats(); renderGlossary(); renderTranscript(); renderPin();
@@ -1443,9 +1477,9 @@ function removeCustom(id){
 
 /* ================= 문구 렌더 ================= */
 function quickAdd(item){
-  var ko = item[1], vi = item[2];
-  if (S.dir === "ko-vi") addText(ko, { from: "ko", to: "vi", dst: vi, engine: "빠른 문구" });
-  else addText(vi, { from: "vi", to: "ko", dst: ko, engine: "빠른 문구" });
+  var ko = item[1], en = item[2];
+  if (S.dir === "ko-en") addText(ko, { from: "ko", to: "en", dst: en, engine: "빠른 문구" });
+  else addText(en, { from: "en", to: "ko", dst: ko, engine: "빠른 문구" });
   toast("스크립트에 추가했습니다.");
 }
 function renderQuick(){
@@ -1453,7 +1487,7 @@ function renderQuick(){
   if (!box) return;
   var h = "";
   for (var i = 0; i < QUICK.length; i++){
-    h += '<button class="qbtn" type="button" data-qi="' + i + '"><span class="qcat">' + esc(QUICK[i][0]) + '</span><span class="qko">' + esc(QUICK[i][1]) + '</span><span class="qvi">' + esc(QUICK[i][2]) + "</span></button>";
+    h += '<button class="qbtn" type="button" data-qi="' + i + '"><span class="qcat">' + esc(QUICK[i][0]) + '</span><span class="qko">' + esc(QUICK[i][1]) + '</span><span class="qen">' + esc(QUICK[i][2]) + "</span></button>";
   }
   box.innerHTML = h;
   var bs = qsa("#quickList .qbtn");
@@ -1470,7 +1504,7 @@ function renderSentences(){
     var s = SENTENCES[i];
     if (q && (s[0] + " " + s[1] + " " + s[2]).toLowerCase().indexOf(q) < 0) continue;
     n++;
-    h += '<button class="sitem" type="button" data-si="' + i + '"><span class="ssit">' + esc(s[0]) + '</span><span class="sko">' + esc(s[1]) + '</span><br><span class="svi">' + esc(s[2]) + "</span></button>";
+    h += '<button class="sitem" type="button" data-si="' + i + '"><span class="ssit">' + esc(s[0]) + '</span><span class="sko">' + esc(s[1]) + '</span><br><span class="sen">' + esc(s[2]) + "</span></button>";
   }
   if (!n) h = '<p class="gempty">찾는 문장이 없습니다. 검색어를 바꿔 보세요.</p>';
   box.innerHTML = h;
@@ -1478,8 +1512,8 @@ function renderSentences(){
   for (var j = 0; j < bs.length; j++){
     (function(b){ on(b, "click", function(){
       var it = SENTENCES[parseInt(b.getAttribute("data-si"), 10)];
-      if (S.dir === "ko-vi") addText(it[1], { from: "ko", to: "vi", dst: it[2], engine: "빠른 문구" });
-      else addText(it[2], { from: "vi", to: "ko", dst: it[1], engine: "빠른 문구" });
+      if (S.dir === "ko-en") addText(it[1], { from: "ko", to: "en", dst: it[2], engine: "빠른 문구" });
+      else addText(it[2], { from: "en", to: "ko", dst: it[1], engine: "빠른 문구" });
       toast("스크립트에 추가했습니다.");
       showTab("interp");
     }); })(bs[j]);
@@ -1542,11 +1576,11 @@ function speechErrorText(code){
   if (code === "no-speech") return MSG.nospeech;
   if (code === "audio-capture") return "마이크를 찾을 수 없습니다. 기기의 마이크를 확인해 주세요.";
   if (code === "network") return MSG.network;
-  if (code === "language-not-supported") return "이 브라우저는 한국어/베트남어 음성 인식을 지원하지 않습니다. 직접 입력해 주세요.";
+  if (code === "language-not-supported") return "이 브라우저는 한국어/영어 음성 인식을 지원하지 않습니다. 직접 입력해 주세요.";
   return "음성 인식 오류(" + code + "). 다시 시도하거나 직접 입력해 주세요.";
 }
 function makeRec(rec){
-  rec.lang = curFrom() === "ko" ? "ko-KR" : "vi-VN";
+  rec.lang = curFrom() === "ko" ? "ko-KR" : "en-US";
   rec.continuous = true;
   rec.interimResults = true;
   rec.maxAlternatives = 1;
@@ -1650,7 +1684,7 @@ function whisperRun(){
   function done(txt){
     if (!txt){ say("받아쓰기 결과가 비었습니다. 다른 파일로 다시 시도해 주세요."); return; }
     say("받아쓰기 완료 — 스크립트에 추가합니다.");
-    addText(txt, { from: lang, to: lang === "ko" ? "vi" : "ko" });
+    addText(txt, { from: lang, to: lang === "ko" ? "en" : "ko" });
   }
   function viaBackend(){
     try {
