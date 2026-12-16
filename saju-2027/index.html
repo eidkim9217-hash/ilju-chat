@@ -578,6 +578,20 @@ const HOURS = [
 
 /* ---------- 2. 60갑자 · 사주 계산 ---------- */
 function pad2(n){ return (n < 10 ? '0' : '') + n; }
+/* 한국어 조사 결합 (받침 유무) */
+function hasBatchim(s){
+  const t = String(s == null ? '' : s).trim();
+  if (!t) return false;
+  const ch = t.charCodeAt(t.length - 1);
+  if (ch < 0xAC00 || ch > 0xD7A3) return false;
+  return (ch - 0xAC00) % 28 !== 0;
+}
+function josa(word, kind){
+  const b = hasBatchim(word);
+  const map = {'은는': b ? '은' : '는', '이가': b ? '이' : '가', '을를': b ? '을' : '를', '과와': b ? '과' : '와', '으로로': b ? '으로' : '로'};
+  return map[kind] || '';
+}
+function josaWord(word, kind){ return String(word == null ? '' : word) + josa(word, kind); }
 function jdnFromYMD(y, m, d){
   const a = Math.floor((14 - m) / 12);
   const yy = y + 4800 - a;
@@ -1383,7 +1397,7 @@ function build2027Report(inp){
     forbid: AREA_TEXT.job.forbid
   };
   /* 연애 */
-  const loveReason = '일지 ' + chart.day.chars + '는 2027년 未와 ' + (seunRel.name !== '없음' ? '「' + seunRel.name + '」' : '직접 관계 없이') + ' 놓입니다. ' +
+  const loveReason = '일지 ' + josaWord(chart.day.chars, '은는') + ' 2027년 未와 ' + (seunRel.name !== '없음' ? '「' + seunRel.name + '」' : '직접 관계 없이') + ' 놓입니다. ' +
     (TG[seunTG] ? TG[seunTG].love : '') + ' ' + (seunRel.name === '육합' || seunRel.name === '삼합' ? '합이 들어와 관계가 부드럽게 이어지기 쉬운 해입니다.' : (seunRel.name === '충' || seunRel.name === '형' ? '부딪힘이 생기기 쉬우니 말의 온도를 낮추세요.' : '한 사람에게 마음을 모으는 편이 유리합니다.'));
   const loveArea = {
     key:'love', title: AREA_TEXT.love.title, icon: AREA_TEXT.love.icon,
@@ -1395,8 +1409,8 @@ function build2027Report(inp){
   /* 건강 */
   const dom = chart.elStats.filter(function(s){ return s.el === chart.dominant; })[0];
   const lak = chart.elStats.filter(function(s){ return s.el === chart.lacking; })[0];
-  const domPat = EL_PATTERN[chart.dominant + (dom.status === '과다' ? '과다' : '부족')] || EL_PATTERN[chart.dominant + '과다'];
-  const lakPat = EL_PATTERN[chart.lacking + '부족'] || EL_PATTERN[chart.lacking + '과다'];
+  const domPat = EL_PATTERN[chart.dominant + '과다'];
+  const lakPat = EL_PATTERN[chart.lacking + '부족'];
   const healthReason = '가장 강한 기운은 ' + chart.dominant + '(' + (dom ? dom.count : 0) + '자, ' + (dom ? dom.pct : 0) + '%), 가장 약한 기운은 ' + chart.lacking + '(' + (lak ? lak.count : 0) + '자)입니다. ' +
     domPat.pattern + ' ' + (TG[seunTG] ? TG[seunTG].health : '');
   const healthArea = {
@@ -1423,7 +1437,7 @@ function build2027Report(inp){
   for (let i = 1; i < avoidScores.length; i++) if (avoidScores[i] > avoidScores[avoidIdx]) avoidIdx = i;
   const avoid = {
     name: AVOID_TYPES[avoidIdx].name, rule: AVOID_TYPES[avoidIdx].rule, text: AVOID_TYPES[avoidIdx].text,
-    why: '당신의 원국에서 ' + AVOID_TYPES[avoidIdx].rule.split(' · ')[0].replace(' 과다', '') + ' 기운이 두드러지거나, 보완이 필요한 지점과 겹칩니다.'
+    why: AVOID_TYPES[avoidIdx].rule + ' — 당신의 원국에서 이 조합이 상대적으로 강하게 나타납니다.'
   };
 
   /* 귀인 유형 — 필요한 오행(희신)을 채워주는 사람 */
@@ -1574,7 +1588,8 @@ const CORE = {
   lunarYearDays: lunarYearDays, lunarToSolar: lunarToSolar, solarToLunar: solarToLunar,
   lunarText: lunarText, lunarIssue: lunarIssue,
   tenGod: tenGod, TG_NAMES: TG_NAMES, branchRelation: branchRelation, REL_SENT: REL_SENT,
-  inputIssue: inputIssue, buildChart: buildChart, build2027Report: build2027Report,
+  inputIssue: inputIssue, josa: josa, josaWord: josaWord, hasBatchim: hasBatchim,
+  buildChart: buildChart, build2027Report: build2027Report,
   buildMonths: buildMonths, buildGungap: buildGungap, verdictOf: verdictOf,
   DAY_MASTER: DAY_MASTER, TG: TG, EL_PATTERN: EL_PATTERN, AREA_TEXT: AREA_TEXT, AVOID_TYPES: AVOID_TYPES,
   HELPER_TYPES: HELPER_TYPES, REL_TYPES: REL_TYPES, VERDICTS: VERDICTS, MONTH_GUIDE: MONTH_GUIDE,
