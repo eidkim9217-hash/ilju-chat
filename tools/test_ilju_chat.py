@@ -397,6 +397,26 @@ window.__state = function(){
     simHtml: simBody ? simBody.innerHTML : '',
     simText: simBody ? simBody.textContent : '',
     simChat: __queryAll(simBody, '.chat').length,
+    simTitle: window.document.getElementById('simTitle') ? window.document.getElementById('simTitle').textContent : '',
+    simMeta: window.document.getElementById('simMeta') ? window.document.getElementById('simMeta').textContent : '',
+    tasteText: (function(){ var t = __queryAll(simBody, '.taste')[0]; return t ? t.textContent : ''; })(),
+    tasteMonth: (function(){ var t = __queryAll(simBody, '.taste-month')[0]; return t ? t.textContent : ''; })(),
+    rpBlocks: __queryAll(simBody, '.rp-block').length,
+    rpHeads: __queryAll(simBody, '.rp-h').map(function(e){ return e.textContent; }),
+    simLocked: __queryAll(simBody, '.lock-overlay').length,
+    simBlur: __queryAll(simBody, '.locked-report').length,
+    lockTitle: (function(){ var t = __queryAll(simBody, '.lock-title')[0]; return t ? t.textContent : ''; })(),
+    protoBtnText: (function(){ var t = __queryAll(simBody, '#btnUnlockProto')[0]; return t ? t.textContent : ''; })(),
+    payBtnText: (function(){ var t = __queryAll(simBody, '#btnUnlockPay')[0]; return t ? t.textContent : ''; })(),
+    payNoticeHidden: (function(){ var t = __queryAll(simBody, '#payNotice')[0]; return t ? t.hidden : null; })(),
+    unlockBanner: (function(){ var t = __queryAll(simBody, '.unlock-banner')[0]; return t ? t.textContent : ''; })(),
+    relockBtnText: (function(){ var t = __queryAll(simBody, '#relockBtn')[0]; return t ? t.textContent : ''; })(),
+    statusRows: __queryAll(simBody, '.st-row').length,
+    badges: __queryAll(simBody, '.st-badge').map(function(e){ return e.textContent; }),
+    statusNames: __queryAll(simBody, '.st-name').map(function(e){ return e.textContent; }),
+    pairNames: __queryAll(simBody, '.rp-pair .rp-names').map(function(e){ return e.textContent; }),
+    roomTeaser: (function(){ var t = __queryAll(room, '.cc-teaser')[0]; return t ? t.textContent : ''; })(),
+    roomBubbles: __queryAll(room, '.cc-bubble').length,
     resetLabel: reset ? reset.textContent : '',
     toastText: toast ? toast.textContent : '',
     bannerHidden: banner ? banner.hidden : null,
@@ -558,6 +578,156 @@ def test_core(label, html_path, c):
     c.ok(all(v is None for v in out["invalid"]), f"잘못된 생년월일은 null: {out['invalid']}")
 
 
+def test_month_core(label, html_path, c):
+    """월운(절기 기준 월간지) 계산 + 이달의 관계 경보·귀인 리포트 생성."""
+    ctx = load_core(html_path)
+    out = json.loads(ctx.eval(r"""
+    (function(){
+      const C = window.IljuCore;
+      const mm = (y, mo, d) => { const x = C.monthGanjiFromYMD(y, mo, d); return x ? {
+        idx:x.idx, chars:x.chars, hanja:x.hanja, name:x.name, label:x.label, shortLabel:x.shortLabel,
+        stem:x.stem, branch:x.branch, stemEl:x.stemEl, branchEl:x.branchEl, term:x.term } : null; };
+      const sample = [
+        {name:'정훈', birth:'1993-02-20'},
+        {name:'태오', birth:'1991-02-03'},
+        {name:'수빈', birth:'1995-05-09'},
+        {name:'유진', birth:'1995-11-23'}
+      ];
+      const toList = arr => arr.map((s, i) => { const mt = C.metaOf(s); return {id:i+1, name:s.name, birth:s.birth, cal:'s', leap:false, meta:mt, dn:s.name}; });
+      const list = toList(sample);
+      const data = C.buildCardData(list, new Date(2026, 11, 16, 12, 0, 0));
+      const data2 = C.buildCardData(list, new Date(2026, 11, 16, 12, 0, 0));
+      const dataJun = C.buildCardData(list, new Date(2026, 5, 15, 12, 0, 0));
+      const two = toList([{name:'정훈', birth:'1993-02-20'}, {name:'친구', birth:'1995-05-09'}]);
+      const d2 = C.buildCardData(two, new Date(2026, 11, 16));
+      const six = toList([
+        {name:'정훈', birth:'1993-02-20'}, {name:'태오', birth:'1991-02-03'}, {name:'수빈', birth:'1995-05-09'},
+        {name:'유진', birth:'1995-11-23'}, {name:'민지', birth:'1998-07-07'}, {name:'준호', birth:'1988-03-15'}
+      ]);
+      const d6 = C.buildCardData(six, new Date(2026, 11, 16));
+      const mDec = C.monthGanjiFromYMD(2026, 12, 16);
+      const profs = list.map(m => C.monthProfileOf(m.meta, mDec));
+      const ma = C.metaOf({name:'x', birth:'1990-02-10'});          // 병오일주 (지지 오)
+      const pChung = C.monthProfileOf(ma, mDec);
+      let pStemHap = null, stemHapBirth = null;
+      for (let mo = 1; mo <= 12 && !pStemHap; mo++){
+        for (let d = 1; d <= 28 && !pStemHap; d++){
+          const b = '1995-' + String(mo).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+          const mt = C.metaOf({name:'y', birth:b});
+          if (mt && mt.stem === 1){ pStemHap = C.monthProfileOf(mt, mDec); stemHapBirth = b; }
+        }
+      }
+      let badMonth = 0, count = 0;
+      for (let y = 2024; y <= 2027; y++) for (let mo = 1; mo <= 12; mo++) for (let d = 1; d <= 28; d++){
+        const x = C.monthGanjiFromYMD(y, mo, d);
+        count++;
+        if (!x || x.idx % 10 !== x.stem || x.idx % 12 !== x.branch || !x.name.endsWith('월') || Math.abs(x.year - y) > 1) badMonth++;
+      }
+      const D = (dt) => ({month: dt.month.name, monthLabel: dt.month.label,
+        counts: dt.report.counts, sumLen: dt.report.summary.length,
+        np: dt.report.nervous.length, bp: dt.report.benefactors.length, ap: dt.report.avoidPairs.length,
+        stLen: dt.report.status.length, badges: dt.report.status.map(s => s.badge),
+        statusOk: dt.report.status.every(s => ['🟢 순항','🟡 말조심','🔴 예민주의','✨ 귀인운'].indexOf(s.badge) >= 0 && !!s.tip),
+        nervousOk: dt.report.nervous.every(s => ['자존심','일정 압박','감정 기복','기력 소모'].indexOf(s.point) >= 0 && !!s.why && !!s.tip),
+        benefOk: dt.report.benefactors.every(s => !!s.why && !!s.topic && !!s.tip),
+        pairOk: dt.report.avoidPairs.every(p => p.a !== p.b && p.a >= 0 && p.b >= 0 && p.a < dt.report.status.length && p.b < dt.report.status.length && !!p.why && !!p.avoid && !!p.pass),
+        disjoint: dt.report.nervous.every(n => !dt.report.benefactors.some(b => b.idx === n.idx)),
+        teaser: dt.teaser, temp: dt.temp, hasOld: ('sim' in dt) || ('preview' in dt),
+        awards: dt.awards.length, hasReport: !!dt.report,
+        summary: dt.report.summary, statusNames: dt.report.status.map(s => s.name)});
+      return JSON.stringify({
+        mDec: mm(2026,12,16), m203: mm(2026,2,3), m204: mm(2026,2,4), m110: mm(2026,1,10),
+        m105: mm(2026,1,5), m106: mm(2026,1,6),
+        mMar6: mm(2026,3,6), mApr5: mm(2026,4,5), mDec6: mm(2026,12,6), mDec7: mm(2026,12,7),
+        m2025: mm(2025,12,16), mJun6: mm(2026,6,6), mJun5: mm(2026,6,5),
+        bad: [C.monthGanjiFromYMD(2026,13,1), C.monthGanjiFromYMD(2026,2,30), C.monthGanjiFromYMD(1899,1,1), C.monthGanjiFromYMD(2026,0,1)],
+        fromDate: C.monthGanjiFromDate(new Date(2026, 11, 16)).name,
+        profChars: list.map(m => m.meta.chars),
+        profs: profs.map(p => ({t:p.t, s:p.s, tense:p.tense.map(x=>x.key), good:p.good.map(x=>x.key)})),
+        pChung: {t:pChung.t, tense:pChung.tense.map(x=>x.key), point:pChung.tense.length ? pChung.tense[0].point : ''},
+        pStemHap: pStemHap ? {s:pStemHap.s, good:pStemHap.good.map(x=>x.key), birth: stemHapBirth} : null,
+        badMonth: badMonth, count: count,
+        d4: D(data), d4b: D(data2), dJun: D(dataJun), d2: D(d2), d6: D(d6),
+        same: JSON.stringify(data.report) === JSON.stringify(data2.report)
+      });
+    })()
+    """))
+    # 1) 월간지 계산 — 절기 입절일 + 오호둔월법
+    md = out["mDec"]
+    c.eq(md["chars"], "경자", "2026-12-16 월운 = 경자")
+    c.eq(md["hanja"], "庚子", "2026-12-16 월운 한자 = 庚子")
+    c.eq(md["name"], "경자월", "월운 이름 경자월")
+    c.eq(md["label"], "2026년 12월 · 경자(庚子)월", "월운 라벨 형식")
+    c.eq(md["shortLabel"], "2026년 12월 · 경자월", "월운 짧은 라벨")
+    c.eq((md["idx"], md["stem"], md["branch"]), (36, 6, 0), "경자 = 60갑자 36번(경6·자0)")
+    c.eq(md["stemEl"], "금", "경자월 천간 오행 = 금")
+    c.eq(md["branchEl"], "수", "경자월 지지 오행 = 수")
+    c.eq(md["term"], "대설", "12월 자월은 대설 이후")
+    c.eq(out["mDec6"]["name"], "기해월", "2026-12-06(대설 전) = 기해월")
+    c.eq(out["mDec7"]["name"], "경자월", "2026-12-07(대설) = 경자월")
+    c.eq(out["m203"]["name"], "기축월", "2026-02-03(입춘 전) = 기축월")
+    c.eq(out["m204"]["name"], "경인월", "2026-02-04(입춘) = 경인월")
+    c.eq(out["m110"]["name"], "기축월", "2026-01-10 = 기축월")
+    c.eq(out["m105"]["name"], "무자월", "2026-01-05(소한 전) = 무자월")
+    c.eq(out["m106"]["name"], "기축월", "2026-01-06(소한) = 기축월")
+    c.eq(out["mMar6"]["name"], "신묘월", "2026-03-06(경칩) = 신묘월")
+    c.eq(out["mApr5"]["name"], "임진월", "2026-04-05(청명) = 임진월")
+    c.eq(out["mJun5"]["name"], "계사월", "2026-06-05(망종 전) = 계사월")
+    c.eq(out["mJun6"]["name"], "갑오월", "2026-06-06(망종) = 갑오월")
+    c.eq(out["m2025"]["name"], "무자월", "2025-12-16 = 무자월(을사년)")
+    c.ok(all(v is None for v in out["bad"]), f"잘못된 날짜는 null: {out['bad']}")
+    c.eq(out["fromDate"], "경자월", "monthGanjiFromDate(Date)")
+    c.eq(out["badMonth"], 0, f"2024~2027 매일 월간지 60갑자 유효성({out['count']}일)")
+
+    # 2) 월운 × 일주 관계 점수
+    c.eq(out["profChars"], ["임신", "갑진", "경자", "무오"], f"샘플 4인 일주: {out['profChars']}")
+    c.ok("samhap" in out["profs"][1]["good"] and "geuk" in out["profs"][1]["tense"], f"태오(갑진) = 월운 금이 목을 극: {out['profs'][1]}")
+    c.ok("hyung" in out["profs"][2]["tense"] and "sameel" in out["profs"][2]["tense"], f"수빈(경자) = 월운과 형·비화: {out['profs'][2]}")
+    pr = out["profs"]
+    c.ok(len(pr) == 4, "4인 프로필 생성")
+    c.ok("samhap" in pr[0]["good"] and "birth" in pr[0]["good"], f"정훈(임신) = 자월과 삼합·생: {pr[0]}")
+    c.ok("geuk" in pr[1]["tense"], f"태오(계유) = 월운 금이 수를 생해 기운 빠져나감/극: {pr[1]}")
+    c.ok("chung" in pr[3]["tense"] and "drain" in pr[3]["tense"], f"유진(을축) = 자월과 충: {pr[3]}")
+    c.ok("chung" in out["pChung"]["tense"] and out["pChung"]["point"] == "감정 기복", f"지지 오 vs 자 충 → 예민 포인트 감정 기복: {out['pChung']}")
+    c.ok(out["pStemHap"] is not None and "stemhap" in out["pStemHap"]["good"], f"천간 을+경 합 → 시너지: {out['pStemHap']}")
+
+    # 3) 리포트 구조 — 4개 블록
+    d4 = out["d4"]
+    c.eq(d4["month"], "경자월", "리포트 기준 월운 = 경자월")
+    c.eq(d4["monthLabel"], "2026년 12월 · 경자(庚子)월", "리포트 월운 라벨")
+    c.eq(d4["stLen"], 4, "멤버별 상태표 = 멤버 4명")
+    c.ok(1 <= d4["np"] <= 2, f"예민한 사람 TOP 1~2명: {d4['np']}")
+    c.ok(1 <= d4["bp"] <= 2, f"귀인 1~2명: {d4['bp']}")
+    c.ok(1 <= d4["ap"] <= 2, f"피해야 할 조합 1~2쌍: {d4['ap']}")
+    c.eq(d4["counts"], {"nervous": d4["np"], "pairs": d4["ap"], "benefactors": d4["bp"]}, "리포트 카운트 일치")
+    c.ok(d4["statusOk"] and d4["nervousOk"] and d4["benefOk"] and d4["pairOk"], f"블록별 필수 필드 완비: {d4}")
+    c.ok(d4["disjoint"], "예민 TOP과 귀인은 겹치지 않음")
+    c.ok(d4["hasReport"] and not d4["hasOld"] and d4["awards"] > 0, "새 리포트만 생성(옛 sim/preview 제거), 어워드 유지")
+    c.eq(d4["temp"]["label"] in ["따뜻한 순항", "무난한 달", "말조심 경보", "예민 주의보"], True, f"방 온도 라벨: {d4['temp']}")
+    c.ok(len(d4["summary"]) == 3, f"무료 맛보기 요약 3줄: {len(d4['summary'])}")
+    c.ok("2026년 12월 · 경자(庚子)월" in d4["summary"][0], f"요약 1줄에 월운 이름: {d4['summary'][0]}")
+    c.ok(f"예민 주의보' {d4['np']}명" in d4["summary"][1] and f"말조심 조합' {d4['ap']}쌍" in d4["summary"][1], f"요약 2줄에 카운트: {d4['summary'][1]}")
+    c.ok("방 온도는" in d4["summary"][2], f"요약 3줄에 방 온도: {d4['summary'][2]}")
+    c.ok("이번 달(경자월)" in d4["teaser"] and f"예민 주의보 {d4['np']}명" in d4["teaser"] and f"말조심 조합 {d4['ap']}쌍" in d4["teaser"], f"티저 문구: {d4['teaser']}")
+    c.ok("(아래 990원 리포트에서 확인)" in d4["teaser"], "티저에 990원 리포트 안내")
+    c.ok(all(n in d4["statusNames"] for n in ["정훈", "태오", "수빈", "유진"]), f"상태표에 전 멤버: {d4['statusNames']}")
+    c.ok(any(b == "🔴 예민주의" for b in d4["badges"]) and any(b == "✨ 귀인운" for b in d4["badges"]), f"상태표 배지에 예민·귀인 포함: {d4['badges']}")
+    c.ok(out["same"], "같은 입력·같은 날짜 → 같은 리포트(결정적)")
+
+    # 4) 날짜가 바뀌면 월운과 리포트가 바뀐다 / 인원수별 동작
+    dj = out["dJun"]
+    c.eq(dj["month"], "갑오월", "2026-06-15 리포트 = 갑오월")
+    c.ok("이번 달(갑오월)" in dj["teaser"], f"6월 티저: {dj['teaser']}")
+    d2 = out["d2"]
+    c.eq(d2["stLen"], 2, "2인 상태표 2줄")
+    c.ok(d2["np"] == 1 and d2["bp"] == 1 and d2["ap"] == 1, f"2인: 예민 1 · 귀인 1 · 조합 1: {d2['counts']}")
+    c.ok(d2["statusOk"] and d2["nervousOk"] and d2["benefOk"] and d2["pairOk"], "2인 리포트 필드 완비")
+    d6 = out["d6"]
+    c.eq(d6["stLen"], 6, "6인 상태표 6줄")
+    c.ok(1 <= d6["np"] <= 2 and 1 <= d6["bp"] <= 2 and 1 <= d6["ap"] <= 2, f"6인도 상한 2 유지: {d6['counts']}")
+    c.ok(d6["statusOk"] and d6["nervousOk"] and d6["benefOk"] and d6["pairOk"] and d6["disjoint"], "6인 리포트 필드 완비")
+
+
 def test_static(label, html_path, c):
     src = pathlib.Path(html_path).read_text(encoding="utf-8")
     c.ok("👀 샘플 4인방으로 먼저 구경하기" in src, "샘플 버튼 라벨 변경")
@@ -567,6 +737,26 @@ def test_static(label, html_path, c):
     c.ok("yearGanjiFromYMD" in src and "zodiacLabel" in src, "년주 띠 계산 코드 존재")
     c.ok("blankMembers(2)" in src, "초기 빈 2칸 코드 존재")
     c.ok("닭띠(계유년)" in src and "임신(壬申)" in src, "푸터 예시 띠/일주 병기")
+    # 04 개편 — 이달의 관계 경보 & 귀인 리포트
+    c.ok("이달의 관계 경보 &amp; 귀인 리포트" in src, "04 섹션 제목 개편")
+    c.ok("이달에 말 조심할 사람·예민한 사람·자주 대화하면 좋은 귀인" in src, "히어로 소개 문구 개편")
+    c.ok("④ 🔒 이달의 관계 리포트" in src, "상단 칩 04 라벨 개편")
+    c.ok("20줄 풀버전" not in src and "나머지 17줄" not in src, "예전 가상 대화 20줄 문구 제거")
+    c.ok("이달에 대화 피해야 할 조합" in src and "지금 예민한 사람 TOP" in src, "리포트 블록 1·2 제목")
+    c.ok("자주 대화하면 좋은 귀인" in src and "이번 달 멤버별 한 줄 상태표" in src, "리포트 블록 3·4 제목")
+    c.ok("오호둔월법" in src and "MONTH_TERMS" in src and "monthGanjiFromYMD" in src, "월운 계산 코드 존재")
+    c.ok("buildMonthReport" in src and "monthProfileOf" in src, "관계 리포트 생성 코드 존재")
+    c.ok("이 말은 피하세요" in src and "이렇게 넘기세요" in src, "대처 팁 문구 존재")
+    c.ok("🔓 시제품 체험: 990원 잠금 미리 열어보기" in src, "시제품 체험 버튼 유지")
+    c.ok("locked-report" in src and "lock-overlay" in src, "블러 잠금 구조 존재")
+    c.ok("cc-teaser" in src and "이달의 방 온도 &amp; 관계 경보" in src, "03번 카드 관계 경보 티저")
+    c.ok("cc-bubble" not in src or "data.preview" not in src, "03번 카드 가상 대화 미리보기 제거")
+    c.ok("월운(月運)" in src and "경자(庚子)월" in src, "푸터 월운 설명")
+    m = re.search(r'<meta property="og:description" content="([^"]*)"', src)
+    if m:
+        og = m.group(1)
+        c.ok("귀인" in og and ("말 조심" in og or "말조심" in og), f"og:description 개편: {og}")
+        c.ok("예민" in og, f"og:description 에 예민 포함: {og}")
 
 
 def test_flow(label, html_path, is_deploy, c):
@@ -599,7 +789,8 @@ def test_flow(label, html_path, is_deploy, c):
     c.ok("닭띠(계유년)" in st["rows"][0]["chip"] and "원숭이(임신일주)" in st["rows"][0]["chip"], f"멤버 chip에 띠/일주 구분: {st['rows'][0]['chip']}")
     c.eq(st["chatCards"], 0, "1명일 땐 역할극 카드 아직 없음")
     c.ok("2명 이상" in st["roomHtml"], "1명일 땐 2명 이상 안내")
-    c.eq(st["simChat"], 0, "1명일 땐 시뮬레이션 없음")
+    c.eq(st["rpBlocks"], 0, "1명일 땐 관계 리포트 블록 없음")
+    c.eq(st["simLocked"], 0, "1명일 땐 잠금 없음")
     c.ok("한 명 더 입력하면" in st["simText"], "1명일 땐 한 명 더 입력 안내")
     stored_members = json.loads(st["store"].get("ilju.members.v1", "[]"))
     c.ok(any(m.get("birth") == "1993-02-20" for m in stored_members), "입력값이 localStorage에 저장")
@@ -613,8 +804,48 @@ def test_flow(label, html_path, is_deploy, c):
     c.ok("닭띠(계유년)" in st["roomHtml"] and "💰" not in st["roomHtml"], "역할극 카드 렌더")
     c.ok("🐔 닭띠(계유년) · 일주 동물: 🐵 원숭이(임신일주)" in st["roomHtml"], "역할극 카드 멤버 줄에 띠/일주 구분")
     c.ok("🐷 돼지띠(을해년) · 일주 동물: 🐭 쥐(경자일주)" in st["roomHtml"], "둘째 멤버 띠/일주 구분")
-    c.ok(st["simChat"] >= 1, "2명 입력 시 시뮬레이션 채팅 생성")
-    c.ok("990원" in st["simHtml"] or "시제품" in st["simHtml"], "시뮬레이션 잠금/풀버전 렌더")
+    # 04) 이달의 관계 경보 & 귀인 리포트 — 무료 맛보기 + 블러 잠금
+    c.eq(st["rpBlocks"], 4, "2명 입력 시 4개 리포트 블록 생성")
+    c.eq(st["simLocked"], 1, "잠금 오버레이 표시")
+    c.eq(st["simBlur"], 1, "블러 처리된 리포트 블록 존재")
+    c.ok("990원" in st["simHtml"] and "990원으로 풀버전 열기" in st["simText"], "990원 버튼 표시")
+    c.ok("시제품 체험: 990원 잠금 미리 열어보기" in st["protoBtnText"], f"시제품 체험 버튼: {st['protoBtnText']}")
+    c.ok(st["simTitle"].endswith("이달의 관계 리포트"), f"04 제목: {st['simTitle']}")
+    c.ok("월" in st["tasteMonth"] and "·" in st["tasteMonth"], f"무료 맛보기 월운 이름: {st['tasteMonth']}")
+    c.ok("예민 주의보" in st["tasteText"] and "말조심 조합" in st["tasteText"], f"무료 맛보기 요약: {st['tasteText'][:120]}")
+    c.ok("누가 예민하고" in st["tasteText"] and "990원 리포트" in st["tasteText"], "궁금증 유발 티저 문구")
+    c.eq(len(st["rpHeads"]), 4, f"블록 제목 4개: {st['rpHeads']}")
+    c.ok("이달에 대화 피해야 할 조합" in st["rpHeads"][0] and "지금 예민한 사람 TOP" in st["rpHeads"][1], f"블록 1·2 제목: {st['rpHeads']}")
+    c.ok("자주 대화하면 좋은 귀인" in st["rpHeads"][2] and "이번 달 멤버별 한 줄 상태표" in st["rpHeads"][3], f"블록 3·4 제목: {st['rpHeads']}")
+    c.ok("이번 달(" in st["roomTeaser"] and "'예민 주의보" in st["roomTeaser"] and "말조심 조합" in st["roomTeaser"], f"03번 카드 티저: {st['roomTeaser']}")
+    c.ok("990원 리포트에서 확인" in st["roomTeaser"], "03번 카드 티저 안내")
+    c.eq(st["roomBubbles"], 0, "03번 카드에 가상 대화 버블 없음")
+
+    # 3-1) 잠금 해제 — 990원 버튼 안내 → 시제품 체험 버튼 → 다시 잠그기
+    st = click(ctx, "#btnUnlockPay")
+    c.eq(st["payNoticeHidden"], False, "990원 버튼 → 시제품이라 결제 미연결 안내")
+    c.eq(st["simLocked"], 1, "결제 안내만으로는 잠금이 열리지 않음")
+    st = click(ctx, "#btnUnlockProto")
+    c.eq(st["simLocked"], 0, "시제품 체험 → 잠금 오버레이 사라짐")
+    c.eq(st["simBlur"], 0, "시제품 체험 → 블러 해제")
+    c.eq(st["rpBlocks"], 4, "해제 후 4개 블록 선명하게 표시")
+    c.ok("시제품 체험 모드" in st["unlockBanner"], f"체험 모드 배너: {st['unlockBanner']}")
+    c.ok("다시 잠그기" in st["relockBtnText"], "다시 잠그기 버튼")
+    c.ok("이달에 대화 피해야 할 조합" in st["simText"] and "지금 예민한 사람 TOP" in st["simText"], "블록 1·2 내용")
+    c.ok("자주 대화하면 좋은 귀인" in st["simText"] and "이번 달 멤버별 한 줄 상태표" in st["simText"], "블록 3·4 내용")
+    c.ok("이 말은 피하세요" in st["simText"] and "이렇게 넘기세요" in st["simText"], "실전 대처 팁 표시")
+    c.ok("상대할 때 요령" in st["simText"], "예민한 사람 상대 요령 표시")
+    c.ok("같이 이야기하면 좋은 주제" in st["simText"], "귀인 대화 주제 표시")
+    c.eq(st["statusRows"], 2, "멤버별 한 줄 상태표 = 멤버 수만큼")
+    c.ok(all(b in ["🟢 순항", "🟡 말조심", "🔴 예민주의", "✨ 귀인운"] for b in st["badges"]), f"상태 배지 종류: {st['badges']}")
+    c.ok(all(n in st["statusNames"] for n in ["정훈", "친구"]), f"상태표 멤버 이름: {st['statusNames']}")
+    c.eq(st["store"].get("ilju.unlock.v1"), "1", "체험 해제 상태 저장")
+    c.ok("풀버전을 열었어요" in st["toastText"], f"해제 토스트: {st['toastText']}")
+    st = click(ctx, "#relockBtn")
+    c.eq(st["simLocked"], 1, "다시 잠그기 → 잠금 복귀")
+    c.eq(st["store"].get("ilju.unlock.v1"), "0", "다시 잠금 상태 저장")
+    c.ok("다시 잠갔어요" in st["toastText"], f"재잠금 토스트: {st['toastText']}")
+    c.eq(st["rpBlocks"], 4, "재잠금 후에도 4개 블록은 블러 뒤에 유지")
     if is_deploy:
         c.ok("?m=" in st["href"], "입력 후 URL에 ?m= 공유 링크 반영")
         c.ok("1993-02-20" not in st["href"], "URL은 인코딩된 상태")
@@ -631,8 +862,30 @@ def test_flow(label, html_path, is_deploy, c):
     c.eq([r["name"] for r in st["rows"]], ["정훈", "태오", "수빈", "유진"], "샘플 4인 이름")
     c.eq(st["cardCount"], 4, "샘플 4인 일주 카드 4장")
     c.eq(st["chatCards"], 1, "샘플 4인 역할극 카드")
-    c.ok(st["simChat"] >= 1, "샘플 4인 시뮬레이션")
     c.ok("샘플 4인방" in st["toastText"], f"샘플 토스트: {st['toastText']}")
+    c.eq(st["rpBlocks"], 4, "샘플 4인 관계 리포트 4개 블록")
+    c.eq(st["simLocked"], 1, "샘플 4인도 잠금 상태로 시작")
+    c.ok("이번 달(" in st["roomTeaser"], "샘플 4인 03 카드 티저")
+    st = click(ctx2, "#btnUnlockProto")
+    c.eq(st["simLocked"], 0, "샘플 4인 잠금 해제")
+    c.eq(st["statusRows"], 4, "샘플 4인 상태표 4줄")
+    c.ok(all(n in st["statusNames"] for n in ["정훈", "태오", "수빈", "유진"]), f"샘플 4인 상태표 이름: {st['statusNames']}")
+    c.ok(sum(1 for b in st["badges"] if b == "🔴 예민주의") >= 1, f"예민주의 배지 ≥1: {st['badges']}")
+    c.ok(sum(1 for b in st["badges"] if b == "✨ 귀인운") >= 1, f"귀인운 배지 ≥1: {st['badges']}")
+    c.ok(sum(1 for b in st["badges"] if b == "🟡 말조심") >= 1, f"말조심 배지 ≥1: {st['badges']}")
+
+    # 6) 저장된 체험 해제 상태로 다시 열면 처음부터 열려 있음
+    stored_unlocked = {
+        "ilju.unlock.v1": "1",
+        "ilju.members.v1": json.dumps([
+            {"name": "정훈", "birth": "1993-02-20", "cal": "s", "leap": False},
+            {"name": "친구", "birth": "1995-05-09", "cal": "s", "leap": False},
+        ], ensure_ascii=False),
+    }
+    ctx3 = load_page(html_path, stored=stored_unlocked)
+    st3 = state(ctx3)
+    c.eq(st3["simLocked"], 0, "저장된 체험 해제 상태로 열면 바로 열림")
+    c.eq(st3["rpBlocks"], 4, "저장된 해제 상태에서도 4개 블록")
     c.ok("🐔 닭띠(계유년) · 일주 동물: 🐵 원숭이(임신일주)" in st["cards"][0], "샘플 첫 카드 띠/일주 표기")
     c.ok("🐴 말띠(경오년)" in st["cards"][1] and "용(갑진일주)" in st["cards"][1], f"태오(1991-02-03, 입춘 전) 카드 표기: {st['cards'][1][:120]}")
 
@@ -1016,12 +1269,14 @@ def main():
             total_fails += 1
             continue
         c = Checks(label)
-        for fn in ("test_static", "test_core", "test_lunar_core"):
+        for fn in ("test_static", "test_core", "test_month_core", "test_lunar_core"):
             try:
                 if fn == "test_static":
                     test_static(label, path, c)
                 elif fn == "test_core":
                     test_core(label, path, c)
+                elif fn == "test_month_core":
+                    test_month_core(label, path, c)
                 else:
                     test_lunar_core(label, path, c)
             except Exception as e:

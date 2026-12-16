@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F7EEDB">
-<title>일주단톡방 — 우리 방 사주 역할극</title>
-<meta name="description" content="친구 생년월일만 넣으면, 우리 단톡방이 어떤 방인지 10초 만에 역할극 카드로 뽑아주는 사주 놀이.">
+<title>일주단톡방 — 이달의 관계 경보 &amp; 귀인 리포트</title>
+<meta name="description" content="친구 생년월일만 넣으면, 이달에 말 조심할 사람·예민한 사람·자주 대화하면 좋은 귀인까지 한눈에! 우리 단톡방 사주 역할극 카드도 무료로.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="일주단톡방">
-<meta property="og:title" content="일주단톡방 — 우리 방 사주 역할극">
-<meta property="og:description" content="친구 생년월일만 넣으면, 우리 단톡방이 어떤 방인지 10초 만에 역할극 카드로! 카톡방에 링크 던지고 친구들과 같이 해보세요.">
+<meta property="og:title" content="일주단톡방 — 이달의 관계 경보 &amp; 귀인 리포트">
+<meta property="og:description" content="친구 생년월일만 넣으면, 이달에 말 조심할 사람·예민한 사람·자주 대화하면 좋은 귀인까지 한눈에! 카톡방에 링크 던지고 같이 봐요.">
 <meta property="og:url" content="https://eidkim9217-hash.github.io/ilju-chat/">
 <meta property="og:image" content="https://eidkim9217-hash.github.io/ilju-chat/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="일주단톡방 — 우리 방 사주 역할극">
+<meta property="og:image:alt" content="일주단톡방 — 이달의 관계 경보 &amp; 귀인 리포트">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="일주단톡방 — 우리 방 사주 역할극">
-<meta name="twitter:description" content="친구 생년월일만 넣으면, 우리 단톡방이 어떤 방인지 10초 만에 역할극 카드로!">
+<meta name="twitter:title" content="일주단톡방 — 이달의 관계 경보 &amp; 귀인 리포트">
+<meta name="twitter:description" content="친구 생년월일만 넣으면, 이달에 말 조심할 사람·예민한 사람·자주 대화하면 좋은 귀인까지 한눈에!">
 <meta name="twitter:image" content="https://eidkim9217-hash.github.io/ilju-chat/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23C13E2B'/%3E%3Crect x='6' y='6' width='52' height='52' rx='8' fill='none' stroke='%23FAF3E3' stroke-opacity='.55' stroke-width='2'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='serif' font-weight='800' font-size='36' fill='%23FAF3E3'%3E一%3C/text%3E%3C/svg%3E">
 <style>
@@ -299,6 +299,49 @@
   .soon{font-size:10.5px;font-weight:800;color:var(--seal);background:var(--seal-soft);padding:2px 7px;border-radius:999px;margin-left:4px;white-space:nowrap}
   .sim-note{padding:0 14px 16px;font-size:11.5px;color:var(--ink-soft);line-height:1.5;background:var(--card);word-break:keep-all}
 
+
+  /* ── 04 이달의 관계 경보 & 귀인 리포트 ── */
+  .taste{padding:14px 13px 13px;background:var(--card);border-bottom:1px dashed var(--line);display:flex;flex-direction:column;gap:8px}
+  .taste-month{display:inline-flex;align-self:flex-start;align-items:center;gap:5px;font-family:'Jua','Pretendard',sans-serif;font-size:14px;color:var(--gold-deep);background:var(--gold-soft);border:1px solid var(--gold-bright);border-radius:999px;padding:4px 12px}
+  .taste-lines{display:flex;flex-direction:column;gap:4px}
+  .taste-lines p{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink);word-break:keep-all}
+  .taste-lines p:first-child{font-weight:800}
+  .taste-teaser{font-size:13px;font-weight:800;line-height:1.5;color:var(--seal);background:var(--seal-soft);border-radius:12px;padding:9px 11px;word-break:keep-all}
+  .locked-report{max-height:560px;overflow:hidden;filter:blur(6px);opacity:.72;-webkit-mask-image:linear-gradient(#000 38%, transparent 100%);mask-image:linear-gradient(#000 38%, transparent 100%);pointer-events:none;user-select:none;-webkit-user-select:none}
+  .lock-overlay{background:linear-gradient(180deg, transparent 0%, var(--card) 40%, var(--card) 100%)}
+  .report{padding:14px 12px;display:flex;flex-direction:column;gap:12px;background:var(--card)}
+  .rp-block{border:1px solid var(--line);border-radius:16px;padding:12px 13px;background:var(--card-2);min-width:0}
+  .rp-h{font-family:'Jua','Pretendard',sans-serif;font-size:15px;color:var(--ink);line-height:1.3;margin-bottom:8px}
+  .rp-sub{display:inline-block;font-family:'Pretendard',sans-serif;font-size:10.5px;font-weight:800;color:var(--gold-deep);background:var(--gold-soft);border-radius:999px;padding:2px 7px;margin-left:4px;vertical-align:2px;white-space:nowrap}
+  .rp-pair{border-radius:12px;padding:10px 11px;margin-bottom:8px;border:1px solid var(--line);background:var(--card)}
+  .rp-pair:last-child{margin-bottom:0}
+  .rp-danger{border-color:rgba(193,62,43,.32);background:linear-gradient(180deg, var(--seal-soft), var(--card) 70%)}
+  .rp-good{border-color:var(--gold-bright);background:linear-gradient(180deg, var(--gold-soft), var(--card) 70%)}
+  .rp-names{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:800;font-size:14.5px;color:var(--ink);margin-bottom:4px;word-break:keep-all}
+  .rp-vs{font-size:11px;font-weight:800;color:var(--seal);background:var(--seal-soft);border-radius:999px;padding:1px 7px}
+  .rp-chip{font-size:10.5px;font-weight:800;color:var(--seal);background:var(--seal-soft);border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .rp-chip-good{color:var(--gold-deep);background:var(--gold-soft)}
+  .rp-why{margin:0 0 6px;font-size:12.5px;line-height:1.55;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+  .rp-tiprow{font-size:12px;line-height:1.5;color:var(--ink-soft);margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+  .rp-tiprow b{display:inline-block;color:var(--ink);font-size:11.5px;margin-right:4px}
+  .st-list{display:flex;flex-direction:column;gap:7px}
+  .st-row{display:flex;gap:8px;align-items:flex-start;padding:8px 9px;border-radius:12px;background:var(--card);border:1px solid var(--line);min-width:0}
+  .st-badge{flex:0 0 auto;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap;line-height:1.3}
+  .st-red{color:var(--seal);background:var(--seal-soft)}
+  .st-yellow{color:var(--gold-deep);background:var(--gold-soft)}
+  .st-green{color:#1C6A44;background:rgba(46,139,91,.14)}
+  .st-purple{color:#5B3E9C;background:rgba(123,86,200,.14)}
+  @media (prefers-color-scheme: dark){
+    .st-green{color:#8FE0B4;background:rgba(88,192,142,.16)}
+    .st-purple{color:#CBB6FF;background:rgba(150,120,240,.18)}
+  }
+  .st-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+  .st-name{font-size:13px;font-weight:800;color:var(--ink)}
+  .st-tip{font-size:12px;line-height:1.45;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+  .cc-teaser{display:flex;gap:8px;align-items:flex-start;background:var(--bubble);border:1.5px dashed var(--gold-bright);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow-sm)}
+  .cc-teaser-ico{font-size:20px;line-height:1.15;flex:0 0 auto}
+  .cc-teaser-txt{font-size:13px;font-weight:700;line-height:1.5;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+
   /* ── Footer ── */
   .foot{margin-top:22px}
   .foot-card{border:1.5px dashed var(--line);border-radius:18px;padding:14px 16px;background:var(--card);color:var(--ink-soft)}
@@ -316,7 +359,7 @@
 
   <header class="hero">
     <div class="hero-top">
-      <div class="eyebrow">사주 역할극 시제품 <span class="ver">v0.1</span></div>
+      <div class="eyebrow">사주 역할극 · 이달의 관계 리포트 <span class="ver">v0.1</span></div>
       <div class="seal" aria-hidden="true">
         <svg viewBox="0 0 64 64" width="50" height="50">
           <rect x="3" y="3" width="58" height="58" rx="10" fill="none" stroke="currentColor" stroke-width="4"/>
@@ -327,12 +370,12 @@
       </div>
     </div>
     <h1 class="hero-title">일주<span class="tt">단톡방</span></h1>
-    <p class="hero-lede">친구 생년월일만 넣으면, 우리 단톡방이 <b>어떤 방인지</b> 10초 만에 역할극 카드로 뽑아주는 사주 놀이.</p>
+    <p class="hero-lede">친구 생년월일만 넣으면, 우리 단톡방이 <b>어떤 방인지</b> + <b>이달에 말 조심할 사람·예민한 사람·자주 대화하면 좋은 귀인</b>까지 10초 만에 뽑아주는 사주 놀이.</p>
     <nav class="chips" aria-label="섹션 바로가기">
       <button type="button" class="chip" data-go="sec-members">① 멤버</button>
       <button type="button" class="chip" data-go="sec-cards">② 일주 카드</button>
       <button type="button" class="chip" data-go="sec-roomcard">③ 역할극 카드</button>
-      <button type="button" class="chip chip-hot" data-go="sec-sim">④ 🔒 풀버전 대화</button>
+      <button type="button" class="chip chip-hot" data-go="sec-sim">④ 🔒 이달의 관계 리포트</button>
     </nav>
   </header>
 
@@ -373,7 +416,7 @@
         <span class="sec-no">03</span>
         <div class="sec-ht">
           <h2>우리 단톡방 역할극 카드 <span class="free-tag">무료</span></h2>
-          <p>2명 이상이면 자동 완성 · 캡처해서 단톡방에 던져 보세요.</p>
+          <p>2명 이상이면 자동 완성 · 이달의 방 온도 &amp; 관계 경보 티저 포함 · 캡처해서 단톡방에 던져 보세요.</p>
         </div>
       </div>
       <div id="roomCard"></div>
@@ -391,13 +434,13 @@
       <div class="sec-head">
         <span class="sec-no">04</span>
         <div class="sec-ht">
-          <h2>🔒 이 멤버들이 실제 카톡방에서 대화하면? <span class="price-tag">20줄 풀버전 · 990원</span></h2>
-          <p>앞 3줄은 무료 맛보기 · 나머지 17줄과 케미 분석은 990원 풀버전이에요.</p>
+          <h2>🔒 이달의 관계 경보 &amp; 귀인 리포트 <span class="price-tag">풀버전 · 990원</span></h2>
+          <p>이번 달 월운(月運)으로 <b>대화 피해야 할 조합 · 지금 예민한 사람 · 자주 대화하면 좋은 귀인</b>을 미리 봅니다. 위 맛보기는 무료, 아래 4개 블록은 990원 풀버전이에요.</p>
         </div>
       </div>
       <div class="sim-shell" id="simShell">
         <div class="sim-head">
-          <div class="sim-title" id="simTitle">우리 단톡방</div>
+          <div class="sim-title" id="simTitle">우리 단톡방 · 이달의 관계 리포트</div>
           <div class="sim-meta" id="simMeta"></div>
         </div>
         <div id="simBody"></div>
@@ -413,9 +456,10 @@
         <li>일주는 양력 생년월일을 율리우스 적일(JDN)로 계산한 <b>60갑자 일주</b>예요. 예) 1993-02-20 → 임신(壬申) 일주(원숭이) · 닭띠(계유년)</li>
         <li>음력으로 넣으면 <b>한국천문연구원(KASI) 음력표</b>(1900~2050)로 양력 날짜를 먼저 계산해요. 인터넷 없이 계산하고, 윤달이 있는 해·달은 <b>윤달</b> 칸이 나타나요.</li>
         <li><b>띠</b>는 태어난 해(입춘 무렵 2월 4일 기준)의 동물, <b>일주</b>는 태어난 날의 동물이라 서로 달라요. 2월 4일 이전 생일은 전년도 띠로 계산해요.</li>
-        <li>대화와 분석은 사주를 소재로 한 <b>규칙 기반 가상 역할극</b>이에요. 실제 성향·운명·관계를 단정하지 않아요.</li>
+                <li>이달의 관계 리포트는 일주와 월운을 소재로 한 <b>규칙 기반 재미 분석</b>이에요. 실제 성향·운명·관계를 단정하지 않아요.</li>
+        <li><b>월운(月運)</b>은 절기 입절일을 대략적인 날짜(±1일)로 잡고 오호둔월법으로 계산해요. 예) 2026-12-16 → 2026년 12월 · 경자(庚子)월</li>
         <li>입력한 이름·생년월일은 이 브라우저에만 저장되고 서버로 전송되지 않아요. 대신 <b>초대 링크에는 방 멤버 정보가 함께 담겨요</b> — 공개된 단톡방에만 공유해 주세요.</li>
-        <li>시제품 v0.1 — 990원 결제는 아직 연결되지 않았어요. <b>'시제품 체험'</b> 버튼으로 풀버전을 미리 열어볼 수 있어요.</li>
+        <li>시제품 v0.1 — 990원 결제는 아직 연결되지 않았어요. <b>'시제품 체험'</b> 버튼으로 4개 블록 풀버전을 미리 열어볼 수 있어요.</li>
       </ul>
     </div>
   </footer>
@@ -579,6 +623,66 @@ function yearGanjiFromYMD(y, mo, d){
 function yearGanjiFromBirth(birth){
   const p = parseBirth(birth);
   return p ? yearGanjiFromYMD(p.y, p.mo, p.d) : null;
+}
+
+/* ============================================================
+   2-0. 월운(月運) — 절기 입절일 기준 월간지 (오호둔월법)
+   ------------------------------------------------------------
+   월지는 태양의 절기(입절일)로 바뀐다. 여기서는 입절일을
+   대략적인 날짜(±1일)로 두고, 입춘 기준 년간에 오호둔월법을
+   적용해 월간을 정한다. 예) 2026-12-16 → 병오년 자월 = 경자(庚子)월
+   ============================================================ */
+const BRANCH_EL = ['수','토','목','목','토','화','화','토','금','금','토','수'];
+const MONTH_TERMS = [
+  {mo:1,  d:6, branch:1,  term:'소한'},   // 축월
+  {mo:2,  d:4, branch:2,  term:'입춘'},   // 인월
+  {mo:3,  d:6, branch:3,  term:'경칩'},   // 묘월
+  {mo:4,  d:5, branch:4,  term:'청명'},   // 진월
+  {mo:5,  d:6, branch:5,  term:'입하'},   // 사월
+  {mo:6,  d:6, branch:6,  term:'망종'},   // 오월
+  {mo:7,  d:7, branch:7,  term:'소서'},   // 미월
+  {mo:8,  d:7, branch:8,  term:'입추'},   // 신월
+  {mo:9,  d:8, branch:9,  term:'백로'},   // 유월
+  {mo:10, d:8, branch:10, term:'한로'},   // 술월
+  {mo:11, d:7, branch:11, term:'입동'},   // 해월
+  {mo:12, d:7, branch:0,  term:'대설'}    // 자월
+];
+function monthBranchFromYMD(mo, d){
+  let br = 0, term = '대설';   // 1월 6일 전이면 전년 12월 대설 이후 = 자월
+  for (let i = 0; i < MONTH_TERMS.length; i++){
+    const t = MONTH_TERMS[i];
+    if (mo > t.mo || (mo === t.mo && d >= t.d)){ br = t.branch; term = t.term; }
+  }
+  return {branch: br, term: term};
+}
+function monthGanjiFromYMD(y, mo, d){
+  if (!(y >= 1900 && y <= 2100 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return null;
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  const yg = yearGanjiFromYMD(y, mo, d);        // 입춘(2/4) 기준 년간지
+  const bt = monthBranchFromYMD(mo, d);
+  const br = bt.branch;
+  const inStem = ((yg.stem % 5) * 2 + 2) % 10;  // 인월의 천간 (오호둔월법)
+  const order = (br - 2 + 12) % 12;             // 인=0, 묘=1 … 축=11
+  const stem = (inStem + order) % 10;
+  let idx = 0;
+  for (let i = 0; i < 60; i++){ if (i % 10 === stem && i % 12 === br){ idx = i; break; } }
+  const st = STEMS[stem], b = BRANCHES[br];
+  const name = st.ch + b.ch + '월';
+  return {
+    idx: idx, stem: stem, branch: br, st: st, br: b, term: bt.term,
+    chars: st.ch + b.ch, hanja: st.hanja + b.hanja,
+    stemEl: elOfStem(stem), branchEl: BRANCH_EL[br],
+    year: y, month: mo,
+    name: name,
+    label: y + '년 ' + mo + '월 · ' + st.ch + b.ch + '(' + st.hanja + b.hanja + ')월',
+    shortLabel: y + '년 ' + mo + '월 · ' + name,
+    termLabel: bt.term + ' 이후 ' + name
+  };
+}
+function monthGanjiFromDate(dt){
+  const d = dt || new Date();
+  return monthGanjiFromYMD(d.getFullYear(), d.getMonth() + 1, d.getDate());
 }
 
 /* ============================================================
@@ -895,162 +999,6 @@ function roomTitle(list){
 }
 
 /* ============================================================
-   4. 단톡방 대화 시나리오 (6종 × 20줄)
-   ============================================================ */
-const SCENARIOS = [
-  {
-    id:'trip', name:'주말 여행', icon:'🚞',
-    beats:[
-      {k:['initiator','organizer','hyper','challenger'], L:['다들 이번 주말 뭐 해? 날씨 미쳤다던데','이번 주말에 우리 어디 좀 다녀오자']},
-      {k:['supporter','joker','hyper','foodie'], L:['오 좋아 좋아!! 나 토요일 비어 있음','가자 가자 ㅋㅋ 어디 가는데?']},
-      {k:['initiator','hyper','challenger'], L:['강릉 어때? 기차 타고 2시간이면 감','양평이나 가평도 좋지 않냐']},
-      {k:['foodie'], L:['강릉 가면 초당순두부는 먹어야지 ㅋㅋ','가서 뭐 먹을지부터 정하자']},
-      {k:['organizer','accountant'], L:['그럼 내가 기차부터 찾아볼게. {@other|는} 숙소 좀 봐줘','예산은 1인당 15만원 선으로 잡자']},
-      {k:['observer','mediator','supporter'], L:['ㅇㅇ 난 어디든 좋아','나는 아무거나 괜찮아 ㅋㅋ']},
-      {k:['doubt','procrast','analyst'], L:['강릉 주말에 사람 엄청 많다던데… 괜찮을까?','기차표 벌써 다 팔린 거 아님?']},
-      {k:['accountant','organizer'], L:['숙소 2인실 12만원이네. 1박이면 나눠서 3만원꼴','지금 예약 안 하면 저녁엔 20만원 넘어감 ㄷㄷ']},
-      {k:['ghost'], L:['ㅇㅇ 지금 봤다 ㅋㅋ 나도 갈래 어디 가는데?','(한 시간 뒤) 미안 폰 못 봄 ㅋㅋ 나도 끼워줘']},
-      {k:['hyper','challenger'], L:['일단 예약부터 질러놓자! 취소는 그때 생각하자고','지금 안 잡으면 주말에 다 나감!!']},
-      {who:'clashA', L:['야 {@clashB} 이거 진짜 괜찮은 거 맞냐?','{@clashB|는} 어떻게 생각해? 나는 강릉 쪽']},
-      {who:'clashB', L:['그건 아닌 것 같은데… 난 다른 데가 낫지','돈 아깝다 진짜 ㅋㅋ 가까운 데 가자']},
-      {k:['mediator','supporter','joker'], L:['ㅋㅋㅋ 누가 싸운 거 아니지? 다 좋아 다 좋아','둘 티키타카 장난 아니다 ㅋㅋ']},
-      {k:['joker','supporter'], L:['야 {@other} 또 잠수 탔네 ㅋㅋㅋ','{@ghost} 어디 갔어 ㅋㅋㅋ']},
-      {k:['analyst','accountant'], L:['정리하면 기차 4만원 + 숙소 6만원 = 1인당 10만원선','예약은 오늘 자정 전에 끝내는 게 맞음']},
-      {k:['nightowl','observer','mediator'], L:['이런 여행은 밤에 바다 보러 가야 제맛인데','나는 은근히 밤바다 기대 중 ㅎㅎ']},
-      {k:['doubt','procrast','observer'], L:['아 근데 숙소 어디로 할지는 좀 더 보고…','토요일 비 온다던데 괜찮겠어?']},
-      {k:['organizer','initiator'], L:['그럼 강릉으로 확정! 내가 기차표 결제할게','좋았어, 강릉 확정. 다들 토요일 아침 9시까지 역']},
-      {k:['supporter','joker','foodie'], L:['ㅋㅋㅋ 총무는 역시 {@organizer} ㅋㅋ','콜!! 난 카메라 챙길게']},
-      {k:['joker','supporter','mediator','hyper'], L:['여행 계획 끝! 안 오는 사람 바보 ㅋㅋ','정리 완벽하다 ㅋㅋ 이 방 최고']}
-    ]
-  },
-  {
-    id:'dinner', name:'금요일 저녁 메뉴', icon:'🍽️',
-    beats:[
-      {k:['initiator','organizer','hyper'], L:['금요일 저녁 다들 시간 돼? 오랜만에 한잔하자','금요일에 뭐 먹을지 지금 정해야 함 ㅋㅋ']},
-      {k:['supporter','joker','hyper'], L:['오 좋아!! 난 금요일 완전 오키','7시 맞지? 나는 된다']},
-      {k:['foodie'], L:['무조건 고기 가야 됨','난 마라탕 땡긴다 진짜']},
-      {k:['hyper','challenger'], L:['고기 콜!! 지금 예약 걸자','둘 다 가능 ㅋㅋ 난 매운 거 환영']},
-      {k:['organizer','accountant'], L:['7시는 자리 없을 수 있으니 6시 반으로 잡자','다섯 명이면 이인석+삼인석 예약해야 됨']},
-      {k:['observer','mediator'], L:['ㅇㅇ 난 아무거나 잘 먹어','나 매운 것만 빼주면 다 좋아']},
-      {k:['doubt','procrast'], L:['마라탕은 웨이팅 길다던데… 괜찮을까?','금요일 저녁이면 어디든 사람 많겠지?']},
-      {k:['analyst'], L:['지난주에 성수 갔을 때 7시에 30분 기다렸음','예약 가능한 곳부터 확인하는 게 빠름']},
-      {k:['ghost'], L:['ㅇㅇ 지금 봤다 ㅋㅋ 뭐 먹는데?','(30분 뒤) 나도 금요일 가능!!']},
-      {k:['challenger','hyper'], L:['예약 안 되면 그냥 돌아다니다 들어가는 거지 뭐','사람 많은 데 가야 분위기 산다 ㅋㅋ']},
-      {who:'clashA', L:['그래서 {@clashB|는} 뭐 먹고 싶은데?','{@clashB|는} 고기 좋아? 난 고기 콜']},
-      {who:'clashB', L:['고기는 지난주에 먹었잖아 ㅋㅋ 초밥 가자','난 매운 거 싫다고 했잖아 ㅋㅋ 다른 거 먹자']},
-      {k:['mediator','joker','supporter'], L:['ㅋㅋㅋ 둘 취향이 완전 정반대네','싸우지 말고 회 먹자, 회 ㅋㅋ']},
-      {k:['joker','supporter'], L:['{@ghost} 또 뒤늦게 등장 ㅋㅋㅋ','야 {@clashA|와} {@clashB|는} 왜 맨날 티격태격이냐 ㅋㅋ']},
-      {k:['accountant'], L:['1인당 3만원 정도 잡으면 되겠다. 더치페이 ㅇㅋ?','술값은 따로 계산하자 ㅋㅋ']},
-      {k:['foodie'], L:['디저트는 따로 사는 거지? 난 그거 기대 중','2차는 카페 말고 디저트 맛집으로 가자']},
-      {k:['nightowl','observer'], L:['밤에 2차로 카페 갈 곳 알아둠. 분위기 좋음','난 2차는 커피 말고 달달한 거']},
-      {k:['organizer','initiator'], L:['그럼 금요일 6시 반, 성수 초밥집으로 예약할게','결정! 내가 예약 링크 공유할게']},
-      {k:['supporter','joker'], L:['총무는 역시 {@organizer} ㅋㅋ 수고비는 맛있는 걸로','콜!! 6시 반 맞춤']},
-      {k:['mediator','supporter','hyper'], L:['이 방엔 {@organizer|가} 있어서 걱정 없다 진짜','금요일 어서 오고 싶다 ㅋㅋ']}
-    ]
-  },
-  {
-    id:'gift', name:'생일 선물 고르기', icon:'🎁',
-    beats:[
-      {k:['initiator','organizer','hyper'], L:['다음 주 {@hero} 생일인데 다들 알고 있지?','야 {@hero} 생일 선물 뭐 살지 정하자']},
-      {k:['supporter','joker'], L:['아 맞다!! 나 뭐 사줄지 고민 중이었음','케이크는 내가 사갈게 ㅋㅋ']},
-      {k:['joker','hyper'], L:['선물은 마음이지 ㅋㅋ 근데 마음만 주면 섭섭하니까 뭐라도 사자','선물 고르는 거 나한테 맡겨 ㅋㅋ']},
-      {k:['foodie'], L:['선물보다 생일 날 맛집 예약이 먼저 아님? ㅋㅋ','생일날 먹을 케이크는 내가 고를게']},
-      {k:['accountant'], L:['5명이서 2만원씩 모으면 10만원','예산 10만원 선으로 맞추자']},
-      {k:['organizer'], L:['그럼 내가 링크 하나 만들어서 다 같이 고르자','내가 공동구매 링크 만들어 올게']},
-      {k:['doubt','procrast'], L:['10만원으로 무선이어폰은 좀 애매하지 않나?','보내는 사람 이름은 누구로 할 거야?']},
-      {k:['analyst'], L:['검색해보니 배송이 2~3일 걸림. 오늘 주문해야 생일 전에 옴','가격 비교해보니까 여기가 제일 싸다']},
-      {k:['ghost'], L:['(한 시간 뒤) ㅇㅇ 뭐 사는데? 나도 보탤게 ㅋㅋ','(두 시간 뒤) 미안 늦었어 ㅋㅋ 나도 낼게']},
-      {k:['hyper','challenger'], L:['그냥 다 같이 모여서 파티하자!! 선물은 모아서 하나 크게 사주자','생일 파티는 크게 하자 ㅋㅋ']},
-      {who:'clashA', L:['{@clashB|는} 뭐가 좋다고 생각해? 무선이어폰? 향수?','{@clashB|는} 선물 뭐로 하는 게 좋을까?']},
-      {who:'clashB', L:['무선이어폰은 이미 있어. 실용적인 걸로 바꾸자','난 향수가 무난할 것 같은데']},
-      {k:['mediator','supporter'], L:['둘 다 일리 있다 ㅋㅋ 예쁜 거면 다 좋아','ㅋㅋㅋ 고르는 거로 싸우는 것도 웃기다']},
-      {k:['joker','supporter'], L:['그럼 {@clashA|와} {@clashB|가} 같이 골라서 센스 보여주기 ㅋㅋ','둘이 쇼핑 가서 고르고 오면 딱 좋겠다 ㅋㅋ']},
-      {k:['observer','accountant'], L:['난 고르는 건 잘 못하니까 결제만 할게 ㅋㅋ','송금은 내가 제일 빨라']},
-      {k:['supporter','nightowl'], L:['손편지도 같이 쓰자!! 다 같이 한 줄씩','카드도 같이 쓰자 ㅋㅋ 다들 한 줄씩']},
-      {k:['nightowl','observer'], L:['생일 당일에 다 같이 사진 찍자 ㅎㅎ','당일날 깜짝 준비하는 거 찬성']},
-      {k:['organizer','initiator'], L:['정리! 예산 10만원, 향수+케이크, 내가 주문 링크 공유할게','좋아 그럼 향수+케이크로 확정하고 내가 주문할게']},
-      {k:['foodie'], L:['파티 장소는 내가 알던 데로 예약해도 돼?','케이크는 내가 맛있는 집으로 고를게 ㅋㅋ']},
-      {k:['supporter','joker','hyper'], L:['{@hero|야} 축하해 미리 ㅋㅋㅋㅋ','당일날 깜짝 이벤트 준비 중 ㅋㅋ 조용히 해']}
-    ]
-  },
-  {
-    id:'burn', name:'밤 12시 급발진 번개', icon:'⚡',
-    beats:[
-      {k:['initiator','hyper','challenger'], L:['안 자는 사람? 지금 당장 나갈 사람?','야 나 지금 갑자기 생각났는데 다들 뭐 해']},
-      {k:['hyper','challenger'], L:['나 지금 나갈 수 있음 ㅋㅋㅋ','오늘 안 나가면 손해다 진짜']},
-      {k:['supporter','joker'], L:['나도!! 이런 거 좋아 ㅋㅋ','잠옷인데 갈아입고 10분만 줘']},
-      {k:['doubt','procrast'], L:['지금 열두 시 넘었어… 진짜로?','내일 출근인데 괜찮겠어?']},
-      {k:['challenger','hyper'], L:['출근은 내일의 나한테 맡기자 ㅋㅋ','이런 게 추억이지 뭐']},
-      {k:['organizer','initiator'], L:['그럼 어디로? 홍대가 제일 가까움','일단 목적지부터 정하자']},
-      {k:['observer','supporter'], L:['ㅇㅇ 나 불려나온 거면 무조건 감 ㅋㅋ','난 어디든 불러만 주면 감']},
-      {k:['analyst'], L:['막차가 12시 40분임. 그거 타셔야 됨','택시비 왕복 3만원 정도 나옴']},
-      {k:['ghost'], L:['(30분 뒤) ㅇㅇ 나도 갈게 지금 나섬!','(20분 뒤) 어디 집합이야? 나 지금 나옴']},
-      {k:['hyper','challenger'], L:['일단 코인노래방 잡고? 야구 직관은 다음에','목적지는 홍대 코인노래방 어때?']},
-      {who:'clashA', L:['{@clashB|는} 오면 안 될 것 같은데? ㅋㅋ 잠 많은 거 아냐?','{@clashB|는} 진짜 나올 거야? 반신반의함 ㅋㅋ']},
-      {who:'clashB', L:['누가 잠 많다고 했어. 나 지금 부르는 거면 바로 나감','아니 난 코인노래방보다 다른 게 하고 싶은데']},
-      {k:['joker','supporter'], L:['ㅋㅋㅋㅋ 이 시각에 이 대화 실환가','이 방은 이 시간에 제일 활발하네 ㅋㅋ']},
-      {k:['mediator'], L:['자자 둘 다 오면 되잖아 ㅋㅋ 다 같이 가','둘 다 나오면 되잖아 ㅋㅋ']},
-      {k:['foodie'], L:['가서 떡볶이 먹자 출출한데','가면 포차부터 가야지 ㅋㅋ']},
-      {k:['nightowl'], L:['이 시간에 나가면 길에 우리밖에 없어 ㅋㅋ 분위기 좋다','밤 공기가 좋아서 지금 나가면 기분 최고임']},
-      {k:['accountant'], L:['택시비는 각자 내자 ㅋㅋ 내일 괴로워질 거 생각 안 하는 게 더 무서움','택시비 각자 내는 걸로. 나는 내일 후회할 예정']},
-      {k:['initiator','organizer'], L:['결론: 10분 뒤 홍대역 앞 집합. 안 오면 스크린샷 공유함 ㅋㅋ','좋아, 10분 뒤 홍대역 앞! 늦으면 단톡방에 박제함']},
-      {k:['supporter','joker'], L:['ㅋㅋㅋㅋ 10분 뒤 출발한다','출발 ㅋㅋㅋ']},
-      {k:['hyper','challenger','joker'], L:['이 방 진짜 미쳤다 ㅋㅋㅋ','오늘 밤 최고의 결정이다']}
-    ]
-  },
-  {
-    id:'mt', name:'모임 MT 잡기', icon:'🏕️',
-    beats:[
-      {k:['initiator','organizer'], L:['이번 달에 모임 MT 한 번 크게 가자','이번 달에 우리 단체로 MT 가자']},
-      {k:['organizer'], L:['장소는 가평이랑 양평 중에 고르면 됨','장소는 가평/양평 두 군데로 좁혀봤어']},
-      {k:['hyper','challenger'], L:['가자!! 나 작년에 못 갔으니까 이번엔 무조건','좋아 무조건 가야지 ㅋㅋ']},
-      {k:['supporter','joker'], L:['오오 좋다 ㅋㅋ 몇 명 오는데?','좋아요!! 몇 명 오는데?']},
-      {k:['accountant'], L:['회비는 1인당 5만원 정도면 충분할 듯','회비 5만원이면 숙소+고기까지 가능함']},
-      {k:['doubt','procrast'], L:['날짜부터 정해야지. 언제가 좋을까?','날짜는 언제로 할 거야?']},
-      {k:['analyst'], L:['가장 좋은 건 다음 달 첫째 주 주말임. 그때 날씨 제일 좋음','날짜는 다음 달 첫째 주가 제일 여유로움']},
-      {k:['foodie'], L:['고기랑 술 얘기 나오면 나 없으면 안 됨 ㅋㅋ','장보기 리스트는 내가 짜도 되지? ㅋㅋ']},
-      {k:['ghost'], L:['(두 시간 뒤) ㅇㅇ 나도 감!!','(세 시간 뒤) 나도 끼워줘 ㅋㅋ']},
-      {k:['challenger','hyper'], L:['그냥 1박 2일로 잡자. 하루는 아깝잖아','1박 2일 콜!']},
-      {who:'clashA', L:['{@clashB|는} 1박 하는 거 어때?','{@clashB|는} 그 날짜 가능해?']},
-      {who:'clashB', L:['전날 회식 있으면 못 감 ㅋㅋ 무조건 참석은 무리지','그 주는 좀 빡세. 다른 날은 안 되나?']},
-      {k:['mediator'], L:['그럼 참석 가능한 날짜 먼저 투표하자','날짜 투표 먼저 돌리자']},
-      {k:['joker','supporter'], L:['투표 링크 만들면 {@ghost|는} 꼭 사흘 뒤에 답함 ㅋㅋ','투표 올리면 {@ghost|가} 제일 늦게 할 듯 ㅋㅋ']},
-      {k:['organizer'], L:['내가 공지 올릴게. 장소 가평, 1박 2일, 회비 5만원','공지 정리해서 올릴게. 가평, 1박 2일, 5만원']},
-      {k:['foodie'], L:['장볼 목록은 내가 짤게 ㅋㅋ 고기는 필수임','장보기 목록 내가 짤게 ㅋㅋ 고기 필수']},
-      {k:['doubt','observer'], L:['비 오면 프로그램은 어디서 할 거야?','우천 시 계획도 있으면 좋겠다']},
-      {k:['accountant'], L:['예약금은 캡처해서 단톡방에 올리자. 정산 깔끔하게','예약금은 캡처해서 공유해 줘. 정산 깔끔하게']},
-      {k:['supporter','joker'], L:['기대된다 진짜 ㅋㅋㅋ','벌써 기대된다 ㅋㅋ']},
-      {k:['initiator','organizer'], L:['그럼 확정! 다들 돈 보내고 공지 확인해','확정! 다들 회비 보내고 공지 확인해']}
-    ]
-  },
-  {
-    id:'news', name:'깜짝 결혼 소식', icon:'💌',
-    beats:[
-      {who:'hero', L:['다들 자고 있나… 나 하루 종일 고민했는데 말할 게 있어','잠깐 다들 들어줄 수 있어? 중요한 얘기가 있어']},
-      {k:['supporter','joker','hyper'], L:['뭐야 왜 이래 무섭게 ㅋㅋ','고백인가요? ㅋㅋㅋ']},
-      {who:'hero', L:['나 다음 달에 결혼해','나 다음 달에 결혼하게 됐어…']},
-      {k:['hyper','challenger'], L:['뭐????? 진짜?????','미쳤다!!! 진짜야??']},
-      {k:['joker','supporter'], L:['ㅋㅋㅋㅋㅋㅋㅋㅋ 축하해ㅠㅠ','미쳤다 진짜 축하해!!']},
-      {k:['analyst'], L:['ㅋㅋㅋ 전혀 예상 못 했는데… 날짜는 언제야?','전혀 예상 못 했어. 날짜는 언제야?']},
-      {k:['doubt','procrast'], L:['다음 달이면 준비 얼마나 남았어? 시간 괜찮나?','다음 달이면 시간이 좀 빠듯한데 괜찮겠어?']},
-      {k:['organizer'], L:['우리가 뭐 도와줄 거 없어? 준비할 거 있으면 말해','우리가 도와줄 게 있으면 말해 ㅋㅋ']},
-      {k:['ghost'], L:['(한 시간 뒤) ㅇㅇ 이거 진짜야?? 축하해!!','(두 시간 뒤) 미안 늦었어 ㅠㅠ 진짜 축하해!!']},
-      {k:['challenger','hyper'], L:['니가 먼저 프러포즈한 거야?','프러포즈는 어떻게 했어?']},
-      {who:'clashA', L:['{@clashB|는} 이 소식 왜 나한테 안 알려준 거야 ㅋㅋ','{@clashB|는} 알고 있었어? 나만 몰랐네 ㅋㅋ']},
-      {who:'clashB', L:['나도 지금 알았어 ㅋㅋ 나만 빼고 다 아는 거 아냐?','나도 방금 알았어 ㅋㅋ']},
-      {k:['mediator','supporter'], L:['ㅋㅋㅋ 다들 놀란 건 같다. 일단 축하부터!','ㅋㅋㅋ 일단 축하부터 하자!']},
-      {k:['foodie'], L:['축하 파티는 내가 아는 집에서 하자 ㅋㅋ','축하 파티 메뉴는 내가 책임진다 ㅋㅋ']},
-      {k:['accountant'], L:['축의금은 얼마 정도 하지… 다들 같은 금액으로 맞추자','축의금 다들 같은 금액으로 맞추자']},
-      {k:['supporter','joker'], L:['다들 몰려가서 선물은 모아서 하나 크게 사주자','선물은 모아서 하나 크게 사주자 ㅋㅋ']},
-      {k:['nightowl','observer'], L:['이런 소식은 밤에 들어야 제맛인데 ㅋㅋ 진심으로 축하해','와 진짜 축하해 ㅎㅎ']},
-      {k:['organizer','initiator'], L:['정리: 다음 주에 모여서 다 같이 선물 준비하자','그럼 다음 주에 모여서 선물 준비하자']},
-      {k:['joker','hyper'], L:['이 방 오늘 뉴스 수준 실환가 ㅋㅋ','오늘 단톡방 레전드다 ㅋㅋ']},
-      {who:'hero', L:['다들 고마워ㅜㅜ 진짜 축하 받으니 실감 난다','고마워 다들ㅜㅜ 진짜 고맙다']}
-    ]
-  }
-];
-
-/* ============================================================
    5. 시드 랜덤 · 대화 생성
    ============================================================ */
 function hashStr(s){
@@ -1067,140 +1015,269 @@ function mulberry32(a){
   };
 }
 
-function buildSim(list, pairs, rng){
-  const n = list.length;
-  const hero = Math.floor(rng() * n);
-  const scenario = SCENARIOS[Math.floor(rng() * SCENARIOS.length)];
-  const counts = list.map(() => 0);
-  const kindIdx = {};
-  list.forEach((m, i) => { if (!(m.meta.kind in kindIdx)) kindIdx[m.meta.kind] = i; });
-  const nm = i => list[i].dn;
-  const otherOf = (exclude, r) => {
-    if (n < 2) return exclude;
-    let k = Math.floor(r() * (n - 1));
-    if (k >= exclude) k++;
-    return k;
-  };
-  let last = -1;
-  const lines = [];
-  scenario.beats.forEach(beat => {
-    let sp;
-    if (beat.who === 'hero') sp = hero;
-    else if (beat.who === 'clashA') sp = pairs.clash ? pairs.clash.a : hero;
-    else if (beat.who === 'clashB') sp = pairs.clash ? pairs.clash.b : Math.floor(rng() * n);
-    else {
-      const k = beat.k || [];
-      let cands = [];
-      for (let i = 0; i < n; i++) if (i !== last && k.includes(list[i].meta.kind)) cands.push(i);
-      if (!cands.length) for (let i = 0; i < n; i++) if (k.includes(list[i].meta.kind)) cands.push(i);
-      if (!cands.length) for (let i = 0; i < n; i++) if (i !== last) cands.push(i);
-      if (!cands.length) cands = [0];
-      const w = cands.map(i => 1 / (counts[i] + 1));
-      const tot = w.reduce((a, b) => a + b, 0);
-      let r = rng() * tot, pick = cands[0];
-      for (let j = 0; j < cands.length; j++){ r -= w[j]; if (r <= 0){ pick = cands[j]; break; } pick = cands[j]; }
-      sp = pick;
-    }
-    if (sp === last && n > 1) sp = otherOf(sp, rng);
-    const pool = beat.L;
-    const raw = pool[Math.floor(rng() * pool.length)];
-    const text = raw.replace(/\{@([a-zA-Z]+)(?:\|([가-힣]))?\}/g, (_, key, p) => {
-      let name;
-      if (key === 'hero') name = nm(hero);
-      else if (key === 'clashA') name = nm(pairs.clash ? pairs.clash.a : hero);
-      else if (key === 'clashB') name = nm(pairs.clash ? pairs.clash.b : otherOf(sp, rng));
-      else if (key === 'other') name = nm(otherOf(sp, rng));
-      else if (Object.prototype.hasOwnProperty.call(kindIdx, key)){
-        let idx = kindIdx[key];
-        if (idx === sp) idx = otherOf(sp, rng);
-        name = nm(idx);
-      } else name = nm(otherOf(sp, rng));
-      return p ? josa(name, p) : name;
-    });
-    counts[sp]++; last = sp;
-    lines.push({sp, text});
-  });
-  return {scenario, lines, hero};
-}
-
 /* ============================================================
-   6. 풀버전 분석 — 사주쌤 한마디 · 오래 가는 법
+   6. 이달의 관계 경보 & 귀인 리포트 (월운 × 일주)
+   ------------------------------------------------------------
+   월운(月運)의 천간·지지 오행을 멤버 일주와 비교해
+   충돌(예민) · 시너지(귀인) 를 규칙으로 점수화한다.
    ============================================================ */
-function buildVerdict(list, sim){
-  const out = [];
-  const c = {};
-  list.forEach(m => { c[m.meta.el] = (c[m.meta.el] || 0) + 1; });
-  const top = Object.entries(c).sort((a, b) => b[1] - a[1])[0];
-  if (top[1] === 1 && list.length > 1){
-    out.push(`${list.length}명이 각자 다른 오행 — ${Object.keys(c).map(e => EL_KO[e]).join('·')} 기운이 골고루 섞여 서로 부족한 걸 채워주는 방이에요.`);
-  } else {
-    out.push(`${list.length}명 중 ${top[1]}명이 ${EL_KO[top[0]]}(${top[0]}) 기운 — ${EL_VIBE[top[0]]}.`);
-  }
-  if (sim.pairs.harm){
-    out.push(`${josa(list[sim.pairs.harm.a].dn, '와')} ${josa(list[sim.pairs.harm.b].dn, '는')} ${sim.pairs.harm.short} — 방의 온도를 올려주는 조합이에요.`);
-  }
-  if (sim.pairs.clash){
-    out.push(`반대로 ${josa(list[sim.pairs.clash.a].dn, '와')} ${josa(list[sim.pairs.clash.b].dn, '는')} ${sim.pairs.clash.short} — 티격태격해도 이 방이 조용해지지 않는 이유예요.`);
-  }
-  const lead = list.find(m => m.meta.kind === 'organizer' || m.meta.kind === 'initiator') || list[0];
-  out.push(`결국 이 방을 굴리는 사람은 ${lead.dn}(${lead.meta.role}) — ${lead.meta.kind === 'organizer' ? '정리와 마무리는 이 사람에게 맡기면 돼요.' : '결정이 필요할 때 이 사람이 나서면 방이 움직여요.'}`);
-  return out;
-}
+const HYUNG_GROUPS = [[8,5,2],[1,10,7],[0,3]];            // 인사신 · 축술미 · 자묘
+const HAE_KEYS = ['0-7','1-6','2-11','3-10','4-9','5-8'];  // 자미 축오 인해 묘술 진유 사신
 
-const TIP_ORDER = ['organizer','hyper','ghost','analyst','joker','accountant','mediator','foodie','nightowl','challenger','doubt','procrast','observer','supporter','storyteller','initiator'];
-const TIP_TEXT = {
-  initiator:  m => `${josa(m.dn, '가')} "일단 가자" 하면 30분만 고민하고 따라가 보세요. 대부분 재밌습니다.`,
-  organizer:  m => `${josa(m.dn, '가')} 계획을 세우면 미루지 말고 바로 답해 주세요. 이 방의 속도는 ${josa(m.dn, '가')} 만듭니다.`,
-  hyper:      m => `${m.dn}의 급발진은 그날 결정하지 말고 하루 자고 결정하세요. 그래도 절반은 옳습니다.`,
-  challenger: m => `${josa(m.dn, '와')} 의견이 다르면 이유를 한 줄만 말해 주세요. 논리로만 설득됩니다.`,
-  analyst:    m => `${m.dn}의 팩트체크에는 감정 대신 근거로 답해 주세요. 그게 제일 빠릅니다.`,
-  accountant: m => `돈 문제는 ${m.dn}에게 맡기세요. 정산이 깔끔하면 방이 오래 갑니다.`,
-  joker:      m => `${m.dn}의 드립에는 일단 웃어 주세요. 그게 이 방이 유지되는 연료입니다.`,
-  foodie:     m => `메뉴 결정은 ${m.dn}에게 우선권을 주세요. 밥이 맛있어야 대화도 즐겁습니다.`,
-  ghost:      m => `${m.dn}에게는 세 번째 톡까지 기다려 주세요. 마음이 없는 게 아니라 폰을 안 봅니다.`,
-  nightowl:   m => `${m.dn}의 새벽 톡은 "ㅋㅋ" 한 글자라도 답해 주세요. 그거면 충분합니다.`,
-  mediator:   m => `${josa(m.dn, '가')} 말을 꺼내기 전에 한 발 물러서 주세요. 싸움은 대부분 그 전에 끝납니다.`,
-  observer:   m => `${m.dn}에게도 가끔 먼저 물어보세요. "난 아무거나"가 제일 어려운 대답입니다.`,
-  supporter:  m => `${m.dn}의 리액션을 당연하게 여기지 마세요. 이 방의 온도는 ${josa(m.dn, '가')} 올립니다.`,
-  storyteller:m => `${m.dn}의 썰은 끝까지 들어 주세요. 마지막에 반전이 있습니다.`,
-  doubt:      m => `${m.dn}의 걱정을 잔소리로 듣지 마세요. 대부분 진짜 변수입니다.`,
-  procrast:   m => `${m.dn}에게는 마감을 하루 앞당겨 알려 주세요. 그래야 그날 밤에 합니다.`
+const MONTH_TENSION = {
+  chung:  {score:5, point:'감정 기복', label:'지지가 월운과 정면 충(沖)', why:'이달 월운과 지지가 정면으로 부딪혀 감정 기복이 커지기 쉬워요'},
+  geuk:   {score:4, point:'자존심',   label:'월운이 일주 오행을 극(剋)', why:'이달 월운이 내 기운을 누르는 달이라 자존심이 예민해져요'},
+  drain:  {score:2, point:'기력 소모', label:'일주가 월운을 생(生)해 기운이 빠져나감', why:'내 기운이 월운 쪽으로 빠져나가 체력과 일정이 빡빡해지기 쉬워요'}, 
+  hyung:  {score:2, point:'일정 압박', label:'지지가 월운과 형(刑)', why:'이달 월운과 지지가 형(刑)이라 일정·약속에서 신경질이 나기 쉬워요'},
+  hae:    {score:2, point:'감정 기복', label:'지지가 월운과 해(害)', why:'이달 월운과 지지가 해(害)라 괜한 오해에 속상해지기 쉬워요'},
+  sameel: {score:1, point:'자존심',   label:'월운과 같은 오행 비화(比和)', why:'월운과 같은 오행이라 경쟁심과 자존심이 살짝 올라와요'},
+  control:{score:1, point:'일정 압박', label:'일주가 월운을 제어(剋)해야 하는 달', why:'이달 월운을 내가 눌러야 해서 할 일이 몰리고 압박이 커질 수 있어요'},
+  samebr: {score:1, point:'감정 기복', label:'월운과 지지가 같음', why:'이달 월운과 지지가 같아 서운함이 쌓이기 쉬워요'}
 };
-const GENERIC_TIPS = [
-  '공지는 한 곳에만 정리해 두세요. 카톡이 길어지면 아무도 안 읽습니다.',
-  '결정은 3일 안에 하세요. 미루면 방이 조용해집니다.',
-  '농담이든 진담이든 마지막엔 "ㅋㅋ"를 붙이면 대부분 해결됩니다.'
-];
-function buildTips(list){
-  const out = [];
-  const used = new Set();
-  for (const kind of TIP_ORDER){
-    if (used.size >= 3) break;
-    const m = list.find(x => x.meta.kind === kind && !used.has(x.id));
-    if (m){ used.add(m.id); out.push(TIP_TEXT[kind](m)); }
-  }
-  for (const g of GENERIC_TIPS){ if (out.length >= 3) break; out.push(g); }
-  return out.slice(0, 3);
+const MONTH_SYNERGY = {
+  yukhap: {score:5, label:'지지가 월운과 육합(六合)', why:'이달 월운과 지지가 육합 — 사람을 편하게 만들고 말이 잘 통해요'},
+  samhap: {score:4, label:'지지가 월운과 삼합(三合)', why:'이달 월운과 지지가 삼합 — 같이 있으면 아이디어와 텐션이 살아나요'},
+  stemhap:{score:4, label:'천간이 월운과 합(合)', why:'이달 월운 천간과 합을 이뤄 말이 잘 통하고 운이 붙어요'},
+  birth:  {score:3, label:'월운이 일주 기운을 생(生)', why:'이달 월운이 내 오행을 생해줘서 기운이 차오르고 일이 풀려요'}
+};
+const KIND_POINT = {
+  organizer:'일정 압박', initiator:'일정 압박', procrast:'일정 압박', accountant:'일정 압박',
+  challenger:'자존심', analyst:'자존심', hyper:'감정 기복', joker:'감정 기복', nightowl:'감정 기복',
+  storyteller:'감정 기복', foodie:'감정 기복', doubt:'감정 기복', observer:'기력 소모',
+  supporter:'기력 소모', ghost:'기력 소모', mediator:'기력 소모'
+};
+const POINT_TIP = {
+  '자존심': '공개 채팅에서 지적하지 말고, "네 말도 맞아" 한 번 받아준 뒤 조용히 DM으로.',
+  '일정 압박': '마감·약속을 재촉하지 말고, 선택지를 두 개만 던져 주세요.',
+  '감정 기복': '오늘은 결론 내지 말고 맞장구만, 진지한 얘기는 내일로 미루세요.',
+  '기력 소모': '부탁은 한 개만 하고, 대신 "고마워"를 한 번 더 전하세요.'
+};
+const AVOID_PHRASE = {
+  chung:  ['약속 늦는 거 지적하기', '"왜 그렇게까지 했어?" 같은 추궁', '지난 일 다시 꺼내기'],
+  geuk:   ['"네가 뭘 안다고" 식의 평가', '결정을 재촉하는 말', '공개 채팅에서 지적하기'],
+  drain:  ['일·부탁 떠넘기기', '"너는 괜찮지?" 하고 넘기는 말', '약속 잡아놓고 미루기'],
+  hyung:  ['일정·마감 재촉하기', '지난 실수 다시 꺼내기', '단체방에서 핀잔 주기'],
+  hae:    ['오해 섞인 농담', '단체방에서 핀잔 주기', '읽씹하며 비꼬기'],
+  sameel: ['누가 더 잘했는지 비교', '자존심 건드리는 드립', '내가 더 힘들었다고 말하기'],
+  control:['"네가 다 알아서 해" 식으로 떠넘기기', '일정 몰아주기'],
+  samebr: ['지난 얘기 다시 꺼내기', '같은 실수로 놀리기'],
+  default:['결론을 재촉하는 말', '사소한 걸로 지적하기', '기분 상할 수 있는 장난']
+};
+const PASS_PHRASE = {
+  chung:  ['"ㅋㅋㅋ" 한 글자 붙여 툭 넘기기', '결론은 다음 날 낮에 다시 이야기하기'],
+  geuk:   ['"네 말도 일리 있어" 한 번 받아주고 조용히 DM으로', '선택지는 두 개만 던지기'],
+  drain:  ['부탁은 한 개만, "고마워"를 한 번 더', '일정은 여유 있게 하루 당겨 잡기'],
+  hyung:  ['"바빴어?" 한마디로 먼저 쉬어가기', '약속은 한 명씩 따로 잡기'],
+  hae:    ['"그렇게 들릴 수도 있겠다" 하고 넘기기', '농담엔 이모지 하나 붙이기'],
+  sameel: ['공개 채팅에선 비교 금지, "둘 다 잘했어"로 마무리', '자존심은 안 건드리고 팩트만 말하기'],
+  control:['"네 속도대로 해도 돼" 하고 기다려 주기', '할 일은 한 번에 하나만 부탁하기'],
+  samebr: ['오늘은 듣기만 하기', '서운한 건 다음 날 톤 낮춰 말하기'],
+  default:['한 박자 쉬고 "ㅋㅋ" 붙여 넘기기', '결론은 내일로 미루기']
+};
+const GOOD_TOPICS = {
+  목: ['새로 시작하는 계획·여행 얘기', '취미·배움 이야기'],
+  화: ['요즘 핫한 소식·맛집 얘기', '전시·공연 같이 가기'],
+  토: ['서로의 근황·안부 얘기', '건강·루틴 이야기'],
+  금: ['정산·정리·규칙 잡기', '깔끔한 꿀팁 공유'],
+  수: ['밤 감성 잡담', '고민 상담·진지한 얘기']
+};
+const KIND_TOPIC = {
+  organizer:'다음 모임 계획 세우기', initiator:'번쩍 나가는 약속 잡기', challenger:'운동·도전 이야기',
+  analyst:'궁금한 거 같이 파헤치기', accountant:'가계·정산 꿀팁 나누기', hyper:'신나는 근황 토크',
+  joker:'웃긴 짤·드립 공유', foodie:'맛집 리스트 공유', ghost:'편하게 답장 없이 던지는 잡담',
+  nightowl:'새벽 감성 얘기', mediator:'고민 상담', observer:'조용한 안부', supporter:'마음 털어놓기',
+  storyteller:'재밌는 썰 풀기', doubt:'걱정거리 같이 점검하기', procrast:'작은 할 일 같이 정하기'
+};
+const KIND_HELP = {
+  mediator:2, supporter:2, joker:1, organizer:1, initiator:1, foodie:1, storyteller:1
+};
+const MONTH_EL_MOOD = {
+  목:'새로 시작하는 기운이 돋는 달', 화:'열기와 추진력이 넘치는 달', 토:'중심을 잡고 묵직하게 가는 달',
+  금:'정리와 결단이 필요한 달', 수:'생각과 감정이 깊어지는 달'
+};
+const MONTH_BR_MOOD = { 목:'싹트는 기운', 화:'뜨거운 기운', 토:'무거운 기운', 금:'단단한 기운', 수:'차가운 물기' };
+
+/* 멤버 일주 ↔ 이달 월운 한 사람 분석 */
+function monthProfileOf(meta, month){
+  let t = 0, s = 0;
+  const tense = [], good = [];
+  const addT = key => { const x = MONTH_TENSION[key]; t += x.score; tense.push({key:key, score:x.score, label:x.label, point:x.point, why:x.why}); };
+  const addG = key => { const x = MONTH_SYNERGY[key]; s += x.score; good.push({key:key, score:x.score, label:x.label, why:x.why}); };
+  if (meta.stem % 5 === month.stem % 5 && meta.stem !== month.stem) addG('stemhap');
+  const d = (EL_ORDER.indexOf(meta.el) - EL_ORDER.indexOf(month.stemEl) + 5) % 5;
+  if (d === 0) addT('sameel');
+  else if (d === 1) addG('birth');
+  else if (d === 2) addT('geuk');
+  else if (d === 3) addT('control');
+  else if (d === 4) addT('drain');
+  const bm = meta.branch, bg = month.branch;
+  if (pairIn(YUKHAP_KEYS, bm, bg)) addG('yukhap');
+  else if (branchSamhap(bm, bg)) addG('samhap');
+  if (pairIn(CHUNG_KEYS, bm, bg)) addT('chung');
+  else if (HYUNG_GROUPS.some(g => g.includes(bm) && g.includes(bg))) addT('hyung');
+  else if (pairIn(HAE_KEYS, bm, bg)) addT('hae');
+  else if (bm === bg) addT('samebr');
+  tense.sort((a, b) => b.score - a.score);
+  good.sort((a, b) => b.score - a.score);
+  return {t:t, s:s, tense:tense, good:good};
 }
 
-function buildCardData(list){
+function monthRoomTemp(profs){
+  const diff = profs.reduce((a, p) => a + p.s, 0) - profs.reduce((a, p) => a + p.t, 0);
+  if (diff >= 4) return {score:diff, emoji:'🌞', label:'따뜻한 순항', tip:'이달은 방 분위기가 부드러워요. 먼저 톡을 던져도 좋아요.'};
+  if (diff >= 0) return {score:diff, emoji:'🌤️', label:'무난한 달', tip:'큰 파도는 없지만 말을 한 번 더 다듬으면 좋은 달이에요.'};
+  if (diff >= -5) return {score:diff, emoji:'🌫️', label:'말조심 경보', tip:'한마디가 크게 번질 수 있어요. 결론은 서두르지 마세요.'};
+  return {score:diff, emoji:'🌪️', label:'예민 주의보', tip:'작은 일에도 예민해지기 쉬운 달이에요. "ㅋㅋ"로 한 박자 쉬어가세요.'};
+}
+
+function pickPhrase(arr, rng){ return arr[Math.floor(rng() * arr.length) % arr.length]; }
+
+function buildMonthReport(list, month, seed){
+  const n = list.length;
+  const profs = list.map(m => monthProfileOf(m.meta, month));
+  const r1 = mulberry32((seed >>> 0) + 11);
+  const r2 = mulberry32((seed >>> 0) + 23);
+  const r3 = mulberry32((seed >>> 0) + 37);
+  const r4 = mulberry32((seed >>> 0) + 53);
+
+  /* 방 안에서의 케미(상대 일주와의 합) 점수 */
+  const social = list.map((m, i) => {
+    let sc = 0;
+    for (let j = 0; j < n; j++){
+      if (j === i) continue;
+      const pr = pairRelation(m.meta, list[j].meta);
+      if (pr.harm >= 4) sc += 1;
+    }
+    return sc;
+  });
+
+  /* ── ⚡ 지금 예민한 사람 TOP (1~2명) ── */
+  const tenseRank = list.map((m, i) => ({i:i, t:profs[i].t, r:r1()}))
+    .sort((a, b) => b.t - a.t || a.r - b.r);
+  const nervousIdx = [tenseRank[0].i];
+  if (n >= 4 && tenseRank[1] && tenseRank[1].t >= 4 && tenseRank[1].t >= tenseRank[0].t - 2) nervousIdx.push(tenseRank[1].i);
+  const nervous = nervousIdx.map(i => {
+    const m = list[i], tp = profs[i].tense[0];
+    const point = tp ? tp.point : (KIND_POINT[m.meta.kind] || '자존심');
+    const why = tp
+      ? (tp.why + '.' + (profs[i].tense[1] ? ' 게다가 ' + profs[i].tense[1].why + '.' : ''))
+      : ('이달 월운과 크게 부딪히진 않지만 「' + m.meta.role + '」 기질이 예민하게 올라오는 달이에요.');
+    return {idx:i, name:m.dn, point:point, why:why, tip: POINT_TIP[point] || POINT_TIP['자존심']};
+  });
+
+  /* ── 🍀 자주 대화하면 좋은 귀인 (1~2명, 예민 TOP 과 겹치지 않게) ── */
+  const goodScore = i => profs[i].s * 3 + social[i] * 2 + (KIND_HELP[list[i].meta.kind] || 0);
+  const goodRank = list.map((m, i) => ({i:i, g:goodScore(i), r:r2()}))
+    .filter(x => !nervousIdx.includes(x.i))
+    .sort((a, b) => b.g - a.g || a.r - b.r);
+  const benefIdx = goodRank.length ? [goodRank[0].i] : [tenseRank[tenseRank.length - 1].i];
+  if (n >= 4 && goodRank[1] && goodRank[1].g >= 6 && goodRank[1].g >= goodRank[0].g - 3) benefIdx.push(goodRank[1].i);
+  const benefactors = benefIdx.map(i => {
+    const m = list[i], gp = profs[i].good[0];
+    const parts = [];
+    if (gp) parts.push(gp.why);
+    if (social[i] > 0) parts.push('방 안에서도 케미가 좋아 다른 멤버들에게 힘이 돼요');
+    const why = (parts.length ? parts.join('. ') : ('이달 방 분위기를 살려주는 ' + m.meta.role + ' — 먼저 말을 걸면 방이 풀려요')) + '.';
+    const topics = GOOD_TOPICS[m.meta.el] || GOOD_TOPICS['토'];
+    const topic = topics[Math.floor(r3() * topics.length) % topics.length] + (KIND_TOPIC[m.meta.kind] ? ' · ' + KIND_TOPIC[m.meta.kind] : '');
+    return {idx:i, name:m.dn, why:why, topic:topic, tip: topic + ' 주제로 먼저 말을 걸어보세요.'};
+  });
+
+  /* ── 🚫 이달에 대화 피해야 할 조합 (1~2쌍) ── */
+  const pairCands = [];
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++){
+    const pr = pairRelation(list[i].meta, list[j].meta);
+    const sc = profs[i].t + profs[j].t + pr.clash * 1.5 + (pr.harm >= 4 ? -2 : 0)
+      + (nervousIdx.includes(i) ? 2 : 0) + (nervousIdx.includes(j) ? 2 : 0);
+    pairCands.push({a:i, b:j, sc:sc, pr:pr, r:r4()});
+  }
+  pairCands.sort((x, y) => y.sc - x.sc || x.r - y.r);
+  const avoidIdx = pairCands.length ? [pairCands[0]] : [];
+  if (n >= 4 && pairCands[1] && pairCands[1].sc >= 6 && pairCands[1].sc >= pairCands[0].sc - 2) avoidIdx.push(pairCands[1]);
+  const avoidPairs = avoidIdx.map(pc => {
+    const i = pc.a, j = pc.b, pr = pc.pr;
+    const ti = profs[i].tense[0], tj = profs[j].tense[0];
+    const whyParts = [];
+    if (ti) whyParts.push(josa(list[i].dn, '는') + ' ' + ti.label);
+    if (tj) whyParts.push(josa(list[j].dn, '는') + ' ' + tj.label);
+    if (pr.clash >= 3) whyParts.push('둘 사이도 ' + pr.clashText.split(' — ')[0]);
+    else if (pr.harm >= 4) whyParts.push('평소엔 케미가 좋지만 이달엔 서로 예민할 때 부딪히기 쉬워요');
+    const why = (whyParts.length
+      ? whyParts.join(', ') + '.'
+      : ('둘 사이 ' + (pr.clashText || pr.harmText || '기질이 정반대라 부딪히기 쉬운 조합') + '.'));
+    const key = pr.clash >= 5 ? 'chung'
+      : pr.clash >= 3 ? 'geuk'
+      : (ti && ti.key) ? ti.key
+      : (tj && tj.key) ? tj.key : 'default';
+    const k1 = AVOID_PHRASE[key] ? key : 'default';
+    const k2 = PASS_PHRASE[key] ? key : 'default';
+    return {a:i, b:j, why:why, avoid: pickPhrase(AVOID_PHRASE[k1], r3), pass: pickPhrase(PASS_PHRASE[k2], r3), key:key};
+  });
+  const avoidMembers = {};
+  avoidIdx.forEach(pc => { avoidMembers[pc.a] = true; avoidMembers[pc.b] = true; });
+
+  /* ── 📅 이번 달 멤버별 한 줄 상태표 ── */
+  const status = list.map((m, i) => {
+    const pr = profs[i];
+    let key, badge, tip;
+    if (nervousIdx.includes(i)){
+      const nv = nervous.find(x => x.idx === i);
+      key = 'red'; badge = '🔴 예민주의';
+      tip = nv ? (nv.point + ' 주의 — ' + (POINT_TIP[nv.point] || POINT_TIP['자존심'])) : '말 한 박자 늦추고 결론은 내일로.';
+    } else if (benefIdx.includes(i)){
+      const bf = benefactors.find(x => x.idx === i);
+      key = 'purple'; badge = '✨ 귀인운';
+      tip = bf ? bf.tip : '먼저 말을 걸어보세요 — 이달 방 분위기를 살려줘요.';
+    } else if (avoidMembers[i] || pr.t >= 2){
+      key = 'yellow'; badge = '🟡 말조심';
+      const tp = pr.tense[0];
+      tip = tp
+        ? (tp.point + ' 조심 — ' + (tp.key === 'chung' ? '결론은 다음 날로, "ㅋㅋ" 붙여 넘기기.' : (POINT_TIP[tp.point] || '한 박자 쉬고 말하기.')))
+        : '말 한 박자 늦추고, 단체방보다 DM으로.';
+    } else {
+      key = 'green'; badge = '🟢 순항';
+      tip = pr.s >= 3 ? '월운이 살짝 도와줘요 — 가벼운 약속을 잡아도 좋은 달.' : '이달 흐름 무난 — 먼저 톡을 보내도 좋아요.';
+    }
+    return {idx:i, name:m.dn, key:key, badge:badge, tip:tip};
+  });
+
+  /* ── 무료 맛보기 요약 · 티저 ── */
+  const temp = monthRoomTemp(profs);
+  const summary = [
+    month.label + ' — ' + MONTH_EL_MOOD[month.stemEl] + '이에요. ' + josa(MONTH_BR_MOOD[month.branchEl], '가') + ' 함께 도는 달이에요.',
+    '우리 방 ' + n + '명 중 \'예민 주의보\' ' + nervous.length + '명 · \'말조심 조합\' ' + avoidPairs.length + '쌍 · \'이달의 귀인\' ' + benefactors.length + '명이 잡혔어요.',
+    '방 온도는 ' + temp.emoji + ' ' + temp.label + ' — ' + temp.tip
+  ];
+  const curiosity = '누가 예민하고 누구와 부딪히는지, 누가 이달의 귀인인지는 아래 990원 리포트에서 확인하세요 👇';
+  const teaser = '이번 달(' + month.name + ') 이 방엔 \'예민 주의보 ' + nervous.length + '명 · 말조심 조합 ' + avoidPairs.length + '쌍\'이 잡혔어요. (아래 990원 리포트에서 확인)';
+
+  return {
+    month: month, temp: temp, summary: summary, curiosity: curiosity, teaser: teaser,
+    counts: {nervous: nervous.length, pairs: avoidPairs.length, benefactors: benefactors.length},
+    nervous: nervous, benefactors: benefactors, avoidPairs: avoidPairs, status: status
+  };
+}
+
+function buildCardData(list, now){
   const base = list.map(m => m.dn + '|' + m.birth + '|' + m.meta.idx).sort().join(',');
+  const month = monthGanjiFromDate(now || new Date());
   const rngPairs = mulberry32(hashStr('ilju-pairs-v2|' + base));
   const pairs = bestPairs(list, rngPairs);
   const awards = computeAwards(list, pairs, mulberry32(hashStr('ilju-awards-v2|' + base)));
-  const sim = buildSim(list, pairs, mulberry32(hashStr('ilju-sim-v2|' + base)));
-  sim.pairs = pairs;
-  return {title: roomTitle(list), awards, pairs, sim, preview: sim.lines.slice(0, 3), el: dominantEl(list)};
+  const report = buildMonthReport(list, month, hashStr('ilju-month-v1|' + month.idx + '|' + base));
+  return {title: roomTitle(list), awards: awards, pairs: pairs, el: dominantEl(list), month: month, report: report, teaser: report.teaser, temp: report.temp};
 }
 
 /* 코어를 외부 노출 (UI 스크립트 + 검증 스크립트용) */
 global.IljuCore = {
-  STEMS, BRANCHES, ILJU_EXTRA, EL_KO, EL_HANJA, EL_LABEL, EL_ORDER, EL_SUFFIX, EL_VIBE, SCENARIOS,
+  STEMS, BRANCHES, ILJU_EXTRA, EL_KO, EL_HANJA, EL_LABEL, EL_ORDER, EL_SUFFIX, EL_VIBE,
+  BRANCH_EL, MONTH_TERMS, MONTH_TENSION, MONTH_SYNERGY, GOOD_TOPICS,
   parseBirth, jdnFromYMD, iljuIndexFromYMD, iljuFromBirth, yearGanjiFromYMD, yearGanjiFromBirth, metaOf,
+  monthBranchFromYMD, monthGanjiFromYMD, monthGanjiFromDate, monthProfileOf, monthRoomTemp, buildMonthReport,
   LUNAR_INFO, LUNAR_BASE_YEAR, LUNAR_LAST_YEAR, lunarLeapMonth, lunarMonthDays, lunarLeapMonthDays, lunarYearDays,
   lunarToSolar, solarToLunar, solarDateOf, lunarText, lunarIssue, parseYmd, ymdStr, ymdFromJDN,
   pairRelation, bestPairs, computeAwards,
-  dominantEl, roomTitle, buildSim, buildVerdict, buildTips, buildCardData, hashStr, mulberry32, josa, hasBatchim
+  dominantEl, roomTitle, buildCardData, hashStr, mulberry32, josa, hasBatchim
 };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -1210,9 +1287,10 @@ global.IljuCore = {
 (() => {
 'use strict';
 const {
-  STEMS, BRANCHES, ILJU_EXTRA, EL_KO, EL_HANJA, EL_LABEL, EL_ORDER, EL_SUFFIX, EL_VIBE, SCENARIOS,
-  jdnFromYMD, iljuIndexFromYMD, iljuFromBirth, metaOf, pairRelation, bestPairs, computeAwards,
-  dominantEl, roomTitle, buildSim, buildVerdict, buildTips, buildCardData, hashStr, mulberry32,
+  STEMS, BRANCHES, ILJU_EXTRA, EL_KO, EL_HANJA, EL_LABEL, EL_ORDER, EL_SUFFIX, EL_VIBE,
+  parseBirth, jdnFromYMD, iljuIndexFromYMD, iljuFromBirth, yearGanjiFromYMD, yearGanjiFromBirth, metaOf,
+  pairRelation, bestPairs, computeAwards, dominantEl, roomTitle, buildCardData, hashStr, mulberry32,
+  monthGanjiFromYMD, monthGanjiFromDate, monthProfileOf, buildMonthReport, monthRoomTemp,
   lunarLeapMonth, lunarMonthDays, lunarToSolar, solarToLunar, solarDateOf, lunarIssue, parseYmd, ymdStr, lunarText
 } = window.IljuCore;
 
@@ -1621,60 +1699,84 @@ function renderRoomCard(list, data){
   const awards = data.awards.slice(0, 6).map(a =>
     '<div class="cc-award"><span class="cc-aico">' + a.icon + '</span><span>' + esc(a.text) + '</span></div>'
   ).join('');
-  const bubbles = data.preview.map(ln => {
-    const m = list[ln.sp];
-    return '<div class="cc-bubrow"><span class="cc-bubname">' + esc(m.dn) + '</span><div class="cc-bubble">' + esc(ln.text) + '</div></div>';
-  }).join('');
+  const teaser = '<div class="cc-teaser"><span class="cc-teaser-ico" aria-hidden="true">' + data.temp.emoji + '</span><div class="cc-teaser-txt">' + esc(data.teaser) + '</div></div>';
   el.innerHTML = '<div class="chatcard">' +
     '<div class="cc-top"><span class="cc-ic">◀</span>' +
-      '<div class="cc-ttl"><div class="cc-room">' + esc(data.title) + '</div><div class="cc-cnt">' + list.length + '명 · ' + data.sim.scenario.icon + ' ' + esc(data.sim.scenario.name) + '</div></div>' +
+      '<div class="cc-ttl"><div class="cc-room">' + esc(data.title) + '</div><div class="cc-cnt">' + list.length + '명 · 🗓 이달 ' + esc(data.month.name) + '</div></div>' +
       '<span class="cc-ic">☰</span></div>' +
     '<div class="cc-body">' +
       '<div class="cc-day">오늘 오후 8:12</div>' +
       rows +
       '<div class="cc-secttl">이 방의 웃긴 포인트</div>' +
       '<div class="cc-awards">' + awards + '</div>' +
-      '<div class="cc-secttl">단톡방 미리보기</div>' +
-      '<div class="cc-bubbles">' + bubbles + '</div>' +
+      '<div class="cc-secttl">이달의 방 온도 &amp; 관계 경보</div>' +
+      teaser +
     '</div>' +
     '<div class="cc-foot">일주단톡방 · 재미로 보는 사주 역할극 · 정훈님의 AI 오피스</div>' +
   '</div>';
 }
 
 /* ============================================================
-   12. 렌더 — 시뮬레이션 (잠금 / 체험 해제)
+   12. 렌더 — 이달의 관계 경보 & 귀인 리포트 (잠금 / 체험 해제)
    ============================================================ */
-function msgHTML(list, ln){
-  const m = list[ln.sp], mt = m.meta;
-  return '<div class="msg">' +
-    '<div class="cav el-' + mt.el + '" aria-hidden="true">' + mt.emoji + '</div>' +
-    '<div class="mbody">' +
-      '<div class="mname">' + esc(m.dn) + ' <span class="mtag el-' + mt.el + '">' + esc(mt.role) + '</span></div>' +
-      '<div class="bubble">' + esc(ln.text) + '</div>' +
-    '</div>' +
-  '</div>';
+function reportBlocksHTML(list, data){
+  const r = data.report;
+  const nm = i => esc(list[i].dn);
+  /* 1. 이달에 대화 피해야 할 조합 */
+  let b1 = '<div class="rp-block">' +
+    '<div class="rp-h">🚫 이달에 대화 피해야 할 조합 <span class="rp-sub">충돌 경보</span></div>';
+  r.avoidPairs.forEach(p => {
+    b1 += '<div class="rp-pair rp-danger">' +
+      '<div class="rp-names">' + nm(p.a) + ' <span class="rp-vs">vs</span> ' + nm(p.b) + '</div>' +
+      '<p class="rp-why">' + esc(p.why) + '</p>' +
+      '<div class="rp-tiprow"><b>🙅 이 말은 피하세요</b> ' + esc(p.avoid) + '</div>' +
+      '<div class="rp-tiprow"><b>🕊️ 이렇게 넘기세요</b> ' + esc(p.pass) + '</div>' +
+    '</div>';
+  });
+  b1 += '</div>';
+  /* 2. 지금 예민한 사람 TOP */
+  let b2 = '<div class="rp-block">' +
+    '<div class="rp-h">⚡ 지금 예민한 사람 TOP <span class="rp-sub">건드리면 터짐 주의</span></div>';
+  r.nervous.forEach(p => {
+    b2 += '<div class="rp-pair rp-danger">' +
+      '<div class="rp-names">' + nm(p.idx) + ' <span class="rp-chip">' + esc(p.point) + ' 포인트</span></div>' +
+      '<p class="rp-why">' + esc(p.why) + '</p>' +
+      '<div class="rp-tiprow"><b>🤝 상대할 때 요령</b> ' + esc(p.tip) + '</div>' +
+    '</div>';
+  });
+  b2 += '</div>';
+  /* 3. 자주 대화하면 좋은 귀인 */
+  let b3 = '<div class="rp-block">' +
+    '<div class="rp-h">🍀 자주 대화하면 좋은 귀인 <span class="rp-sub">이달의 시너지</span></div>';
+  r.benefactors.forEach(p => {
+    b3 += '<div class="rp-pair rp-good">' +
+      '<div class="rp-names">' + nm(p.idx) + ' <span class="rp-chip rp-chip-good">이달의 귀인</span></div>' +
+      '<p class="rp-why">' + esc(p.why) + '</p>' +
+      '<div class="rp-tiprow"><b>💬 같이 이야기하면 좋은 주제</b> ' + esc(p.topic) + '</div>' +
+    '</div>';
+  });
+  b3 += '</div>';
+  /* 4. 이번 달 멤버별 한 줄 상태표 */
+  let b4 = '<div class="rp-block">' +
+    '<div class="rp-h">📅 이번 달 멤버별 한 줄 상태표 <span class="rp-sub">' + esc(data.month.name) + '</span></div>' +
+    '<div class="st-list">';
+  r.status.forEach(s => {
+    b4 += '<div class="st-row">' +
+      '<span class="st-badge st-' + s.key + '">' + esc(s.badge) + '</span>' +
+      '<div class="st-body"><b class="st-name">' + nm(s.idx) + '</b><span class="st-tip">' + esc(s.tip) + '</span></div>' +
+    '</div>';
+  });
+  b4 += '</div></div>';
+  return b1 + b2 + b3 + b4;
 }
 
-function extrasHTML(list, sim){
-  const verdict = buildVerdict(list, sim);
-  const tips = buildTips(list);
-  const rel = [];
-  if (sim.pairs.harm){
-    rel.push('<div class="rel rel-good"><div class="rel-h">💞 케미 1순위 · ' + esc(list[sim.pairs.harm.a].dn) + ' + ' + esc(list[sim.pairs.harm.b].dn) + '</div><p>' + esc(sim.pairs.harm.short) + '.</p></div>');
-  }
-  if (sim.pairs.clash){
-    rel.push('<div class="rel rel-clash"><div class="rel-h">⚡ 충돌 포인트 · ' + esc(list[sim.pairs.clash.a].dn) + ' vs ' + esc(list[sim.pairs.clash.b].dn) + '</div><p>' + esc(sim.pairs.clash.short) + '.</p></div>');
-  }
-  return '<div class="extra"><div class="extra-h">🔮 사주쌤 한마디</div>' +
-      verdict.map(s => '<p>' + esc(s) + '</p>').join('') +
-    '</div>' +
-    '<div class="extra"><div class="extra-h">💞 케미 &amp; 충돌 포인트</div>' + rel.join('') + '</div>' +
-    '<div class="extra"><div class="extra-h">🧭 이 방 오래 가는 법 3</div><ol class="tiplist">' +
-      tips.map(t => '<li>' + esc(t) + '</li>').join('') +
-    '</ol></div>' +
-    '<div class="extra"><div class="extra-h">🎬 다음 편 예고 <span class="soon">990원 풀버전에 포함</span></div>' +
-      '<p>같은 멤버로 <b>상황별 시뮬레이션 3종</b>(여행 계획 · 선물 고르기 · 회식 잡기)과 <b>팀 케미 리포트</b>까지 이어집니다.</p>' +
-    '</div>';
+function tasteHTML(data){
+  const r = data.report;
+  return '<div class="taste">' +
+    '<div class="taste-month">🗓 ' + esc(data.month.label) + '</div>' +
+    '<div class="taste-lines">' + r.summary.map(s => '<p>' + esc(s) + '</p>').join('') + '</div>' +
+    '<div class="taste-teaser">' + esc(r.curiosity) + '</div>' +
+  '</div>';
 }
 
 function renderSim(list, data){
@@ -1682,28 +1784,27 @@ function renderSim(list, data){
   const metaEl = $('simMeta');
   const body = $('simBody');
   if (list.length < 2 || !data){
-    titleEl.textContent = '우리 단톡방';
+    titleEl.textContent = '우리 단톡방 · 이달의 관계 리포트';
     metaEl.textContent = '';
     body.innerHTML = '<div class="sim-empty">' + (list.length === 1
-      ? '한 명 더 입력하면 단톡방 대화 시뮬레이션이 시작돼요. (멤버 2명 이상)'
-      : '생년월일을 입력하면 여기에 단톡방 대화 시뮬레이션이 바로 열려요.<br>멤버가 <b>2명 이상</b>이면 시작돼요!') + '</div>';
+      ? '한 명 더 입력하면 이달의 관계 리포트가 열려요. (멤버 2명 이상)'
+      : '생년월일을 입력하면 여기에 이달의 관계 리포트가 바로 열려요.<br>멤버가 <b>2명 이상</b>이면 시작돼요!') + '</div>';
     return;
   }
-  const sim = data.sim;
-  const restCount = sim.lines.length - 3;
-  titleEl.textContent = data.title;
-  metaEl.textContent = sim.scenario.icon + ' ' + sim.scenario.name + ' · 오늘 오후 8:12';
+  const month = data.month;
+  titleEl.textContent = data.title + ' · 이달의 관계 리포트';
+  metaEl.textContent = '🗓 ' + month.label;
+  const taste = tasteHTML(data);
 
   if (!unlocked){
-    body.innerHTML =
-      '<div class="chat">' + sim.lines.slice(0, 3).map(ln => msgHTML(list, ln)).join('') + '</div>' +
+    body.innerHTML = taste +
       '<div class="locked-wrap">' +
-        '<div class="locked-lines" aria-hidden="true"><div class="chat">' + sim.lines.slice(3).map(ln => msgHTML(list, ln)).join('') + '</div></div>' +
+        '<div class="locked-report" aria-hidden="true">' + reportBlocksHTML(list, data) + '</div>' +
         '<div class="lock-overlay">' +
           '<div class="lock-card">' +
             '<div class="lock-ico">🔒</div>' +
-            '<div class="lock-title">여기부터 <b>' + restCount + '줄 + 케미 분석</b>은<br>990원 풀버전이에요</div>' +
-            '<div class="lock-sub">누가 먼저 불붙고, 누가 끝까지 결정 못 내리는지 · 사주쌤의 케미 &amp; 충돌 포인트</div>' +
+            '<div class="lock-title">아래 <b>4개 블록</b>은<br>990원 풀버전이에요</div>' +
+            '<div class="lock-sub">🚫 피해야 할 조합 · ⚡ 예민한 사람 TOP · 🍀 이달의 귀인 · 📅 멤버별 한 줄 상태표</div>' +
             '<button type="button" class="btn btn-gold btn-block" id="btnUnlockPay">990원으로 풀버전 열기</button>' +
             '<div class="pay-notice" id="payNotice" hidden>시제품이라 결제는 아직 연결되지 않았어요. 아래 체험 버튼으로 먼저 열어볼 수 있어요 👇</div>' +
             '<button type="button" class="btn btn-ghost btn-block" id="btnUnlockProto">🔓 시제품 체험: 990원 잠금 미리 열어보기</button>' +
@@ -1711,11 +1812,10 @@ function renderSim(list, data){
         '</div>' +
       '</div>';
   } else {
-    body.innerHTML =
+    body.innerHTML = taste +
       '<div class="unlock-banner">🔓 <b>시제품 체험 모드</b> — 990원 잠금이 열려 있어요. (실제 결제 없음) <button type="button" class="linkbtn" id="relockBtn">다시 잠그기</button></div>' +
-      '<div class="chat">' + sim.lines.map(ln => msgHTML(list, ln)).join('') + '</div>' +
-      '<div class="extras">' + extrasHTML(list, sim) + '</div>' +
-      '<div class="sim-note">이 대화는 사주를 소재로 한 규칙 기반 가상 역할극이에요. 실제 성향·관계를 단정하지 않아요.</div>';
+      '<div class="report">' + reportBlocksHTML(list, data) + '</div>' +
+      '<div class="sim-note">이 리포트는 사주(일주·월운)를 소재로 한 규칙 기반 재미 분석이에요. 실제 성향·관계를 단정하지 않아요.</div>';
   }
 
   const payBtn = body.querySelector('#btnUnlockPay');
@@ -1831,7 +1931,7 @@ function paintCard(ctx, W, data, list, final){
   y += tl.length * 68 + 4;
 
   ctx.fillStyle = C.soft; ctx.font = '600 25px ' + SANS;
-  ctx.fillText(list.length + '명 · ' + dateLabel() + ' · ' + data.sim.scenario.icon + ' ' + data.sim.scenario.name, W / 2, y + 18);
+  ctx.fillText(list.length + '명 · ' + dateLabel() + ' · 🗓 ' + data.month.label, W / 2, y + 18);
   y += 62;
 
   // 구분선
@@ -1882,30 +1982,21 @@ function paintCard(ctx, W, data, list, final){
   });
   y += 14;
 
-  // 미리보기 채팅
+  // 이달의 방 온도 & 관계 경보 티저
   ctx.fillStyle = C.gold; ctx.font = '800 29px ' + SANS;
-  ctx.fillText('단톡방 미리보기', 96, y + 16);
-  y += 48;
-  data.preview.forEach(ln => {
-    const m = list[ln.sp], mt = m.meta, ec = CANVAS_EL[mt.el];
-    const bx = 150, bw = W - 150 - 84;
-    ctx.font = '500 26px ' + SANS;
-    const lines = wrapText(ctx, ln.text, bw - 44);
-    const top = y + 20;
-    const bh = lines.length * 36 + 26;
-    ctx.beginPath(); ctx.arc(114, top + 22, 25, 0, Math.PI * 2); ctx.fillStyle = ec.bg; ctx.fill();
-    ctx.strokeStyle = ec.ink; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.textAlign = 'center'; ctx.font = '25px ' + EMOJI; ctx.fillStyle = ec.ink;
-    ctx.fillText(mt.emoji, 114, top + 24);
-    ctx.textAlign = 'left';
-    ctx.fillStyle = C.soft; ctx.font = '700 21px ' + SANS;
-    ctx.fillText(fitText(ctx, m.dn, 300), bx, y + 6);
-    fillRoundRect(ctx, bx, top, bw, bh, 18, C.white);
-    strokeRoundRect(ctx, bx, top, bw, bh, 18, C.line, 1.5);
-    ctx.fillStyle = C.ink; ctx.font = '500 26px ' + SANS;
-    lines.forEach((l, i) => ctx.fillText(l, bx + 22, top + bh / 2 + (i - (lines.length - 1) / 2) * 36));
-    y = top + bh + 14;
-  });
+  ctx.fillText('이달의 방 온도 & 관계 경보', 96, y + 16);
+  y += 50;
+  ctx.fillStyle = C.goldDeep; ctx.font = '700 24px ' + SANS;
+  ctx.fillText(fitText(ctx, '🗓 ' + data.month.label, W - 192), 96, y + 8);
+  y += 34;
+  const teaseLines = wrapText(ctx, data.teaser, W - 192 - 48);
+  const teaseH = teaseLines.length * 38 + 44;
+  fillRoundRect(ctx, 96, y, W - 192, teaseH, 20, C.white);
+  strokeRoundRect(ctx, 96, y, W - 192, teaseH, 20, C.line, 1.5);
+  ctx.fillStyle = C.ink; ctx.font = '600 27px ' + SANS;
+  ctx.textAlign = 'left';
+  teaseLines.forEach((l, i) => ctx.fillText(l, 96 + 24, y + teaseH / 2 + (i - (teaseLines.length - 1) / 2) * 38));
+  y += teaseH + 16;
 
   // 푸터
   y += 16;
