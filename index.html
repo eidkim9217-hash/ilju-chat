@@ -183,6 +183,7 @@
   .mchip{grid-column:1/-1;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:9px;background:var(--paper-2);color:var(--ink-soft);line-height:1.4;overflow-wrap:anywhere}
   .mchip.el-목,.mchip.el-화,.mchip.el-토,.mchip.el-금,.mchip.el-수{background:var(--el-bg);color:var(--el-ink)}
   .mchip-empty{background:var(--paper-2)!important;color:var(--ink-soft)!important;font-weight:600}
+  .mzod{display:block;margin-top:2px;font-weight:700;font-size:11px;opacity:.95}
   .mdel{width:30px;height:30px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink-soft);font-size:13px;cursor:pointer;display:grid;place-items:center;margin-top:18px}
   .mdel:disabled{opacity:.3}
   .mbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -204,6 +205,8 @@
   .icard-emoji span{width:62px;height:62px;display:grid;place-items:center;font-size:34px;border-radius:50%;background:var(--el-bg);border:2px solid var(--el-deep);line-height:1}
   .icard-name{font-weight:800;font-size:15px;width:100%;overflow-wrap:anywhere}
   .icard-char{font-family:'Jua','Pretendard',sans-serif;font-size:15px;color:var(--el-ink);width:100%;overflow-wrap:anywhere;line-height:1.25}
+  .icard-emoji-cap{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--ink-soft);width:100%;text-align:center;margin:-4px 0 4px}
+  .icard-zod{font-size:11px;font-weight:700;line-height:1.45;color:var(--el-ink);background:var(--el-bg);border-radius:9px;padding:4px 8px;margin-top:4px;width:100%;overflow-wrap:anywhere;word-break:keep-all}
   .icard-role{font-size:12.5px;font-weight:700;color:var(--gold-deep);line-height:1.35;overflow-wrap:anywhere;word-break:keep-all}
   .icard-more{display:none;width:100%;margin-top:7px;padding-top:8px;border-top:1px dashed var(--line)}
   .icard.open .icard-more{display:block}
@@ -229,6 +232,7 @@
   .cc-name{font-weight:800;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;overflow-wrap:anywhere}
   .cc-ilju{font-weight:600;font-size:11px;color:var(--ink-soft);white-space:nowrap}
   .cc-role{font-family:'Jua','Pretendard',sans-serif;font-size:15px;color:var(--gold-deep);margin-top:2px;overflow-wrap:anywhere;line-height:1.3}
+  .cc-zod{font-size:11px;color:var(--ink-soft);font-weight:700;margin-top:2px;line-height:1.4;overflow-wrap:anywhere}
   .cc-secttl{font-family:'Jua','Pretendard',sans-serif;font-size:13.5px;letter-spacing:.03em;color:var(--ink-soft);margin-top:5px;padding-left:2px}
   .cc-awards{display:flex;flex-direction:column;gap:6px}
   .cc-award{display:flex;gap:8px;align-items:flex-start;background:var(--bubble);border:1px dashed var(--line);border-radius:12px;padding:8px 10px;font-size:13.5px;font-weight:700;line-height:1.45;overflow-wrap:anywhere;word-break:keep-all}
@@ -336,7 +340,7 @@
         <div class="member-list" id="memberList"></div>
         <div class="mbar">
           <button type="button" class="btn btn-ghost" id="addMember">＋ 멤버 추가</button>
-          <button type="button" class="btn btn-ghost" id="resetSample">↺ 샘플 4인으로 되돌리기</button>
+          <button type="button" class="btn btn-ghost" id="resetSample">👀 샘플 4인방으로 먼저 구경하기</button>
         </div>
         <p class="privacy">🔐 친구 생년월일은 본인이 동의한 것만 입력해 주세요. 입력값은 이 브라우저에만 저장되고, <b>초대 링크를 복사할 때만</b> 링크 안에 담겨요.</p>
       </div>
@@ -347,7 +351,7 @@
         <span class="sec-no">02</span>
         <div class="sec-ht">
           <h2>멤버별 일주 카드 <span class="free-tag">무료</span></h2>
-          <p>카드를 누르면 오행·띠·성격 키워드와 단톡방 역할이 펼쳐져요.</p>
+          <p>카드를 누르면 오행·띠·성격 키워드와 단톡방 역할이 펼쳐져요.<br><b>띠</b>는 태어난 해, <b>일주 동물</b>은 태어난 날의 동물이라 서로 다를 수 있어요.</p>
         </div>
       </div>
       <div class="icard-grid" id="iljuCards"></div>
@@ -395,7 +399,8 @@
     <div class="foot-card">
       <div class="foot-title">정직하게 알려드려요</div>
       <ul>
-        <li>일주는 양력 생년월일을 율리우스 적일(JDN)로 계산한 <b>60갑자 일주</b>예요. 예) 1993-02-20 → 임신(壬申)</li>
+        <li>일주는 양력 생년월일을 율리우스 적일(JDN)로 계산한 <b>60갑자 일주</b>예요. 예) 1993-02-20 → 임신(壬申) 일주(원숭이) · 닭띠(계유년)</li>
+        <li><b>띠</b>는 태어난 해(입춘 무렵 2월 4일 기준)의 동물, <b>일주</b>는 태어난 날의 동물이라 서로 달라요. 2월 4일 이전 생일은 전년도 띠로 계산해요.</li>
         <li>대화와 분석은 사주를 소재로 한 <b>규칙 기반 가상 역할극</b>이에요. 실제 성향·운명·관계를 단정하지 않아요.</li>
         <li>입력한 이름·생년월일은 이 브라우저에만 저장되고 서버로 전송되지 않아요. 대신 <b>초대 링크에는 방 멤버 정보가 함께 담겨요</b> — 공개된 단톡방에만 공유해 주세요.</li>
         <li>시제품 v0.1 — 990원 결제는 아직 연결되지 않았어요. <b>'시제품 체험'</b> 버튼으로 풀버전을 미리 열어볼 수 있어요.</li>
@@ -531,14 +536,37 @@ function jdnFromYMD(y, m, d){
 function iljuIndexFromYMD(y, m, d){
   return ((jdnFromYMD(y, m, d) + 49) % 60 + 60) % 60;   // 0 = 갑자
 }
-function iljuFromBirth(birth){
+function parseBirth(birth){
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(birth || '').trim());
   if (!m) return null;
   const y = +m[1], mo = +m[2], d = +m[3];
   if (y < 1900 || y > 2100) return null;
   const dt = new Date(Date.UTC(y, mo - 1, d));
   if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
-  return iljuIndexFromYMD(y, mo, d);
+  return {y: y, mo: mo, d: d};
+}
+function iljuFromBirth(birth){
+  const p = parseBirth(birth);
+  if (!p) return null;
+  return iljuIndexFromYMD(p.y, p.mo, p.d);
+}
+/* 년주(태어난 해) 간지 — 입춘(2월 4일경) 기준. 1984년 갑자년 = 0 */
+const IPCHUN_MONTH = 2, IPCHUN_DAY = 4;
+function yearGanjiFromYMD(y, mo, d){
+  const eff = (mo < IPCHUN_MONTH || (mo === IPCHUN_MONTH && d < IPCHUN_DAY)) ? y - 1 : y;
+  const gi = ((eff - 1984) % 60 + 60) % 60;
+  const st = STEMS[gi % 10], br = BRANCHES[gi % 12];
+  return {
+    idx: gi, effYear: eff, beforeIpchun: eff !== y,
+    stem: gi % 10, branch: gi % 12, st: st, br: br,
+    chars: st.ch + br.ch, hanja: st.hanja + br.hanja,
+    animal: br.animal, emoji: br.emoji,
+    label: br.animal + '띠(' + st.ch + br.ch + '년)'
+  };
+}
+function yearGanjiFromBirth(birth){
+  const p = parseBirth(birth);
+  return p ? yearGanjiFromYMD(p.y, p.mo, p.d) : null;
 }
 function stemOf(i){ return i % 10; }
 function branchOf(i){ return i % 12; }
@@ -570,6 +598,9 @@ function metaOf(member){
   if (idx === null) return null;
   const s = stemOf(idx), b = branchOf(idx);
   const st = STEMS[s], br = BRANCHES[b], ex = ILJU_EXTRA[idx];
+  const yg = yearGanjiFromBirth(member.birth);
+  const same = !!yg && yg.branch === b;
+  const iljuWord = st.ch + br.ch + '일주';
   return {
     idx, stem:s, branch:b, st, br,
     el: elOfStem(s),
@@ -577,7 +608,15 @@ function metaOf(member){
     chars: st.ch + br.ch,
     hanja: st.hanja + br.hanja,
     charName: st.epithet + ' ' + br.animal,
-    emoji: br.emoji
+    emoji: br.emoji,
+    yearGanji: yg,
+    zodiac: yg ? yg.animal : '',
+    zodiacEmoji: yg ? yg.emoji : '',
+    zodiacYear: yg ? yg.chars + '년' : '',
+    sameZodiac: same,
+    zodiacLabel: yg ? (same
+      ? yg.emoji + ' ' + yg.animal + '띠 · 일주도 ' + br.animal + '(' + iljuWord + ')'
+      : yg.emoji + ' ' + yg.animal + '띠(' + yg.chars + '년) · 일주 동물: ' + br.emoji + ' ' + br.animal + '(' + iljuWord + ')') : ''
   };
 }
 
@@ -995,7 +1034,8 @@ function buildCardData(list){
 /* 코어를 외부 노출 (UI 스크립트 + 검증 스크립트용) */
 global.IljuCore = {
   STEMS, BRANCHES, ILJU_EXTRA, EL_KO, EL_HANJA, EL_LABEL, EL_ORDER, EL_SUFFIX, EL_VIBE, SCENARIOS,
-  jdnFromYMD, iljuIndexFromYMD, iljuFromBirth, metaOf, pairRelation, bestPairs, computeAwards,
+  parseBirth, jdnFromYMD, iljuIndexFromYMD, iljuFromBirth, yearGanjiFromYMD, yearGanjiFromBirth, metaOf,
+  pairRelation, bestPairs, computeAwards,
   dominantEl, roomTitle, buildSim, buildVerdict, buildTips, buildCardData, hashStr, mulberry32, josa, hasBatchim
 };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1023,6 +1063,12 @@ const SAMPLE = [
   {name:'유진', birth:'1995-11-23'}
 ];
 const MAX_MEMBERS = 6;
+/* 처음 열었을 때는 샘플이 아니라 빈 2칸으로 시작한다 */
+function blankMembers(n){
+  const out = [];
+  for (let i = 0; i < (n || 2); i++) out.push({id: ++nextId, name: '', birth: ''});
+  return out;
+}
 
 let members = [];
 let unlocked = false;
@@ -1077,7 +1123,17 @@ function roomUrl(list){
 function syncUrl(){
   try {
     if (typeof history === 'undefined' || !history.replaceState) return;
-    history.replaceState(null, '', roomUrl(members.map(m => ({name: m.name, birth: m.birth}))));
+    const valid = members.filter(m => m.birth && iljuFromBirth(m.birth) !== null)
+      .map(m => ({name: m.name, birth: m.birth}));
+    if (!valid.length){
+      const u = new URL(location.href);
+      if (u.searchParams.has('m')){
+        u.searchParams.delete('m');
+        history.replaceState(null, '', u.pathname + (u.search ? u.search : '') + u.hash);
+      }
+      return;
+    }
+    history.replaceState(null, '', roomUrl(valid));
   } catch(e){}
 }
 
@@ -1086,22 +1142,23 @@ function loadState(){
   try { stored = JSON.parse(localStorage.getItem(LS_MEMBERS) || 'null'); } catch(e){}
   let fromUrl = null;
   try { fromUrl = decodeRoom(new URLSearchParams(location.search).get('m')); } catch(e){ fromUrl = null; }
-  if (fromUrl && fromUrl.length){
-    members = fromUrl.map(m => ({
-      id: ++nextId,
-      name: String((m && m.name) || '').slice(0, 12),
-      birth: String((m && m.birth) || '')
-    }));
+  const cleanRow = m => ({
+    id: ++nextId,
+    name: String((m && m.name) || '').slice(0, 12),
+    birth: String((m && m.birth) || '')
+  });
+  const sig = arr => JSON.stringify((arr || []).map(m => [String((m && m.name) || ''), String((m && m.birth) || '')]));
+  const urlHasBirth = !!fromUrl && fromUrl.some(m => m && m.birth);
+  const storedValid = Array.isArray(stored) ? stored.filter(m => m && m.birth) : [];
+  const sameAsStored = urlHasBirth && sig(storedValid) === sig(fromUrl);
+  if (Array.isArray(stored) && stored.length && (sameAsStored || !urlHasBirth)){
+    members = stored.slice(0, MAX_MEMBERS).map(cleanRow);
+  } else if (urlHasBirth){
+    members = fromUrl.slice(0, MAX_MEMBERS).map(cleanRow);
     invitedViaUrl = true;
     saveMembers();
-  } else if (Array.isArray(stored) && stored.length){
-    members = stored.slice(0, MAX_MEMBERS).map(m => ({
-      id: ++nextId,
-      name: String((m && m.name) || '').slice(0, 12),
-      birth: String((m && m.birth) || '')
-    }));
   } else {
-    members = SAMPLE.map(m => ({id: ++nextId, name: m.name, birth: m.birth}));
+    members = blankMembers(2);   // 샘플 4인이 아니라 빈 2칸으로 시작
   }
   try { unlocked = localStorage.getItem(LS_UNLOCK) === '1'; } catch(e){ unlocked = false; }
 }
@@ -1118,7 +1175,7 @@ function activeMembers(){
     const mt = metaOf(m);
     if (mt) out.push({id: m.id, name: m.name, birth: m.birth, meta: mt});
   });
-  out.forEach((m, i) => { m.dn = String(m.name || '').trim() || ('멤버' + (i + 1)); });
+  out.forEach((m, i) => { m.dn = String(m.name || '').trim() || (i === 0 ? '나' : ('친구 ' + i)); });
   // 동명이인은 구분 번호를 붙임 (예: 서윤, 서윤 (2))
   const nameCount = {}, seen = {};
   out.forEach(m => { nameCount[m.dn] = (nameCount[m.dn] || 0) + 1; });
@@ -1153,14 +1210,15 @@ function toast(msg){
 function renderMemberRows(){
   const box = $('memberList');
   box.innerHTML = '';
-  members.forEach(m => {
+  members.forEach((m, idx) => {
     const row = document.createElement('div');
     row.className = 'mrow';
     row.dataset.id = String(m.id);
+    const ph = idx === 0 ? '나' : (idx === 1 ? '친구 1' : ('친구 ' + idx));
     row.innerHTML =
       '<div class="m-av" aria-hidden="true">?</div>' +
       '<div class="mgrid">' +
-        '<label class="field"><span>이름</span><input class="in-name" type="text" maxlength="12" placeholder="이름" autocomplete="off" value="' + esc(m.name) + '"></label>' +
+        '<label class="field"><span>이름</span><input class="in-name" type="text" maxlength="12" placeholder="' + esc(ph) + '" autocomplete="off" value="' + esc(m.name) + '"></label>' +
         '<label class="field"><span>생년월일 (양력)</span><input class="in-birth" type="date" min="1900-01-01" max="2100-12-31" value="' + esc(m.birth) + '"></label>' +
         '<div class="mchip" aria-live="polite"></div>' +
       '</div>' +
@@ -1189,7 +1247,8 @@ function updateChips(){
       av.className = 'm-av el-' + mt.el;
       av.textContent = mt.emoji;
       chip.className = 'mchip el-' + mt.el;
-      chip.innerHTML = '<b>' + esc(mt.chars + '(' + mt.hanja + ')') + '</b> · ' + EL_LABEL[mt.el] + ' ' + EL_KO[mt.el] + ' · 「' + esc(mt.role) + '」';
+      chip.innerHTML = '<b>' + esc(mt.chars + '(' + mt.hanja + ')') + ' 일주</b> · ' + EL_LABEL[mt.el] + ' ' + EL_KO[mt.el] + ' · 「' + esc(mt.role) + '」' +
+        (mt.zodiacLabel ? '<span class="mzod">' + esc(mt.zodiacLabel) + '</span>' : '');
     } else {
       av.className = 'm-av';
       av.textContent = '?';
@@ -1220,7 +1279,7 @@ function refreshResults(){
 function renderIljuCards(list){
   const box = $('iljuCards');
   if (!list.length){
-    box.innerHTML = '<div class="empty">생년월일을 입력하면 멤버별 일주 카드가 나타나요.</div>';
+    box.innerHTML = '<div class="empty">✨ 위에서 생년월일을 입력하면 여기에 일주 카드가 바로 떠요.</div>';
     return;
   }
   box.innerHTML = list.map(m => {
@@ -1230,13 +1289,15 @@ function renderIljuCards(list){
     return '<div role="button" tabindex="0" class="icard el-' + mt.el + (open ? ' open' : '') + '" data-id="' + m.id + '" aria-expanded="' + open + '">' +
       '<div class="icard-top"><span class="ibadge">' + EL_LABEL[mt.el] + ' ' + mt.el + '(' + EL_HANJA[mt.el] + ')</span><span class="ihanja">' + esc(mt.chars) + '(' + esc(mt.hanja) + ')</span></div>' +
       '<div class="icard-emoji"><span>' + mt.emoji + '</span></div>' +
+      '<div class="icard-emoji-cap">일주(태어난 날) 동물</div>' +
       '<div class="icard-name">' + esc(m.dn) + '</div>' +
       '<div class="icard-char">' + esc(mt.charName) + '</div>' +
+      '<div class="icard-zod">' + esc(mt.zodiacLabel) + '</div>' +
       '<div class="icard-role">「' + esc(mt.role) + '」</div>' +
       '<div class="icard-more">' +
         '<div class="kwrow">' + kw + '</div>' +
         '<div class="blurb">' + esc(mt.blurb) + '</div>' +
-        '<div class="traits"><b>별명</b> ' + esc(mt.nick) + ' · <b>포지션</b> ' + esc(mt.role) + '<br><b>천간</b> ' + esc(mt.st.trait) + '<br><b>지지</b> ' + esc(mt.br.trait) + '</div>' +
+        '<div class="traits"><b>별명</b> ' + esc(mt.nick) + ' · <b>포지션</b> ' + esc(mt.role) + '<br><b>천간</b> ' + esc(mt.st.trait) + '<br><b>지지</b> ' + esc(mt.br.trait) + '<br><b>띠(년주)</b> ' + esc(mt.yearGanji.label) + (mt.yearGanji.beforeIpchun ? ' · 입춘 전 출생이라 전년도 띠' : '') + '<br><b>일주 동물</b> ' + esc(mt.br.animal) + ' (' + esc(mt.chars) + '일주)</div>' +
       '</div>' +
       '<div class="icard-hint">' + (open ? '접기 ▴' : '탭해서 성격 키워드 보기 ▾') + '</div>' +
     '</div>';
@@ -1270,6 +1331,10 @@ function renderRoomCard(list, data){
     $('saveCardBtn').hidden = true;
     $('copyInviteBtn').hidden = !canInvite;
     const ib = $('inviteBox'); if (ib) ib.hidden = true;
+    if (!canInvite){
+      el.innerHTML = '<div class="empty-card"><div class="empty-ico">🔮</div><p>생년월일을 입력하면<br>여기에 우리 단톡방 역할극 카드가 바로 열려요.<br><span style="font-size:12.5px"><b>2명 이상</b> 입력하면 카드가 완성돼요!</span></p></div>';
+      return;
+    }
     el.innerHTML = '<div class="empty-card"><div class="empty-ico">💬</div><p>멤버를 <b>2명 이상</b> 넣으면<br>우리 단톡방 역할극 카드가 완성돼요.' + (canInvite ? '<br><span style="font-size:12.5px">지금 <b>카톡방에 초대 링크 복사</b>로 친구를 불러와도 돼요!</span>' : '') + '</p></div>';
     return;
   }
@@ -1284,6 +1349,7 @@ function renderRoomCard(list, data){
       '<div class="cc-mtxt">' +
         '<div class="cc-name">' + esc(m.dn) + ' <span class="cc-ilju">' + esc(mt.chars) + '(' + esc(mt.hanja) + ') · ' + EL_LABEL[mt.el] + ' ' + EL_KO[mt.el] + '</span></div>' +
         '<div class="cc-role">「' + esc(mt.role) + '」</div>' +
+        '<div class="cc-zod">' + esc(mt.zodiacLabel) + '</div>' +
       '</div>' +
     '</div>';
   }).join('');
@@ -1353,7 +1419,9 @@ function renderSim(list, data){
   if (list.length < 2 || !data){
     titleEl.textContent = '우리 단톡방';
     metaEl.textContent = '';
-    body.innerHTML = '<div class="sim-empty">멤버가 2명 이상이면 단톡방 대화 시뮬레이션이 시작돼요.</div>';
+    body.innerHTML = '<div class="sim-empty">' + (list.length === 1
+      ? '한 명 더 입력하면 단톡방 대화 시뮬레이션이 시작돼요. (멤버 2명 이상)'
+      : '생년월일을 입력하면 여기에 단톡방 대화 시뮬레이션이 바로 열려요.<br>멤버가 <b>2명 이상</b>이면 시작돼요!') + '</div>';
     return;
   }
   const sim = data.sim;
@@ -1522,7 +1590,8 @@ function paintCard(ctx, W, data, list, final){
     ctx.fillStyle = C.ink; ctx.font = '700 34px ' + SANS;
     ctx.fillText(fitText(ctx, m.dn, 250), 176, cy - 20);
     ctx.fillStyle = C.soft; ctx.font = '500 22px ' + SANS;
-    ctx.fillText(mt.chars + '(' + mt.hanja + ') · ' + EL_LABEL[mt.el] + ' ' + EL_KO[mt.el] + ' ' + mt.br.animal, 176, cy + 8);
+    const sub = mt.chars + '(' + mt.hanja + ') · ' + EL_LABEL[mt.el] + ' ' + EL_KO[mt.el] + ' · ' + mt.br.animal + ' 일주 · ' + mt.zodiac + '띠';
+    ctx.fillText(fitText(ctx, sub, W - 176 - 90), 176, cy + 8);
     ctx.fillStyle = C.goldDeep; ctx.font = '700 27px ' + SANS;
     ctx.fillText(fitText(ctx, '「' + mt.role + '」', W - 176 - 90), 176, cy + 42);
     y += rowH;
@@ -1682,7 +1751,7 @@ function resetSample(){
   saveMembers();
   renderMemberRows();
   refreshResults();
-  toast('샘플 4인 단톡방으로 되돌렸어요');
+  toast('샘플 4인방을 불러왔어요 · 구경하고 내 정보로 바꿔 보세요 👀');
 }
 
 function showInvite(text){
