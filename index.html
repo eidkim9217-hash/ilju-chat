@@ -129,18 +129,18 @@
   .chip-hot{border-color:var(--gold-bright);background:var(--gold-soft);color:var(--gold-deep)}
 
   /* ── Layout ── */
-  .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:16px}
-  .area-members{grid-area:members}
-  .area-cards{grid-area:cards}
-  .area-room{grid-area:room}
-  .area-sim{grid-area:sim}
+  .layout{display:flex;flex-direction:column;gap:20px;margin-top:16px}
   @media (min-width:900px){
     html[data-wide] .layout{
+      display:grid;
       grid-template-columns:minmax(0,1fr) minmax(0,1fr);
       grid-template-areas:"members room" "cards room" "sim sim";
       align-items:start;
     }
-    html[data-wide] .area-sim{max-width:720px;width:100%;margin:0 auto}
+    html[data-wide] .area-members{grid-area:members}
+    html[data-wide] .area-cards{grid-area:cards}
+    html[data-wide] .area-room{grid-area:room}
+    html[data-wide] .area-sim{grid-area:sim;max-width:720px;width:100%;margin:0 auto}
   }
   @media (max-width:360px){
     .mgrid{grid-template-columns:minmax(0,1fr)}
