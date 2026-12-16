@@ -1883,6 +1883,17 @@ function fitText(ctx, text, maxW){
   while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
   return t + '…';
 }
+function wrapWords(ctx, text, maxW){
+  const words = String(text).split(/\s+/).filter(Boolean);
+  const out = []; let line = '';
+  words.forEach(w => {
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxW && line){ out.push(line); line = w; }
+    else line = test;
+  });
+  if (line) out.push(line);
+  return out.length ? out : [''];
+}
 function dateLabel(){
   const d = new Date();
   return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
@@ -1989,13 +2000,13 @@ function paintCard(ctx, W, data, list, final){
   ctx.fillStyle = C.goldDeep; ctx.font = '700 24px ' + SANS;
   ctx.fillText(fitText(ctx, '🗓 ' + data.month.label, W - 192), 96, y + 8);
   y += 34;
-  const teaseLines = wrapText(ctx, data.teaser, W - 192 - 48);
+  const teaseLines = wrapWords(ctx, data.teaser, W - 192 - 64);
   const teaseH = teaseLines.length * 38 + 44;
   fillRoundRect(ctx, 96, y, W - 192, teaseH, 20, C.white);
   strokeRoundRect(ctx, 96, y, W - 192, teaseH, 20, C.line, 1.5);
   ctx.fillStyle = C.ink; ctx.font = '600 27px ' + SANS;
   ctx.textAlign = 'left';
-  teaseLines.forEach((l, i) => ctx.fillText(l, 96 + 24, y + teaseH / 2 + (i - (teaseLines.length - 1) / 2) * 38));
+  teaseLines.forEach((l, i) => ctx.fillText(l, 96 + 28, y + teaseH / 2 + (i - (teaseLines.length - 1) / 2) * 38));
   y += teaseH + 16;
 
   // 푸터
