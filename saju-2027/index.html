@@ -398,7 +398,7 @@
     font-family:Hahmlet,"Noto Serif KR",serif; font-weight:700; font-size:16px; line-height:1.6;
   }
   .type-select{margin-top:4px}
-  .type-select .seg{display:grid; grid-template-columns:repeat(3,minmax(0,1fr))}
+  .seg.type-select{display:grid; grid-template-columns:repeat(3,minmax(0,1fr))}
   .type-b{width:100%; padding-left:4px; padding-right:4px}
   .g-section{margin-top:14px}
   .g-section h3{font-family:Hahmlet,"Noto Serif KR",serif; font-size:16px; margin:0 0 6px; display:flex; align-items:center; gap:7px}
@@ -427,10 +427,15 @@
   .foot-links{display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:6px}
   .foot-links a{color:var(--gold-2); text-decoration:none; font-weight:700}
 
+  .duo-forms{display:grid; gap:20px}
   @media (min-width:780px){
-    .fields{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.85fr); align-items:start}
-    .fields .leap-wrap{grid-column:1/-1}
+    #t1Form .fields{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,.8fr); align-items:start}
+    #t1Form .fields .leap-wrap{grid-column:1/-1}
+    .duo-forms{grid-template-columns:1fr 1fr; gap:24px}
     .duo{gap:14px}
+    .mchart-box{max-width:660px; margin:0 auto}
+    .months{grid-template-columns:1fr 1fr}
+    .bujeok-preview{flex-basis:220px; max-width:220px}
   }
   @media (max-width:400px){
     .wrap{padding-left:12px; padding-right:12px}
@@ -501,9 +506,8 @@
       <div class="kicker">1:1 속마음 &amp; 궁합</div>
       <h2 class="card-title">나와 상대방, 딱 두 사람의 원국</h2>
       <p class="sub">두 사람의 일주·오행을 비교해 속마음과 2027년 관계 흐름을 짚습니다. 상대의 태어난 시간을 모르면 그대로 두세요.</p>
-      <div class="fields" style="gap:18px">
+      <div class="duo-forms">
         <div id="t2FormA"></div>
-        <div class="divider" style="margin:2px 0"></div>
         <div id="t2FormB"></div>
       </div>
       <div class="field" style="margin-top:14px">
