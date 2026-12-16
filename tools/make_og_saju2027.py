@@ -105,7 +105,7 @@ def chip(x, y, text, f):
 f_chip = font(F_BOLD, 18)
 cw = chip(82, 428, "무료 원국표·총평", f_chip)
 cw2 = chip(82 + cw + 10, 428, "부적 카드 PNG", f_chip)
-chip(82 + cw + cw2 + 20, 428, "500원 풀 리포트", f_chip)
+chip(82 + cw + cw2 + 20, 428, "990원 풀 리포트", f_chip)
 
 # 하단 CTA
 f_cta = font(F_BLACK, 22)

@@ -11,7 +11,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="2027 정미년 신년운세">
 <meta property="og:title" content="2027 정미년 신년운세 · 1:1 속마음 궁합">
-<meta property="og:description" content="겉치레는 뺐습니다. 2027 정미년, 오직 당신의 원국만 봅니다. 무료 원국표·오행 밸런스·한 줄 총평과 500원 시제품 풀 리포트.">
+<meta property="og:description" content="겉치레는 뺐습니다. 2027 정미년, 오직 당신의 원국만 봅니다. 무료 원국표·오행 밸런스·한 줄 총평과 990원 시제품 풀 리포트.">
 <meta property="og:url" content="https://eidkim9217-hash.github.io/ilju-chat/saju-2027/">
 <meta property="og:image" content="https://eidkim9217-hash.github.io/ilju-chat/saju-2027/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="2027 정미년 신년운세 · 1:1 속마음 궁합">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2027 정미년 신년운세 · 1:1 속마음 궁합">
-<meta name="twitter:description" content="무료 원국표·오행 밸런스·2027 한 줄 총평·신년 부적 카드 PNG. 500원 시제품 풀 리포트 체험.">
+<meta name="twitter:description" content="무료 원국표·오행 밸런스·2027 한 줄 총평·신년 부적 카드 PNG. 990원 시제품 풀 리포트 체험.">
 <meta name="twitter:image" content="https://eidkim9217-hash.github.io/ilju-chat/saju-2027/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230d0b08'/%3E%3Crect x='6' y='6' width='52' height='52' rx='8' fill='none' stroke='%23d4af37' stroke-width='2'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='serif' font-weight='800' font-size='34' fill='%23d4af37'%3E未%3C/text%3E%3C/svg%3E">
 <style>
@@ -1974,7 +1974,7 @@ function t1PaidHTML(rep){
     '<span class="m-tag change">🔄 이직·변동 타이밍 · ' + rep.changeMonth.m + '월 (' + rep.changeMonth.chars + '월)</span>' +
     '<span class="m-tag caution">⚠️ 가장 조심 · ' + rep.worstMonth.m + '월 (' + rep.worstMonth.chars + '월)</span>' +
   '</div>';
-  return '<div class="paid-head"><div><div class="kicker">500원 풀 리포트</div><h2 class="card-title">2027 정미년 풀 리포트</h2></div><span class="paid-badge">시제품 체험</span></div>' +
+  return '<div class="paid-head"><div><div class="kicker">990원 풀 리포트</div><h2 class="card-title">2027 정미년 풀 리포트</h2></div><span class="paid-badge">시제품 체험</span></div>' +
     '<div class="paid-section" data-sec="months">' +
       '<div class="sec-title"><span class="num">1</span>2027년 12개월 운세 리듬 &amp; 타이밍 지수</div>' +
       '<p class="sec-sub">운의 높낮이를 알면 치고 빠질 때가 보입니다. 가장 높은 봉우리와 골짜기를 확인하세요.</p>' +
@@ -2049,7 +2049,7 @@ function t2FreeHTML(g){
     '</div>';
 }
 function t2PaidHTML(g){
-  return '<div class="paid-head"><div><div class="kicker">500원 궁합 리포트</div><h2 class="card-title">' + esc(g.typeLabel) + ' 맞춤 속마음 리포트</h2></div><span class="paid-badge">시제품 체험</span></div>' +
+  return '<div class="paid-head"><div><div class="kicker">990원 궁합 리포트</div><h2 class="card-title">' + esc(g.typeLabel) + ' 맞춤 속마음 리포트</h2></div><span class="paid-badge">시제품 체험</span></div>' +
     '<div class="paid-section g-section" data-sec="type">' +
       '<h3><span class="num">1</span>' + esc(g.typeLabel) + ' 맞춤 해석</h3>' +
       '<p class="sec-sub">' + esc(g.typeKicker) + '</p>' +
@@ -2185,7 +2185,7 @@ function paintBujeok(ctx, W, H, rep){
   wl.forEach(function(ln, k){ ctx.fillText(ln, W / 2, wy + 138 + k * 28); });
 
   ctx.fillStyle = '#d4af37'; ctx.font = '700 22px ' + SANS;
-  ctx.fillText('돈 들어오는 달 · 4대 분야 팩폭 · 귀인 유형은 500원 리포트에서', W / 2, H - 176);
+  ctx.fillText('돈 들어오는 달 · 4대 분야 팩폭 · 귀인 유형은 990원 리포트에서', W / 2, H - 176);
   ctx.strokeStyle = 'rgba(212,175,55,0.35)'; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(140, H - 142); ctx.lineTo(W - 140, H - 142); ctx.stroke();
   ctx.fillStyle = '#9c8d74'; ctx.font = '600 20px ' + SANS;
@@ -2252,7 +2252,7 @@ function renderT1(){
   var paidEl = $('t1Paid');
   paidEl.dataset.unlocked = unlocked ? 'true' : 'false';
   paidEl.innerHTML = paidWrapHTML(t1PaidHTML(rep), unlocked, 'btnUnlockT1',
-    '🔓 시제품 체험: 500원 리포트 미리 열어보기',
+    '🔓 시제품 체험: 990원 리포트 미리 열어보기',
     '<b>가장 조심할 달</b>은 무료로 알려드렸습니다. <b>돈 들어오는 달</b>은 잠겨 있습니다.',
     '12개월 운세 리듬 · 4대 분야 팩폭 · 피해야 할 사람과 귀인 · 대운');
   var b1 = $('btnUnlockT1'); if (b1) b1.addEventListener('click', function(){ unlockTab('t1'); });
@@ -2288,7 +2288,7 @@ function renderT2(){
   var paidEl = $('t2Paid');
   paidEl.dataset.unlocked = unlocked ? 'true' : 'false';
   paidEl.innerHTML = paidWrapHTML(t2PaidHTML(g), unlocked, 'btnUnlockT2',
-    '🔓 시제품 체험: 500원 궁합 리포트 미리 열어보기',
+    '🔓 시제품 체험: 990원 궁합 리포트 미리 열어보기',
     '핵심 궁합 점수와 첫 끌림은 무료로 알려드렸습니다. <b>숨기는 속마음</b>과 <b>2027년 처방전</b>은 잠겨 있습니다.',
     '관계 유형 맞춤 · 숨기는 속마음 · 반복 싸움 패턴 · 2027 관계 흐름 · 처방전');
   var b2 = $('btnUnlockT2'); if (b2) b2.addEventListener('click', function(){ unlockTab('t2'); });

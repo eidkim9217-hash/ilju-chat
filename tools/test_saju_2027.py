@@ -5,7 +5,7 @@
 실제 페이지의 인라인 스크립트를 그대로 실행해 다음을 검증한다.
   A. 만세력 코어  : 60갑자 일주 · KASI 음력(윤달) · 입춘 년주 · 절기 월주 · 오호둔시법 시주
                     · 십성 · 오행 밸런스 · 2027 세운/12개월 월운 · 대운 · 궁합
-  B. 화면 동작    : 빈 입력 → 원국표/오행/총평/부적 카드 → 500원 잠금 → 해금
+  B. 화면 동작    : 빈 입력 → 원국표/오행/총평/부적 카드 → 990원 잠금 → 해금
                     · 입력 변경 시 재잠금 · 새로고침 유지 · 탭1↔탭2 · 관계 유형 · 오류 처리
   C. 정적 검사    : 외부 요청 0건 · og 메타 · 모바일 메타 · PNG 저장 경로
 """
@@ -591,7 +591,7 @@ def test_ui_tab1(label, html_path, c):
     c.eq(s["t1PaidUnlocked"], "false", "유료 리포트는 잠김")
     c.eq(s["t1Locks"], 1, "잠금 오버레이 1개")
     c.eq(s["t1Blur"], 1, "본문 블러 처리")
-    c.contains(s["t1UnlockText"], "500원 리포트 미리 열어보기", "잠금 버튼 문구")
+    c.contains(s["t1UnlockText"], "990원 리포트 미리 열어보기", "잠금 버튼 문구")
     c.contains(s["t1LockTeaser"], "무료로 알려드렸습니다", "티저 카피")
     c.eq(s["months"], 12, "잠긴 상태에서도 12개월 항목이 DOM에 존재")
     c.eq(s["chartBars"], 12, "SVG 바 차트 12개 막대")
@@ -716,7 +716,7 @@ def test_ui_tab2(label, html_path, c):
     c.eq(s["t2PaidUnlocked"], "false", "궁합 리포트는 잠김")
     c.eq(s["t2Locks"], 1, "궁합 잠금 오버레이")
     c.eq(s["t2Blur"], 1, "궁합 본문 블러")
-    c.contains(s["t2UnlockText"], "500원 궁합 리포트", "궁합 잠금 버튼 문구")
+    c.contains(s["t2UnlockText"], "990원 궁합 리포트", "궁합 잠금 버튼 문구")
     c.eq(len(s["t2SectionTitles"]), 5, "유료 5개 섹션")
 
     # 관계 유형 전환
@@ -774,7 +774,7 @@ def test_static(label, html_path, c):
     c.ok("재미·참고용" in src, "재미·참고용 고지")
     c.ok("서버로 전송되지 않고" in src, "개인정보 고지")
     c.ok("결제 없이 열립니다" in src, "시제품 체험 고지")
-    c.ok("시제품 체험" in src and "500원" in src, "500원 시제품 체험 버튼")
+    c.ok("시제품 체험" in src and "990원" in src, "990원 시제품 체험 버튼")
     c.ok("word-break:keep-all" in src.replace(" ", "") or "word-break: keep-all" in src, "긴 한국어 줄바꿈 설정")
     c.ok("prefers-color-scheme" in src, "다크/라이트 대응")
     c.ok(src.count("<script>") == 2, "인라인 스크립트 2개(코어·UI)")
