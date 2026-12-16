@@ -139,6 +139,7 @@ window.__snap = function(){
     t1PaidUnlocked: (function(){ var e = document.getElementById('t1Paid'); return e ? e.getAttribute('data-unlocked') : null; })(),
     t1Locks: q('#t1Paid .lock-overlay').length,
     t1Blur: q('#t1Paid .blurred').length,
+    t1HeadInBlur: q('#t1Paid .blurred .paid-head').length,
     t1UnlockText: (function(){ var e = document.getElementById('btnUnlockT1'); return e ? e.textContent : null; })(),
     t1LockTeaser: (function(){ var e = __queryAll(d, '#t1Paid .lock-teaser')[0]; return e ? e.textContent : null; })(),
     t1Banner: (function(){ var e = __queryAll(d, '#t1Paid .unlock-banner')[0]; return e ? e.textContent : null; })(),
@@ -167,6 +168,7 @@ window.__snap = function(){
     t2PaidUnlocked: (function(){ var e = document.getElementById('t2Paid'); return e ? e.getAttribute('data-unlocked') : null; })(),
     t2Locks: q('#t2Paid .lock-overlay').length,
     t2Blur: q('#t2Paid .blurred').length,
+    t2HeadInBlur: q('#t2Paid .blurred .paid-head').length,
     t2UnlockText: (function(){ var e = document.getElementById('btnUnlockT2'); return e ? e.textContent : null; })(),
     t2SectionTitles: q('#t2Paid .g-section h3').map(function(e){ return e.textContent; }),
     t2Hidden: (function(){ var e = document.getElementById('t2Hidden'); return e ? e.textContent : null; })(),
@@ -591,6 +593,7 @@ def test_ui_tab1(label, html_path, c):
     c.eq(s["t1PaidUnlocked"], "false", "유료 리포트는 잠김")
     c.eq(s["t1Locks"], 1, "잠금 오버레이 1개")
     c.eq(s["t1Blur"], 1, "본문 블러 처리")
+    c.eq(s["t1HeadInBlur"], 0, "유료 제목은 잠금 위에 그대로 (블러 밖)")
     c.contains(s["t1UnlockText"], "990원 전체 풀이 보기", "잠금 버튼 문구")
     c.contains(s["t1LockTeaser"], "무료로 알려드렸습니다", "티저 카피")
     c.eq(s["months"], 12, "잠긴 상태에서도 12개월 항목이 DOM에 존재")
@@ -717,6 +720,7 @@ def test_ui_tab2(label, html_path, c):
     c.eq(s["t2PaidUnlocked"], "false", "궁합 리포트는 잠김")
     c.eq(s["t2Locks"], 1, "궁합 잠금 오버레이")
     c.eq(s["t2Blur"], 1, "궁합 본문 블러")
+    c.eq(s["t2HeadInBlur"], 0, "궁합 유료 제목은 잠금 위에 그대로 (블러 밖)")
     c.contains(s["t2UnlockText"], "990원 전체 풀이 보기", "궁합 잠금 버튼 문구")
     c.eq(len(s["t2SectionTitles"]), 5, "유료 5개 섹션")
 

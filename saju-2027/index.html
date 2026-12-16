@@ -2008,7 +2008,7 @@ function t1PaidHTML(rep){
 
 function paidWrapHTML(inner, unlocked, btnId, btnText, teaser, value, linkId){
   /* 제목은 잠금 위에 그대로 두고, 본문만 가린다 */
-  var cut = inner.indexOf('<div class="paid-section"');
+  var cut = inner.indexOf('<div class="paid-section');
   var head = cut > 0 ? inner.slice(0, cut) : '';
   var rest = cut > 0 ? inner.slice(cut) : inner;
   if (unlocked){
