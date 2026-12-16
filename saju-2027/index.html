@@ -34,8 +34,17 @@
     --shadow:0 18px 50px rgba(0,0,0,.45);
     --radius:20px;
   }
+  :root[data-theme="light"]{
+      --bg:#f2e9d7; --bg-2:#ece1cb; --panel:#fcf7ec; --panel-2:#f6edda; --panel-3:#efe3ca;
+      --line:rgba(133,97,26,.24); --line-strong:rgba(133,97,26,.52);
+      --ink:#231a0f; --ink-2:#4b3d2b; --muted:#7c6b52;
+      --gold:#8c6216; --gold-2:#a7781d; --gold-deep:#6f4f11; --gold-soft:rgba(140,98,22,.12);
+      --seal:#b23a2a; --seal-2:#932c1e; --seal-soft:rgba(178,58,42,.12);
+      --el-mok:#2f7a55; --el-hwa:#b8442f; --el-to:#8f6a1c; --el-geum:#586174; --el-su:#325c97;
+      --shadow:0 14px 36px rgba(90,60,20,.14);
+  }
   @media (prefers-color-scheme: light){
-    :root{
+    :root:not([data-theme="dark"]){
       --bg:#f2e9d7; --bg-2:#ece1cb; --panel:#fcf7ec; --panel-2:#f6edda; --panel-3:#efe3ca;
       --line:rgba(133,97,26,.24); --line-strong:rgba(133,97,26,.52);
       --ink:#231a0f; --ink-2:#4b3d2b; --muted:#7c6b52;
@@ -84,6 +93,13 @@
   }
   .brand-name{font-weight:800; font-size:15.5px; letter-spacing:.02em}
   .brand-sub{font-size:11.5px; color:var(--muted); letter-spacing:.08em}
+  .top-right{display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+  .theme-btn{
+    width:38px; height:38px; flex:0 0 38px; border-radius:50%; border:1px solid var(--line);
+    background:var(--panel); color:var(--gold-2); font-size:16px; line-height:1; display:flex;
+    align-items:center; justify-content:center;
+  }
+  .theme-btn:active{transform:scale(.94)}
   .privacy-pill{
     font-size:11.5px; color:var(--ink-2); border:1px solid var(--line); border-radius:999px;
     padding:6px 12px; background:rgba(0,0,0,.14); white-space:nowrap;
@@ -411,6 +427,11 @@
   .foot-links{display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:6px}
   .foot-links a{color:var(--gold-2); text-decoration:none; font-weight:700}
 
+  @media (min-width:780px){
+    .fields{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.85fr); align-items:start}
+    .fields .leap-wrap{grid-column:1/-1}
+    .duo{gap:14px}
+  }
   @media (max-width:400px){
     .wrap{padding-left:12px; padding-right:12px}
     .card{padding:16px 13px}
@@ -431,7 +452,10 @@
         <div class="brand-sub">2027 丁未年 · 四柱 명가 리포트</div>
       </div>
     </div>
-    <div class="privacy-pill">🔒 브라우저에서만 계산 · 전송 없음</div>
+    <div class="top-right">
+      <div class="privacy-pill">🔒 브라우저에서만 계산 · 전송 없음</div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="밝은/어두운 테마 바꾸기" title="테마 바꾸기">🌙</button>
+    </div>
   </header>
 
   <section class="hero">
@@ -2250,6 +2274,35 @@ function switchTab(tab, initial){
   if (tab === 't1') renderT1(); else renderT2();
 }
 
+/* ---------- 테마 ---------- */
+var STORAGE_THEME = 'saju2027_theme';
+function applyTheme(t){
+  var root = document.documentElement;
+  if (!root || !root.setAttribute) return;
+  if (t === 'dark' || t === 'light') root.setAttribute('data-theme', t);
+  else if (root.removeAttribute) root.removeAttribute('data-theme');
+  var btn = $('themeBtn');
+  if (btn){
+    var dark = t === 'dark' || (t !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.setAttribute('aria-label', dark ? '밝은 테마로 바꾸기' : '어두운 테마로 바꾸기');
+  }
+}
+function currentThemeMode(){
+  var t = lsGet(STORAGE_THEME);
+  if (t === 'dark' || t === 'light') return t;
+  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+}
+function bindTheme(){
+  applyTheme(lsGet(STORAGE_THEME));
+  var btn = $('themeBtn');
+  if (btn) btn.addEventListener('click', function(){
+    var next = currentThemeMode() === 'dark' ? 'light' : 'dark';
+    lsSet(STORAGE_THEME, next); applyTheme(next);
+    toast(next === 'dark' ? '어두운 테마로 바꿨습니다' : '밝은 테마로 바꿨습니다');
+  });
+}
+
 /* ---------- 초기화 ---------- */
 function bindStatic(){
   each('.tab-btn', function(btn){
@@ -2287,6 +2340,7 @@ function init(){
   bindPerson('t2a', function(){ return S.t2.a; }, renderT2);
   bindPerson('t2b', function(){ return S.t2.b; }, renderT2);
   bindStatic();
+  bindTheme();
   switchTab(S.tab || 't1', true);
 }
 
