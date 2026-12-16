@@ -529,6 +529,7 @@ def test_quick_and_sentences(label, html_path, c):
     c.eq(P(card["dst"]), "Sorry, could you say that again, please?", "빠른 문구 번역(미리 번역됨)")
     c.eq(card["engine"], "빠른 문구", "빠른 문구 엔진 표기")
     c.eq(len(json.loads(js(ctx, "JSON.stringify(__fetchCalls)"))), 0, "빠른 문구는 네트워크 호출 없음")
+    c.contains(s["notePreview"], "기록: 1개", "빠른 문구 추가 후 회의록 미리보기 갱신")
     # 방향 en→ko 이면 영어가 원문
     js(ctx, "__clickQ('#dirToggle')")
     js(ctx, "__clickAttr('#quickList .qbtn', 'data-qi', '5')")
