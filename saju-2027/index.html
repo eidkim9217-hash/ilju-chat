@@ -282,8 +282,9 @@
   .paid-section:first-child{margin-top:8px}
   .sec-title{display:flex; align-items:baseline; gap:10px; font-family:var(--serif); font-weight:600; font-size:17.5px; margin:0 0 8px; letter-spacing:-.02em; line-height:1.5}
   .sec-title .num{
-    font-family:var(--serif); font-size:13px; color:var(--seal); flex:0 0 auto; letter-spacing:0;
+    font-family:var(--serif); font-size:12px; color:var(--seal); flex:0 0 auto; letter-spacing:.04em;
     border:0; background:none; width:auto; height:auto; border-radius:0; display:inline;
+    font-variant-numeric:tabular-nums;
   }
   .sec-sub{font-size:12.5px; color:var(--muted); margin:0 0 16px; line-height:1.8; max-width:36em}
 
@@ -304,7 +305,7 @@
   .marks{display:grid; gap:0; margin:22px 0 4px; border-top:1px solid var(--rule)}
   .m-tag{font-size:11.5px; color:var(--ink-2); padding:0; background:none; border:0; border-radius:0; line-height:1.7}
   .mark-row{display:flex; gap:14px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--rule)}
-  .mark-row .mk-k{font-size:10.5px; color:var(--muted); letter-spacing:.08em; flex:0 0 6.4em}
+  .mark-row .mk-k{font-size:10.5px; color:var(--muted); letter-spacing:.08em; flex:0 0 7.6em; white-space:nowrap}
   .mark-row .mk-v{font-size:12.5px; color:var(--ink)}
   .mark-row .mk-v b{font-weight:500; color:var(--seal); margin-right:6px}
   .months{display:grid; gap:0; margin-top:26px; border-top:1px solid var(--rule-2)}
@@ -1417,7 +1418,8 @@ function build2027Report(inp){
 
   /* 재물 */
   const moneyReason = '2027년의 천간 丁이 당신에게 ' + josaWord(seunTG, '으로로') + ' 들어오는 해입니다. 원국에는 재성이 ' + r.재성 + '자, 비겁이 ' + r.비겁 + '자입니다. ' +
-    (TG[seunTG] ? TG[seunTG].work : '');
+    (r.재성 >= 2 ? '들어오는 돈을 지키는 힘이 원국에 있습니다.' : '들어온 돈을 붙잡아 두는 일이 이 해의 관건입니다.') +
+    (r.비겁 >= 2 ? ' 비겁이 함께 있어 새는 곳도 있으니 나눌 몫과 지킬 몫을 미리 정해 두는 편이 좋습니다.' : '');
   const moneyArea = {
     key:'money', title: AREA_TEXT.money.title, hanja: AREA_TEXT.money.hanja,
     headline: areaPick('money', seed),
@@ -1983,7 +1985,7 @@ function t1PaidHTML(rep){
   '</div>';
   return '<div class="paid-head"><div><div class="kicker"><span class="plain">990원</span> · 全體 풀이</div><h2 class="card-title">2027 정미년 전체 풀이</h2></div><span class="paid-badge">試製</span></div>' +
     '<div class="paid-section" data-sec="months">' +
-      '<div class="sec-title"><span class="num">壹</span>열두 달의 흐름</div>' +
+      '<div class="sec-title"><span class="num">01</span>열두 달의 흐름</div>' +
       '<p class="sec-sub">한 해의 높낮이를 알면 언제 밀고 언제 멈출지가 보입니다. 가장 높은 달과 가장 낮은 달을 먼저 확인하십시오.</p>' +
       '<div class="mchart-box">' + monthlyChartSVG(rep.months) + '</div>' +
       '<div class="legend"><span><i class="lg-money"></i>돈 들어오는 달</span><span><i class="lg-caution"></i>가장 조심할 달</span><span><i class="lg-change"></i>판이 바뀌는 달</span></div>' +
@@ -1991,17 +1993,17 @@ function t1PaidHTML(rep){
       '<div class="months" id="monthList">' + monthsHTML + '</div>' +
     '</div>' +
     '<div class="paid-section" data-sec="four">' +
-      '<div class="sec-title"><span class="num">貳</span>네 갈래의 세운</div>' +
+      '<div class="sec-title"><span class="num">02</span>네 갈래의 세운</div>' +
       '<p class="sec-sub">재물과 일, 인연과 몸. 올해의 기운이 어디에 먼저 닿는지 차례로 짚었습니다.</p>' +
       '<div class="areas">' + ['money','job','love','health'].map(function(k){ return areaCardHTML(rep.four[k]); }).join('') + '</div>' +
     '</div>' +
     '<div class="paid-section" data-sec="people">' +
-      '<div class="sec-title"><span class="num">參</span>멀리할 사람과 곁에 둘 사람</div>' +
+      '<div class="sec-title"><span class="num">03</span>멀리할 사람과 곁에 둘 사람</div>' +
       '<p class="sec-sub">사람의 결을 알면 인연의 거리를 정하기가 쉬워집니다.</p>' +
       peopleHTML(rep) +
     '</div>' +
     '<div class="paid-section" data-sec="daewoon">' +
-      '<div class="sec-title"><span class="num">肆</span>대운의 큰 흐름</div>' +
+      '<div class="sec-title"><span class="num">04</span>대운의 큰 흐름</div>' +
       '<p class="sec-sub">십 년마다 바뀌는 큰 흐름입니다. 성별을 고르면 순행·역행과 시작 나이까지 계산합니다.</p>' +
       daewoonHTML(rep) +
     '</div>';
@@ -2064,21 +2066,21 @@ function t2FreeHTML(g){
 function t2PaidHTML(g){
   return '<div class="paid-head"><div><div class="kicker"><span class="plain">990원</span> · 合婚 풀이</div><h2 class="card-title">' + esc(g.typeLabel) + '의 속마음</h2></div><span class="paid-badge">試製</span></div>' +
     '<div class="paid-section g-section" data-sec="type">' +
-      '<h3><span class="num">壹</span>' + esc(g.typeLabel) + '의 결</h3>' +
+      '<h3><span class="num">01</span>' + esc(g.typeLabel) + '의 결</h3>' +
       '<p class="sec-sub">' + esc(g.typeKicker) + '</p>' +
       '<p class="g-text">' + esc(g.typeIntro) + '</p>' +
       '<blockquote class="g-quote">' + esc(g.verdict.line) + '</blockquote>' +
     '</div>' +
     '<div class="paid-section g-section" data-sec="hidden">' +
-      '<h3><span class="num">貳</span>감추고 있는 속마음</h3>' +
+      '<h3><span class="num">02</span>감추고 있는 속마음</h3>' +
       '<p class="g-text" id="t2Hidden">' + esc(g.hidden) + '</p>' +
     '</div>' +
     '<div class="paid-section g-section" data-sec="fight">' +
-      '<h3><span class="num">參</span>다툴 때 되풀이되는 장면</h3>' +
+      '<h3><span class="num">03</span>다툴 때 되풀이되는 장면</h3>' +
       '<p class="g-text" id="t2Fight">' + esc(g.fight) + '</p>' +
     '</div>' +
     '<div class="paid-section g-section" data-sec="flow">' +
-      '<h3><span class="num">肆</span>2027년 두 사람의 흐름</h3>' +
+      '<h3><span class="num">04</span>2027년 두 사람의 흐름</h3>' +
       '<p class="g-text" id="t2Flow">' + esc(g.flow) + '</p>' +
       '<div class="flow-grid">' +
         '<div class="flow-box"><div class="fb-k">가장 부드러운 달</div><div class="fb-v">' + g.bestMonth + '월</div><div class="fb-s">' + g.monthsA[g.bestMonth - 1].chars + '월 · 흐름이 좋습니다</div></div>' +
@@ -2086,7 +2088,7 @@ function t2PaidHTML(g){
       '</div>' +
     '</div>' +
     '<div class="paid-section g-section" data-sec="rx">' +
-      '<h3><span class="num">伍</span>오래 가게 하는 세 가지</h3>' +
+      '<h3><span class="num">05</span>오래 가게 하는 세 가지</h3>' +
       '<ol class="rx-list">' + g.remedies.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
     '</div>';
 }
