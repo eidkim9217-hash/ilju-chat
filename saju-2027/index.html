@@ -124,7 +124,8 @@
     padding:0; margin-top:44px; min-width:0;
   }
   .card + .card{border-top:1px solid var(--rule); padding-top:38px}
-  .kicker{font-size:10.5px; letter-spacing:.3em; color:var(--muted); margin-bottom:10px}
+  .kicker{font-size:10.5px; letter-spacing:.26em; color:var(--muted); margin-bottom:10px}
+  .kicker .plain{letter-spacing:.02em}
   .card h2,.card .card-title{
     margin:0 0 10px; font-family:var(--serif); font-weight:600;
     font-size:21px; line-height:1.5; letter-spacing:-.03em;
@@ -250,7 +251,7 @@
   .blurred{filter:blur(5px) saturate(.5); opacity:.42; user-select:none; -webkit-user-select:none; pointer-events:none}
   .lock-overlay{
     position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
-    text-align:center; padding:30px 12px 26px; gap:8px;
+    text-align:center; padding:34px 12px 22px; gap:6px;
     background:linear-gradient(to bottom, rgba(246,240,228,0) 0%, rgba(246,240,228,.86) 34%, var(--paper) 62%);
   }
   :root[data-theme="dark"] .lock-overlay{background:linear-gradient(to bottom, rgba(20,18,15,0) 0%, rgba(20,18,15,.88) 34%, var(--paper) 62%)}
@@ -1980,7 +1981,7 @@ function t1PaidHTML(rep){
     '<div class="mark-row"><span class="mk-k">판이 바뀌는 달</span><span class="mk-v"><b>' + rep.changeMonth.m + '월</b>' + rep.changeMonth.chars + '월</span></div>' +
     '<div class="mark-row"><span class="mk-k">가장 조심할 달</span><span class="mk-v"><b>' + rep.worstMonth.m + '월</b>' + rep.worstMonth.chars + '월</span></div>' +
   '</div>';
-  return '<div class="paid-head"><div><div class="kicker">990원 · 全體 풀이</div><h2 class="card-title">2027 정미년 전체 풀이</h2></div><span class="paid-badge">試製</span></div>' +
+  return '<div class="paid-head"><div><div class="kicker"><span class="plain">990원</span> · 全體 풀이</div><h2 class="card-title">2027 정미년 전체 풀이</h2></div><span class="paid-badge">試製</span></div>' +
     '<div class="paid-section" data-sec="months">' +
       '<div class="sec-title"><span class="num">壹</span>열두 달의 흐름</div>' +
       '<p class="sec-sub">한 해의 높낮이를 알면 언제 밀고 언제 멈출지가 보입니다. 가장 높은 달과 가장 낮은 달을 먼저 확인하십시오.</p>' +
@@ -2016,7 +2017,7 @@ function paidWrapHTML(inner, unlocked, btnId, btnText, teaser, value, linkId){
       '<div class="locked-wrap open"><div class="paid-body">' + rest + '</div></div>';
   }
   return head + '<div class="locked-wrap locked"><div class="paid-body blurred" aria-hidden="true">' + rest + '</div>' +
-    '<div class="lock-overlay"><div class="lock-icon" aria-hidden="true">緘</div>' +
+    '<div class="lock-overlay">' +
     '<div class="lock-title">여기서부터는 전체 풀이입니다</div>' +
     '<div class="lock-teaser">' + teaser + '</div>' +
     '<div class="lock-value">' + value + '</div>' +
@@ -2061,7 +2062,7 @@ function t2FreeHTML(g){
     '</div>';
 }
 function t2PaidHTML(g){
-  return '<div class="paid-head"><div><div class="kicker">990원 · 合婚 풀이</div><h2 class="card-title">' + esc(g.typeLabel) + '의 속마음</h2></div><span class="paid-badge">試製</span></div>' +
+  return '<div class="paid-head"><div><div class="kicker"><span class="plain">990원</span> · 合婚 풀이</div><h2 class="card-title">' + esc(g.typeLabel) + '의 속마음</h2></div><span class="paid-badge">試製</span></div>' +
     '<div class="paid-section g-section" data-sec="type">' +
       '<h3><span class="num">壹</span>' + esc(g.typeLabel) + '의 결</h3>' +
       '<p class="sec-sub">' + esc(g.typeKicker) + '</p>' +
