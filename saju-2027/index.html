@@ -1832,11 +1832,11 @@ function t1FreeHTML(rep){
   var c = rep.chart;
   var warns = c.warnings.map(function(x){ return '<div class="warn-note">' + esc(x) + '</div>'; }).join('');
   var dateTag = (c.input.cal === 'l' ? '음력' : '양력') + ' ' + c.input.birth;
-  var hourTag = c.hasHour ? (c.hour.br.ch + '시 ' + c.hour.hanja + '時') : '시간 모름';
+  var hourTag = c.hasHour ? (c.hour.br.ch + '시') : '시간 모름';
   var genderTag = c.input.gender === 'm' ? '남' : (c.input.gender === 'f' ? '여' : '성별 미선택');
   var banner = '<div class="pillar-banner">' +
     '<span class="pill-tag"><b>띠</b>' + esc(c.year.br.animal + '띠 · ' + c.year.chars + '년') + '</span>' +
-    '<span class="pill-tag"><b>일주</b>' + esc(c.day.st.ch + c.day.br.ch + '일주 · ' + c.day.br.animal) + '</span>' +
+    '<span class="pill-tag"><b>일주</b>' + esc(c.day.st.ch + c.day.br.ch + ' · ' + c.day.br.animal) + '</span>' +
     '<span class="pill-tag"><b>일간</b>' + esc(c.day.st.ch + ' ' + c.day.st.hanja + ' · ' + EL_KO[c.dayEl] + ' ' + EL_HANJA[c.dayEl]) + '</span>' +
     '<span class="pill-tag">' + esc(dateTag + ' · ' + hourTag + ' · ' + genderTag) + '</span>' +
     (c.convLabel ? '<span class="pill-tag">' + esc(c.convLabel) + '</span>' : '') +
