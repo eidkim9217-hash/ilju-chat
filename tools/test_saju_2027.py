@@ -591,7 +591,7 @@ def test_ui_tab1(label, html_path, c):
     c.eq(s["t1PaidUnlocked"], "false", "유료 리포트는 잠김")
     c.eq(s["t1Locks"], 1, "잠금 오버레이 1개")
     c.eq(s["t1Blur"], 1, "본문 블러 처리")
-    c.contains(s["t1UnlockText"], "990원 리포트 미리 열어보기", "잠금 버튼 문구")
+    c.contains(s["t1UnlockText"], "990원 전체 풀이 보기", "잠금 버튼 문구")
     c.contains(s["t1LockTeaser"], "무료로 알려드렸습니다", "티저 카피")
     c.eq(s["months"], 12, "잠긴 상태에서도 12개월 항목이 DOM에 존재")
     c.eq(s["chartBars"], 12, "SVG 바 차트 12개 막대")
@@ -600,7 +600,7 @@ def test_ui_tab1(label, html_path, c):
     c.eq(s["areaCards"], 4, "4대 분야 카드 4개")
     c.eq(s["personTypes"], 2, "피해야 할 유형/귀인 카드 2개")
     c.eq(s["dwItems"], 0, "성별 미선택이면 대운 항목 없음")
-    c.contains(s["dwNote"], "성별을 선택하면", "성별 미선택 안내")
+    c.contains(s["dwNote"], "성별을 고르면", "성별 미선택 안내")
 
     # 시간 선택 → 4주 완성
     ctx.eval("__setVal('#t1Hour', '5')")
@@ -622,12 +622,13 @@ def test_ui_tab1(label, html_path, c):
     c.eq(s["t1PaidUnlocked"], "true", "해금 클릭 후 data-unlocked=true")
     c.eq(s["t1Locks"], 0, "잠금 오버레이 제거")
     c.eq(s["t1Blur"], 0, "블러 제거")
-    c.contains(s["t1Banner"], "해금", "해금 배너 표시")
+    c.contains(s["t1Banner"], "풀이가 열렸습니다", "해금 배너 표시")
     c.eq(len(s["monthScores"]), 12, "12개월 점수 모두 표시")
     c.ok(all("점" in x for x in s["monthScores"]), f"월별 점수 표기: {s['monthScores'][:3]}")
     c.ok(sum(1 for t in s["monthTags"] if "돈 들어오는 달" in t) >= 1, "월별 태그에 돈 달 표시")
-    c.contains(s["areaTexts"][0], "행동 지침", "4대 분야 카드에 행동 지침")
-    c.ok(all("✕" in a for a in s["areaTexts"]), "4대 분야 카드에 금지 항목")
+    c.ok(all(len(a) > 80 for a in s["areaTexts"]), f"4대 분야 카드가 산문 문단: {[len(a) for a in s['areaTexts']]}")
+    c.ok(all("편이 좋습니다" in a or "피해야 합니다" in a for a in s["areaTexts"]), "4대 분야 카드에 단정한 지침 문장")
+    c.ok(not any("행동 지침" in a or "팩폭" in a for a in s["areaTexts"]), "4대 분야 카드에 보고서식 라벨 없음")
     c.contains(s["ignore"] if False else s["t1Banner"], "시제품", "시제품 체험 배너 문구")
 
     # 입력 변경 → 재잠금
@@ -716,7 +717,7 @@ def test_ui_tab2(label, html_path, c):
     c.eq(s["t2PaidUnlocked"], "false", "궁합 리포트는 잠김")
     c.eq(s["t2Locks"], 1, "궁합 잠금 오버레이")
     c.eq(s["t2Blur"], 1, "궁합 본문 블러")
-    c.contains(s["t2UnlockText"], "990원 궁합 리포트", "궁합 잠금 버튼 문구")
+    c.contains(s["t2UnlockText"], "990원 전체 풀이 보기", "궁합 잠금 버튼 문구")
     c.eq(len(s["t2SectionTitles"]), 5, "유료 5개 섹션")
 
     # 관계 유형 전환
@@ -772,12 +773,23 @@ def test_static(label, html_path, c):
     c.eq(ext, [], f"외부 리소스 요청 없음: {ext}")
     c.ok("fetch(" not in src and "XMLHttpRequest" not in src, "네트워크 요청 코드 없음")
     c.ok("재미·참고용" in src, "재미·참고용 고지")
-    c.ok("서버로 전송되지 않고" in src, "개인정보 고지")
+    c.ok("서버로 보내지 않고" in src, "개인정보 고지")
     c.ok("결제 없이 열립니다" in src, "시제품 체험 고지")
-    c.ok("시제품 체험" in src and "990원" in src, "990원 시제품 체험 버튼")
+    c.ok("990원 전체 풀이 보기" in src and "미리보기(체험)" in src, "990원 결제 카드 + 미리보기 링크")
     c.ok("word-break:keep-all" in src.replace(" ", "") or "word-break: keep-all" in src, "긴 한국어 줄바꿈 설정")
-    c.ok("prefers-color-scheme" in src, "다크/라이트 대응")
+    c.ok(':root[data-theme="dark"]' in src and 'id="themeBtn"' in src, "한지 기본 + 먹빛 테마 전환")
     c.ok(src.count("<script>") == 2, "인라인 스크립트 2개(코어·UI)")
+    c.ok("--paper:#f6f0e4" in src, "한지 바탕 기본 테마")
+    c.ok("border-radius:999px" not in src, "알약(pill) 배지 남발 없음")
+    c.ok(src.count("box-shadow") <= 3, f"과한 그림자 없음 (box-shadow {src.count('box-shadow')}회)")
+    c.eq(_emoji_in(src), [], "이모지 없음 (얼굴·기호 포함)")
+    c.eq([w for w in ("팩폭", "무료 3초 훅", "추천해요", "해보세요", "경향이 있어요") if w in src], [], "AI 보고서·챗봇 어투 없음")
+
+
+def _emoji_in(text):
+    """이모지·픽토그램 문자 찾기 (한자·화살표·가운뎃점은 제외)."""
+    found = sorted(set(re.findall(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F]", text)))
+    return found
 
 
 def _lunar_full_check(c, html_path):
