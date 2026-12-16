@@ -75,17 +75,18 @@
 
   /* ── 머리 ── */
   header.top{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; padding:2px 0 22px; border-bottom:1px solid var(--rule)}
-  .brand{display:flex; align-items:center; gap:11px; min-width:0}
+  .brand{display:flex; align-items:center; gap:11px; min-width:0; flex:1 1 auto}
+  .brand > div:last-child{min-width:0}
   .seal-badge{
     width:34px; height:34px; flex:0 0 34px; display:flex; align-items:center; justify-content:center;
     background:var(--seal); color:#f8f0e0; font-family:var(--serif); font-weight:600;
     font-size:11.5px; line-height:1.02; letter-spacing:-.04em; text-align:center;
     transform:rotate(-3deg); box-shadow:inset 0 0 0 1px rgba(248,240,224,.45);
   }
-  .brand-name{font-family:var(--serif); font-weight:600; font-size:14.5px; letter-spacing:.005em; line-height:1.4}
+  .brand-name{font-family:var(--serif); font-weight:600; font-size:14.5px; letter-spacing:.005em; line-height:1.4; word-break:keep-all}
   .brand-sub{font-size:10.5px; color:var(--muted); letter-spacing:.18em; margin-top:2px}
   .top-right{display:flex; align-items:center; gap:12px; flex-shrink:0}
-  .privacy-pill{font-size:11px; color:var(--muted); letter-spacing:.02em}
+  .privacy-pill{font-size:11px; color:var(--muted); letter-spacing:.02em; white-space:nowrap}
   .theme-btn{
     width:30px; height:30px; flex:0 0 30px; border:1px solid var(--rule-2);
     font-family:var(--serif); font-size:12.5px; color:var(--ink-2); display:flex;
@@ -445,6 +446,9 @@
     .month-item:nth-child(1){border-top:0}
     .bujeok-preview{flex-basis:232px; max-width:232px}
     .wrap{padding-left:32px; padding-right:32px}
+  }
+  @media (max-width:600px){
+    .privacy-pill{display:none}
   }
   @media (max-width:430px){
     .wrap{padding:22px 18px 64px}
