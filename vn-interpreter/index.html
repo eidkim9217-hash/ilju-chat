@@ -13,7 +13,7 @@
 <meta property="og:title" content="하노이 국제학교 한↔베 통역 — 입학처·학부모 소통">
 <meta property="og:description" content="Admission and Liaison Korean 현장용 한↔베 실시간 통역 보조. 용어집·자주 쓰는 문구·숫자 강조·회의록 저장. 설치 없이 링크로 바로 열림.">
 <meta property="og:url" content="https://eidkim9217-hash.github.io/ilju-chat/vn-interpreter/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1622'/%3E%3Crect x='25' y='12' width='14' height='25' rx='7' fill='%23fde047'/%3E%3Cpath d='M17 31a15 15 0 0 0 30 0' fill='none' stroke='%23fde047' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 46v8M23 54h18' stroke='%23fde047' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMwYjE2MjInLz48cmVjdCB4PScyNScgeT0nMTInIHdpZHRoPScxNCcgaGVpZ2h0PScyNScgcng9JzcnIGZpbGw9JyNmZGUwNDcnLz48cGF0aCBkPSdNMTcgMzFhMTUgMTUgMCAwIDAgMzAgMCcgZmlsbD0nbm9uZScgc3Ryb2tlPScjZmRlMDQ3JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxwYXRoIGQ9J00zMiA0NnY4TTIzIDU0aDE4JyBzdHJva2U9JyNmZGUwNDcnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PC9zdmc+">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -194,6 +194,7 @@ body[data-dir="vi-ko"] .mic{background:var(--vi)}
 #modelSel{height:40px}
 #whisperFile{font-size:12.5px;max-width:100%}
 #noteTitle{margin-top:2px}
+.notepreview{width:100%;border:1px solid var(--line-strong);border-radius:10px;padding:8px 10px;background:var(--surface-2);color:var(--ink);font-size:12.5px;line-height:1.5;resize:vertical;white-space:pre-wrap;-webkit-user-select:text;user-select:text}
 
 /* ---------- 하단 내비게이션 (모바일) ---------- */
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:26;display:none;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -356,6 +357,8 @@ body[data-dir="vi-ko"] .mic{background:var(--vi)}
       <div class="btnrow">
         <button id="btnClear" class="btn danger" type="button">새 회의 시작 (기록 지우기)</button>
       </div>
+      <label class="lbl" for="notePreview">회의록 미리보기 — 복사 버튼이 막히면 길게 눌러 직접 복사하세요</label>
+      <textarea id="notePreview" class="notepreview" rows="7" readonly></textarea>
       <p class="hint">금액·날짜·고유명사는 통역 후 원문과 한 번 더 대조하세요. 기록에는 OpenAI API 키가 절대 포함되지 않습니다.</p>
     </section>
 
@@ -1250,6 +1253,8 @@ function renderNoteMeta(){
   if (c) c.textContent = "기록 " + S.lines.length + "개 · 자동 저장됨";
   var t = $("noteTitle");
   if (t && t.value !== S.title) t.value = S.title;
+  var pv = $("notePreview");
+  if (pv) pv.value = S.lines.length ? buildExport("txt") : "";
 }
 
 /* ================= 언어 방향 ================= */
@@ -1709,8 +1714,9 @@ function wire(){
     var m = $("confirmClear"); if (m) m.hidden = true;
     renderAll(); toast("새 회의를 시작했습니다.");
   });
-  on($("noteTitle"), "input", function(){ var t = $("noteTitle"); if (t){ S.title = t.value; lsSet(K.title, S.title); } });
-  on($("noteTitle"), "change", function(){ var t = $("noteTitle"); if (t){ S.title = t.value; lsSet(K.title, S.title); } });
+  function syncTitle(){ var t = $("noteTitle"); if (t){ S.title = t.value; lsSet(K.title, S.title); var pv = $("notePreview"); if (pv) pv.value = S.lines.length ? buildExport("txt") : ""; } }
+  on($("noteTitle"), "input", syncTitle);
+  on($("noteTitle"), "change", syncTitle);
 
   on($("gSearch"), "input", function(){ var g = $("gSearch"); S.gq = g ? g.value : ""; renderGlossary(); });
   on($("pSearch"), "input", function(){ var p = $("pSearch"); S.pq = p ? p.value : ""; renderSentences(); });

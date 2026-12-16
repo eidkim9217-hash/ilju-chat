@@ -137,6 +137,7 @@ window.__snap = function(){
     gFirst: (function(){ var e = __queryAll(window.document._root, '#gList .gitem')[0]; return e ? e.innerHTML : null; })(),
     quickCount: C('#quickList .qbtn'), sentCount: C('#sentList .sitem'), toneCount: C('#toneList li'), numCount: C('#numGuide li'),
     keyState: T('keyState'), noteCount: T('noteCount'), noteTitle: (document.getElementById('noteTitle') || {}).value,
+    notePreview: (document.getElementById('notePreview') || {}).value,
     modeAiActive: (document.getElementById('modeAi') || {classList:{contains:function(){return false;}}}).classList.contains('active'),
     fsActive: __queryAll(window.document._root, '.fsb.active').map(function(e){ return e.getAttribute('data-fs'); }),
     activePanel: __queryAll(window.document._root, '#side .panel.active').map(function(e){ return e.getAttribute('data-panel'); }),
@@ -568,6 +569,8 @@ def test_notes_export(label, html_path, c):
     c.contains(txt, "[회의록] 2026-12-17 입학상담_응우옌 학부모님", "txt 회의록 제목")
     c.contains(txt, "원문: 등록금 납부 기한은 12월 20일입니다.", "txt에 원문")
     c.contains(txt, "번역: Hạn nộp học phí là ngày 20 tháng 12.", "txt에 번역")
+    c.contains(s["notePreview"], "[회의록] 2026-12-17 입학상담_응우옌 학부모님", "회의록 미리보기(직접 복사용) 갱신")
+    c.contains(s["notePreview"], "번역: Hạn nộp học phí", "미리보기에 번역 포함")
     c.ok(txt.index("등록금 납부 기한은") < txt.index("네, 맞습니다."), "txt는 시간순(오래된 것 먼저)")
     c.contains(md, "# 2026-12-17 입학상담_응우옌 학부모님", "md 제목")
     c.contains(md, "### ", "md 줄 제목")
@@ -783,6 +786,7 @@ def test_mini_backend(label, c):
         c.ok(False, "mini-apps/vn-interpreter/app.py 없음")
         return
     import importlib.util
+    sys.dont_write_bytecode = True
     spec = importlib.util.spec_from_file_location("vni_app_py", str(MINI_APP_PY))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
