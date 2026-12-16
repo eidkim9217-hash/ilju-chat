@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="light" data-fs="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f5f9">
+<title>하노이 국제학교 한↔베 통역 — 입학처·학부모 소통</title>
+<meta name="description" content="하노이 국제학교 입학처(Admissions)·한국인 학부모 연락(Korean Liaison) 담당을 위한 한국어↔베트남어 실시간 통역 보조. 음성 받아쓰기, 무료 번역, 국제학교 용어집, 숫자·날짜·금액 강조, 회의록 저장. 설치 없이 브라우저에서 바로 열립니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="하노이 국제학교 한↔베 통역">
+<meta property="og:title" content="하노이 국제학교 한↔베 통역 — 입학처·학부모 소통">
+<meta property="og:description" content="Admission and Liaison Korean 현장용 한↔베 실시간 통역 보조. 용어집·자주 쓰는 문구·숫자 강조·회의록 저장. 설치 없이 링크로 바로 열림.">
+<meta property="og:url" content="https://eidkim9217-hash.github.io/ilju-chat/vn-interpreter/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1622'/%3E%3Crect x='25' y='12' width='14' height='25' rx='7' fill='%23fde047'/%3E%3Cpath d='M17 31a15 15 0 0 0 30 0' fill='none' stroke='%23fde047' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 46v8M23 54h18' stroke='%23fde047' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+:root{
+  --fs:1;
+  --bg:#f3f5f9; --surface:#ffffff; --surface-2:#edf1f7; --line:#d5dee9; --line-strong:#b6c3d4;
+  --ink:#0b1622; --ink-2:#3b4a5c; --muted:#66768a;
+  --kr:#1d4ed8; --kr-soft:#e6eefe; --vi:#b42318; --vi-soft:#fdebe9;
+  --hl-bg:#fde047; --hl-ink:#3a2a00;
+  --term:#6d28d9; --term-soft:#f1eafe;
+  --ok:#157f3c; --warn:#a16207; --err:#c81e1e;
+  --shadow:0 1px 2px rgba(15,23,42,.06), 0 6px 18px rgba(15,23,42,.05);
+  --radius:14px;
+  --sans:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0c1117; --surface:#141b24; --surface-2:#1c2531; --line:#293544; --line-strong:#3a4a5d;
+  --ink:#eef3f9; --ink-2:#b4c0ce; --muted:#8a98aa;
+  --kr:#8db1ff; --kr-soft:#18284a; --vi:#ff9d93; --vi-soft:#3a1b18;
+  --hl-bg:#7a5b00; --hl-ink:#fff1b8;
+  --term:#cab1ff; --term-soft:#281f3d;
+  --ok:#4ade80; --warn:#fbbf24; --err:#f87171;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 6px 18px rgba(0,0,0,.35);
+}
+html[data-fs="large"]{--fs:1.12}
+html[data-fs="xlarge"]{--fs:1.26}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none !important}
+h2,h3,p{margin:0}
+
+/* ---------- 상단 바 ---------- */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;height:54px;padding:0 14px;background:var(--surface);border-bottom:1px solid var(--line)}
+.logo{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--surface);display:grid;place-items:center}
+.brand{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.brand b{font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.badge{display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.badge.ai{background:var(--term-soft);border-color:var(--term);color:var(--term)}
+.iconbtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:16px}
+.iconbtn:active,.ibtn:active,.btn:active,.mic:active{transform:translateY(1px)}
+
+/* ---------- 언어 방향 토글 ---------- */
+.dirbar{position:sticky;top:54px;z-index:25;padding:8px 14px 6px;background:var(--bg);border-bottom:1px solid var(--line)}
+.dirtoggle{display:flex;align-items:center;width:100%;max-width:760px;margin:0 auto;padding:0;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;background:var(--surface)}
+.dside{flex:1 1 0;min-width:0;padding:10px 6px;font-size:calc(16px * var(--fs));font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.darrow{flex:0 0 auto;padding:0 6px;font-size:18px;font-weight:800;color:var(--muted)}
+.dswap{flex:0 0 auto;align-self:stretch;display:grid;place-items:center;padding:0 10px;border-left:1px solid var(--line);font-size:17px;font-weight:800;color:var(--ink-2);background:var(--surface-2)}
+body[data-dir="ko-vi"] .dsrc{background:var(--kr-soft);color:var(--kr)}
+body[data-dir="ko-vi"] .ddst{background:var(--vi-soft);color:var(--vi)}
+body[data-dir="vi-ko"] .dsrc{background:var(--vi-soft);color:var(--vi)}
+body[data-dir="vi-ko"] .ddst{background:var(--kr-soft);color:var(--kr)}
+.dirhint{max-width:760px;margin:5px auto 0;font-size:12px;color:var(--muted);text-align:center}
+
+/* ---------- 레이아웃 ---------- */
+.app{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;padding:14px 16px 130px}
+.view-interp{min-width:0}
+.side{min-width:0}
+
+/* ---------- 고정 카드 / 안내 ---------- */
+.pinbar{background:var(--surface);border:1px solid var(--hl-bg);border-left:6px solid var(--hl-bg);border-radius:var(--radius);padding:10px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.pinhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.pinlabel{font-size:12px;font-weight:800;color:var(--warn);letter-spacing:.02em}
+.pinclose{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:3px 8px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.pinsrc{margin:0;font-size:calc(14px * var(--fs));color:var(--ink-2);overflow-wrap:anywhere}
+.pindst{margin:2px 0 0;font-size:calc(20px * var(--fs));font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin-bottom:10px}
+.intro ol{margin:0 0 8px;padding-left:18px;font-size:13.5px;color:var(--ink-2)}
+.intro li{margin:2px 0}
+
+.livestatus{font-size:13px;font-weight:600;color:var(--muted);padding:2px 2px 0}
+.livestatus[data-kind="err"]{color:var(--err)}
+.livestatus[data-kind="warn"]{color:var(--warn)}
+.livepreview{font-size:calc(20px * var(--fs));font-weight:700;color:var(--ink-2);background:var(--surface-2);border-radius:10px;padding:8px 10px;margin-top:8px;min-height:0}
+.livepreview:empty{display:none}
+
+/* ---------- 스크립트 카드 ---------- */
+.transcript{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.empty{padding:34px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line-strong);border-radius:var(--radius);line-height:1.65;font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line-strong);border-radius:var(--radius);padding:9px 12px 10px;box-shadow:var(--shadow)}
+.card.kr{border-left-color:var(--kr)}
+.card.vi{border-left-color:var(--vi)}
+.card.pinned{outline:2px solid var(--hl-bg);outline-offset:0}
+.card-head{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.lang{font-weight:800;font-size:12px}
+.card.kr .lang{color:var(--kr)}
+.card.vi .lang{color:var(--vi)}
+.card-tools{margin-left:auto;display:flex;gap:4px}
+.ibtn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:3px 7px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.src{margin:7px 0 3px;font-size:calc(16px * var(--fs));line-height:1.5;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.dst{margin:0;font-size:calc(22px * var(--fs));line-height:1.45;font-weight:700;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
+.dst.pending{color:var(--muted);font-weight:500}
+.dst.err{color:var(--err);font-size:calc(15px * var(--fs));font-weight:600}
+.retrybtn{margin-left:6px;border:1px solid var(--err);background:var(--surface);color:var(--err);border-radius:8px;padding:2px 8px;font-size:12.5px;font-weight:700}
+.card-foot{display:flex;align-items:center;gap:8px;margin-top:8px}
+.engine{font-size:11.5px;color:var(--muted)}
+.sumbtn{margin-left:auto;border:1px solid var(--term);background:var(--term-soft);color:var(--term);border-radius:9px;padding:5px 10px;font-size:12.5px;font-weight:700}
+.summary{margin-top:8px;background:var(--term-soft);color:var(--ink);border:1px solid var(--term);border-radius:9px;padding:6px 9px;font-size:calc(14px * var(--fs));font-weight:600;line-height:1.5}
+.hl{background:var(--hl-bg);color:var(--hl-ink);border-radius:4px;padding:0 3px;font-weight:800;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.term{border-bottom:2px dashed var(--term);cursor:help}
+
+/* ---------- 입력·마이크 ---------- */
+.composer{position:sticky;bottom:0;z-index:18;display:flex;align-items:center;gap:8px;margin-top:12px;padding:8px 0 4px;background:var(--bg)}
+.mic{flex:0 0 auto;width:60px;height:60px;border-radius:50%;border:0;background:var(--kr);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow)}
+body[data-dir="vi-ko"] .mic{background:var(--vi)}
+.mic.on{background:var(--err);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,30,30,.45)}70%{box-shadow:0 0 0 14px rgba(200,30,30,0)}100%{box-shadow:0 0 0 0 rgba(200,30,30,0)}}
+.tinput{flex:1;min-width:0;height:46px;border:1px solid var(--line-strong);border-radius:12px;padding:0 12px;background:var(--surface);font-size:16px}
+.tinput:focus,.search:focus{outline:2px solid var(--kr);outline-offset:1px}
+.send{flex:0 0 auto;height:46px;padding:0 14px;border-radius:12px;border:0;background:var(--ink);color:var(--surface);font-weight:800;font-size:15px}
+
+/* ---------- 사이드 패널 공통 ---------- */
+.side-tabs{display:none;gap:4px;margin-bottom:10px;background:var(--surface-2);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.stab{flex:1;border:0;background:none;border-radius:9px;padding:8px 4px;font-size:13px;font-weight:700;color:var(--muted)}
+.stab.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 12px 14px}
+.ph{font-size:16px;font-weight:800}
+.psub{margin:2px 0 9px;font-size:12.5px;color:var(--muted)}
+.sh{margin:14px 0 6px;font-size:13.5px;font-weight:800}
+.lbl{display:block;margin:10px 0 4px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.search{width:100%;height:40px;border:1px solid var(--line-strong);border-radius:10px;padding:0 11px;background:var(--surface);font-size:14.5px}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.chip.active{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.btn.danger{color:var(--err);border-color:var(--err)}
+.btn.small{padding:5px 10px;font-size:12.5px}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* ---------- 용어집 ---------- */
+.glist{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:52vh;overflow:auto}
+.gitem{border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--surface)}
+.g-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.g-ko{font-size:14px;font-weight:800;color:var(--ink)}
+.g-en{font-size:11.5px;font-weight:800;color:var(--term);background:var(--term-soft);border-radius:6px;padding:1px 6px}
+.g-vi{font-size:15px;font-weight:700;color:var(--vi);margin-top:1px;overflow-wrap:anywhere}
+.g-note{font-size:11.5px;color:var(--muted);margin-top:2px}
+.g-del{float:right;border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:0 6px;font-size:12px;color:var(--muted)}
+.addbox{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.row2 input{height:38px;border:1px solid var(--line-strong);border-radius:9px;padding:0 9px;background:var(--surface);font-size:13.5px;min-width:0}
+.addbox .btn{width:100%}
+.gempty{padding:14px 4px;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* ---------- 문구 ---------- */
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qbtn{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 8px;display:flex;flex-direction:column;gap:2px}
+.qbtn .qcat{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.qbtn .qko{font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.35}
+.qbtn .qvi{font-size:11.5px;color:var(--vi);line-height:1.35;overflow-wrap:anywhere}
+.slist{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:44vh;overflow:auto}
+.sitem{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 9px;display:block}
+.sitem .ssit{font-size:10.5px;font-weight:800;color:var(--warn)}
+.sitem .sko{font-size:13px;font-weight:700;color:var(--ink);line-height:1.4}
+.sitem .svi{font-size:12.5px;color:var(--vi);line-height:1.4;overflow-wrap:anywhere}
+.fold{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.fold summary{font-size:12.5px;font-weight:800;cursor:pointer;color:var(--ink-2);padding:3px 0}
+.fold ol,.fold ul{margin:4px 0 4px;padding-left:18px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.fold li{margin:2px 0}
+.hint-list{margin:4px 0 2px;padding-left:18px;font-size:12px;color:var(--muted);line-height:1.55}
+
+/* ---------- 설정 ---------- */
+.modegrid{display:flex;flex-direction:column;gap:6px}
+.modebtn{text-align:left;border:1px solid var(--line-strong);background:var(--surface);border-radius:11px;padding:9px 10px;display:flex;flex-direction:column;gap:2px}
+.modebtn b{font-size:13.5px}
+.modebtn span{font-size:12px;color:var(--muted);line-height:1.45}
+.modebtn.active{border-color:var(--kr);background:var(--kr-soft)}
+.modebtn.active b{color:var(--kr)}
+.keybox input[type="password"]{width:100%;height:40px;border:1px solid var(--line-strong);border-radius:10px;padding:0 11px;background:var(--surface);font-size:14px}
+.chk{display:flex;gap:6px;align-items:flex-start;margin-top:6px;font-size:12px;color:var(--ink-2);line-height:1.45}
+.chk input{margin-top:3px}
+#modelSel{height:40px}
+#whisperFile{font-size:12.5px;max-width:100%}
+#noteTitle{margin-top:2px}
+
+/* ---------- 하단 내비게이션 (모바일) ---------- */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:26;display:none;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bnav{border:0;background:none;padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.bnav .bi{font-size:19px;line-height:1}
+.bnav.active{color:var(--kr)}
+
+/* ---------- 토스트·확인창 ---------- */
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--surface);padding:9px 14px;border-radius:10px;font-size:13px;font-weight:700;max-width:88vw;text-align:center;box-shadow:var(--shadow)}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(5,10,18,.55);display:grid;place-items:center;padding:18px}
+.modalbox{background:var(--surface);border-radius:16px;padding:16px;max-width:380px;width:100%;border:1px solid var(--line);box-shadow:var(--shadow)}
+.modalbox b{display:block;font-size:16px;margin-bottom:6px}
+.modalbox p{font-size:13px;color:var(--ink-2);line-height:1.55;margin-bottom:12px}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1023px){
+  .app{grid-template-columns:minmax(0,1fr);padding:8px 10px calc(178px + env(safe-area-inset-bottom))}
+  body[data-tab="interp"] #side{display:none}
+  body:not([data-tab="interp"]) #viewInterp{display:none}
+  #side .panel{display:none}
+  body[data-tab="glossary"] #panel-glossary,
+  body[data-tab="phrases"] #panel-phrases,
+  body[data-tab="notes"] #panel-notes,
+  body[data-tab="settings"] #panel-settings{display:block}
+  .bottom-nav{display:grid}
+  .composer{position:fixed;left:0;right:0;bottom:calc(54px + env(safe-area-inset-bottom));margin-top:0;padding:7px 10px;border-top:1px solid var(--line);background:var(--surface)}
+  .glist{max-height:none}
+  .slist{max-height:none}
+  .brand small{display:none}
+  .toast{bottom:calc(148px + env(safe-area-inset-bottom))}
+}
+@media (min-width:1024px){
+  #side .panel{display:none}
+  #side .panel.active{display:block}
+  .side-tabs{display:flex}
+  .side{position:sticky;top:118px;align-self:start;max-height:calc(100vh - 132px);overflow:auto}
+  #settingsBtn{display:inline-grid}
+}
+@media (max-width:1023px){
+  #settingsBtn{display:none}
+}
+@media (max-width:380px){
+  .quick{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .brand b{font-size:14px}
+}
+</style>
+</head>
+<body data-dir="ko-vi" data-tab="interp">
+<header class="topbar">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg>
+  </div>
+  <div class="brand">
+    <b>하노이 국제학교 통역</b>
+    <small>입학처 Admissions · 한국인 학부모 연락 Korean Liaison</small>
+  </div>
+  <div class="top-actions">
+    <span id="modeBadge" class="badge">무료 모드</span>
+    <button id="themeBtn" class="iconbtn" type="button" aria-label="밝게/어둡게 전환" title="밝게/어둡게 전환">☾</button>
+    <button id="settingsBtn" class="iconbtn" type="button" aria-label="설정 열기" title="설정">⚙</button>
+  </div>
+</header>
+
+<div class="dirbar">
+  <button id="dirToggle" class="dirtoggle" type="button" aria-label="언어 방향 바꾸기">
+    <span class="dside dsrc" id="dirSrc">🇰🇷 한국어</span>
+    <span class="darrow" aria-hidden="true">→</span>
+    <span class="dside ddst" id="dirDst">🇻🇳 Tiếng Việt</span>
+    <span class="dswap" aria-hidden="true">⇄</span>
+  </button>
+  <p id="dirHint" class="dirhint">한국어로 말하거나 입력하면 베트남어로 번역합니다.</p>
+</div>
+
+<div class="app">
+  <section id="viewInterp" class="view-interp" aria-label="실시간 통역">
+    <div id="pinBar" class="pinbar" hidden>
+      <div class="pinhead">
+        <span class="pinlabel">지금 통역 중 · 고정된 문장</span>
+        <button id="pinClose" class="pinclose" type="button">고정 해제</button>
+      </div>
+      <p id="pinSrc" class="pinsrc"></p>
+      <p id="pinDst" class="pindst"></p>
+    </div>
+
+    <div id="introCard" class="intro">
+      <ol>
+        <li>위의 언어 방향(한국어 → 베트남어)을 먼저 확인합니다.</li>
+        <li>아래 마이크를 누르고 말하거나, 입력창에 직접 입력한 뒤 <b>번역</b>을 누릅니다.</li>
+        <li>용어집·자주 쓰는 문구는 노트북에서는 오른쪽, 폰에서는 아래 탭에서 꺼내 씁니다.</li>
+      </ol>
+      <button id="introClose" class="btn small" type="button">안내 닫기</button>
+    </div>
+
+    <div id="liveStatus" class="livestatus" data-kind="">마이크 버튼을 누르고 말씀하세요. 직접 입력도 됩니다.</div>
+    <div id="livePreview" class="livepreview" aria-live="polite"></div>
+
+    <div id="transcript" class="transcript"></div>
+
+    <div class="composer">
+      <button id="micBtn" class="mic" type="button" aria-label="음성 듣기 시작" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg>
+      </button>
+      <input id="textInput" class="tinput" type="text" autocomplete="off" placeholder="여기에 한국어를 입력하세요">
+      <button id="sendBtn" class="send" type="button">번역</button>
+    </div>
+  </section>
+
+  <aside id="side" class="side" aria-label="용어집·문구·회의록·설정">
+    <div class="side-tabs" role="tablist">
+      <button class="stab active" type="button" data-panel="glossary">용어집</button>
+      <button class="stab" type="button" data-panel="phrases">자주 쓰는 문구</button>
+      <button class="stab" type="button" data-panel="notes">회의록</button>
+      <button class="stab" type="button" data-panel="settings">설정</button>
+    </div>
+
+    <section id="panel-glossary" class="panel active" data-panel="glossary">
+      <h2 class="ph">국제학교 한↔베 용어집</h2>
+      <p class="psub">입학·학비 / 학사·수업 / 생활·안전 / 행정·비자 — 영문 약어(TRC, PTC, ECA, WIDA, MAP)와 함께 찾습니다.</p>
+      <input id="gSearch" class="search" type="search" placeholder="검색: TRC, 환불, WIDA, học phí…" autocomplete="off">
+      <div id="gCats" class="chips"></div>
+      <div id="gList" class="glist"></div>
+      <div class="addbox">
+        <h3 class="sh">고유명사·용어 직접 추가</h3>
+        <div class="row2">
+          <input id="cKo" placeholder="한국어 (예: 김민수 입학처장)" autocomplete="off">
+          <input id="cVi" placeholder="베트남어/영어 (예: Mr. Kim, Trưởng phòng tuyển sinh)" autocomplete="off">
+        </div>
+        <div class="row2">
+          <input id="cEn" placeholder="영문 약어 (선택)" autocomplete="off">
+          <input id="cNote" placeholder="메모 (선택)" autocomplete="off">
+        </div>
+        <button id="addTermBtn" class="btn primary" type="button">+ 내 용어집에 저장</button>
+        <p class="hint">저장한 용어는 다음에 열어도 남아 있고, 스크립트에서 자동으로 강조됩니다.</p>
+      </div>
+    </section>
+
+    <section id="panel-phrases" class="panel" data-panel="phrases">
+      <h2 class="ph">자주 쓰는 문구</h2>
+      <p class="psub">누르면 스크립트에 원문과 번역이 바로 들어갑니다(현재 언어 방향에 맞춰 표시).</p>
+      <div id="quickList" class="quick"></div>
+      <h3 class="sh">학부모 상담·회의 빈출 문장 31</h3>
+      <input id="pSearch" class="search" type="search" placeholder="검색: 환불, 결석, 면담…" autocomplete="off">
+      <div id="sentList" class="slist"></div>
+      <details class="fold"><summary>통역사 현장 응대 톤 가이드 (10줄)</summary><ol id="toneList"></ol></details>
+      <details class="fold"><summary>숫자·날짜·금액 읽기 규칙</summary><ul id="numGuide"></ul></details>
+    </section>
+
+    <section id="panel-notes" class="panel" data-panel="notes">
+      <h2 class="ph">회의록</h2>
+      <p class="psub">기록은 이 브라우저에 자동 저장됩니다. 문제가 생기면 <b>전체 복사</b>로 먼저 백업하세요.</p>
+      <label class="lbl" for="noteTitle">회의 제목</label>
+      <input id="noteTitle" class="search" autocomplete="off">
+      <p id="noteCount" class="hint"></p>
+      <div class="btnrow">
+        <button id="btnCopyAll" class="btn" type="button">전체 복사</button>
+        <button id="btnTxt" class="btn" type="button">.txt 저장</button>
+        <button id="btnMd" class="btn" type="button">.md 저장</button>
+      </div>
+      <div class="btnrow">
+        <button id="btnClear" class="btn danger" type="button">새 회의 시작 (기록 지우기)</button>
+      </div>
+      <p class="hint">금액·날짜·고유명사는 통역 후 원문과 한 번 더 대조하세요. 기록에는 OpenAI API 키가 절대 포함되지 않습니다.</p>
+    </section>
+
+    <section id="panel-settings" class="panel" data-panel="settings">
+      <h2 class="ph">설정</h2>
+      <h3 class="sh">번역 모드</h3>
+      <div class="modegrid">
+        <button id="modeFree" class="modebtn active" type="button" data-mode="free">
+          <b>무료 기본 모드</b>
+          <span>브라우저 음성 인식 + 무료 번역(Google·MyMemory) + 내장 용어집. API 키 없이 바로 사용합니다.</span>
+        </button>
+        <button id="modeAi" class="modebtn" type="button" data-mode="ai">
+          <b>고정밀 AI 모드</b>
+          <span>내 OpenAI 키로 gpt-4o-mini가 국제학교 용어집 문맥을 넣어 번역하고 ‘방금 말 1줄 요약’을 만들어 줍니다.</span>
+        </button>
+      </div>
+      <h3 class="sh">OpenAI API 키 (고정밀 AI 모드)</h3>
+      <div class="keybox">
+        <input id="apiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="sk-… OpenAI API 키">
+        <label class="chk"><input type="checkbox" id="keyConsent"> 이 기기의 브라우저(localStorage)에만 키를 저장하는 데 동의합니다. 공용 기기에서는 사용 후 삭제하세요.</label>
+        <div class="btnrow">
+          <button id="saveKeyBtn" class="btn primary" type="button">키 저장</button>
+          <button id="delKeyBtn" class="btn" type="button">키 삭제</button>
+        </div>
+        <p id="keyState" class="hint"></p>
+        <p class="hint">키는 서버로 보내지 않고 api.openai.com 호출에만 씁니다. 화면·회의록·주소창·콘솔에 키를 남기지 않습니다.</p>
+      </div>
+      <label class="lbl" for="modelSel">AI 모델</label>
+      <select id="modelSel" class="search">
+        <option value="gpt-4o-mini">gpt-4o-mini (권장 · 빠르고 저렴)</option>
+        <option value="gpt-4o">gpt-4o (정밀)</option>
+      </select>
+      <h3 class="sh">글자 크기</h3>
+      <div class="chips">
+        <button class="chip fsb" type="button" data-fs="normal">보통</button>
+        <button class="chip fsb" type="button" data-fs="large">크게</button>
+        <button class="chip fsb" type="button" data-fs="xlarge">아주 크게</button>
+      </div>
+      <h3 class="sh">녹음 파일 받아쓰기 (Whisper-1 · AI 모드)</h3>
+      <input id="whisperFile" type="file" accept="audio/*">
+      <div class="btnrow"><button id="whisperBtn" class="btn" type="button">받아쓰기 후 번역</button></div>
+      <p id="whisperStatus" class="hint">현장 소음이 클 때 30초 이내로 녹음한 파일(webm·mp3·m4a, 최대 25MB)을 올리면 글로 옮겨 번역합니다.</p>
+      <h3 class="sh">개인정보·보안</h3>
+      <details class="fold"><summary>무료 번역은 문장을 외부로 보냅니다</summary>
+        <p class="hint">무료 기본 모드에서 입력·인식된 문장은 Google 번역 엔드포인트와 MyMemory로 전송됩니다. 여권번호·주민번호 같은 민감한 개인정보는 입력하지 마세요. 고정밀 AI 모드에서는 OpenAI로 전송됩니다.</p>
+      </details>
+      <details class="fold"><summary>현장 사용 체크리스트</summary>
+        <ul class="hint-list">
+          <li>음성 인식은 Android Chrome·데스크톱 Chrome에서 가장 잘 됩니다. iPhone 사파리·인앱 브라우저는 지원이 제한되어 직접 입력을 쓰세요.</li>
+          <li>마이크 권한은 한 번 허용하면 유지됩니다. 차단되면 주소창의 자물쇠 아이콘에서 ‘허용’으로 바꾸세요.</li>
+          <li>Chrome은 잠시 조용하면 인식이 멈춥니다. 듣는 중에는 자동으로 다시 켜집니다(연속 실패 시 중단).</li>
+          <li>듣는 동안 화면이 꺼지지 않도록 요청합니다(지원 기기).</li>
+          <li>배터리·데이터가 부족하거나 소음이 심하면 직접 입력과 용어집으로 전환하세요.</li>
+        </ul>
+      </details>
+      <p class="hint">※ 이 앱은 통역 보조 도구입니다. 번역 결과는 참고용이며, 금액·날짜·고유명사는 원문과 대조하세요.</p>
+    </section>
+  </aside>
+</div>
+
+<nav class="bottom-nav" aria-label="화면 이동">
+  <button class="bnav active" type="button" data-tab="interp"><span class="bi">🎙️</span>통역</button>
+  <button class="bnav" type="button" data-tab="glossary"><span class="bi">📖</span>용어집</button>
+  <button class="bnav" type="button" data-tab="phrases"><span class="bi">💬</span>문구</button>
+  <button class="bnav" type="button" data-tab="notes"><span class="bi">📝</span>회의록</button>
+  <button class="bnav" type="button" data-tab="settings"><span class="bi">⚙️</span>설정</button>
+</nav>
+
+<div id="toast" class="toast" hidden role="status"></div>
+
+<div id="confirmClear" class="modal" hidden role="dialog" aria-modal="true" aria-label="기록 지우기 확인">
+  <div class="modalbox">
+    <b>현재 대화 내용을 모두 지우시겠습니까?</b>
+    <p>저장되지 않은 회의록은 되돌릴 수 없습니다. 지우기 전에 [회의록] 탭에서 전체 복사나 파일 저장을 권합니다.</p>
+    <div class="btnrow">
+      <button id="btnClearNo" class="btn" type="button">계속 작성</button>
+      <button id="btnClearYes" class="btn danger" type="button">확인, 모두 지우기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= 데이터: 국제학교 한↔베 용어집 =================
+   [한국어, Tiếng Việt, 영문/약어, 분류, 메모] — ChatGPT 초안 + Claude 교차검증 반영 + 직무 특화 보강 */
+var GLOSSARY = [
+/* A. 입학·학비 (admission) */
+["입학 문의","hỏi thông tin tuyển sinh","Admission Inquiry","admission","tuyển sinh = 입학 모집 맥락"],
+["지원 / 원서","hồ sơ đăng ký dự tuyển","Application","admission","hồ sơ = 서류 세트"],
+["원서 접수","nộp hồ sơ đăng ký","Application Submission","admission","접수 완료 확인 필요"],
+["학교 투어","tham quan trường","Campus Tour","admission",""],
+["입학 설명회","buổi giới thiệu tuyển sinh","Open House / Info Session","admission",""],
+["입학 평가","bài kiểm tra đầu vào","Placement Test","admission","현장 구어는 kiểm tra"],
+["WIDA 평가","bài đánh giá WIDA","WIDA","admission","영어 수준 평가"],
+["MAP 평가","bài đánh giá MAP","MAP","admission","학업 성장 평가"],
+["체험 수업","ngày học thử","Trial Day","admission",""],
+["입학 사정","xét tuyển","Admission Review","admission","서류·평가 종합 심사"],
+["합격 통지","thư mời nhập học","Offer Letter","admission",""],
+["입학 허가서","thư xác nhận nhập học","Admission Letter","admission","비자 서류에도 사용"],
+["대기자 명단","danh sách chờ","Waitlist","admission","waiting list도 현장에서 씀"],
+["입학금","lệ phí nhập học","Enrollment Fee","admission","học phí(등록금)와 구분"],
+["등록비","phí ghi danh","Registration Fee","admission",""],
+["원서 전형료","lệ phí xét tuyển","Application Fee","admission","환불 불가인 경우 많음"],
+["등록금 / 학비","học phí","Tuition Fee","admission","VND 금액 확인"],
+["학기별 납부","đóng theo học kỳ","Semester Payment","admission","đóng = 납부"],
+["납부 기한","hạn nộp phí","Payment Deadline","admission","날짜 재확인"],
+["계좌이체","chuyển khoản ngân hàng","Bank Transfer","admission","입금자명 확인"],
+["카드 수수료","phí thanh toán thẻ","Card Fee","admission",""],
+["납부 영수증","biên lai thanh toán","Receipt","admission","hóa đơn(세금계산서)과 구분"],
+["세금계산서","hóa đơn VAT","VAT Invoice","admission",""],
+["보증금 / 예치금","tiền đặt cọc / phí giữ chỗ","Deposit","admission","환불 조건 확인"],
+["예약금","phí giữ chỗ","Reservation Deposit","admission","자리 확보금"],
+["환불 규정","chính sách hoàn phí","Refund Policy","admission","hoàn tiền도 통용"],
+["환불 신청","yêu cầu hoàn phí","Refund Request","admission","서면 신청 권장"],
+["분할 납부","thanh toán chia đợt","Installment Payment","admission","학교 승인 필요"],
+["장학금","học bổng","Scholarship","admission","감면과 구분"],
+["형제 할인","ưu đãi dành cho anh chị em","Sibling Discount","admission",""],
+["조기등록 할인","ưu đãi đăng ký sớm","Early-bird Discount","admission","기간 한정"],
+["재학증명서","giấy xác nhận đang học","Enrollment Certificate","admission","비자·은행용"],
+["재등록","đăng ký nhập học lại","Re-enrollment","admission","다음 학년 등록"],
+["학비 인상","điều chỉnh học phí","Tuition Increase","admission","공식 문서 완곡어"],
+["환율","tỷ giá hối đoái","Exchange Rate","admission","VND/USD 혼동 주의"],
+["이전 학교 성적증명서","bảng điểm trường trước","Transcript","admission","입학 서류"],
+["예방접종 기록","hồ sơ tiêm chủng","Vaccination Record","admission","입학 서류"],
+["건강 확인서","phiếu thông tin sức khỏe","Medical Form","admission","입학 서류"],
+["전학 서류","giấy chuyển trường","Transfer Certificate","admission","전학 시"],
+["학부모 포털","cổng thông tin phụ huynh","Parent Portal","admission","온라인 안내"],
+["국제학교","trường quốc tế","International School","admission",""],
+
+/* B. 학사·수업 (academic) */
+["교육과정","chương trình học","Curriculum","academic","IB/AP 등 포함"],
+["학사일정","lịch năm học","Academic Calendar","academic","휴일·방학 확인"],
+["학기","học kỳ","Semester / Term","academic","kỳ 1, kỳ 2"],
+["학년","khối lớp","Grade Level","academic","khối 10"],
+["반","lớp","Class","academic","lớp 10A"],
+["반 배정","xếp lớp","Class Placement","academic","수준별 배정 가능"],
+["시간표","thời khóa biểu","Timetable","academic","북부 표준"],
+["교시","tiết học","Period","academic","tiết 3"],
+["담임교사","giáo viên chủ nhiệm","Homeroom Teacher","academic","GVCN 약어 가능"],
+["교과담당","giáo viên bộ môn","Subject Teacher","academic","과목별 교사"],
+["성적표","bảng điểm","Report Card","academic","학기 성적"],
+["생활기록부","học bạ","School Record","academic","한국 생활기록부와 1:1 대응은 아님"],
+["성적 상담회","buổi trao đổi về bảng điểm","Report Card Conference","academic",""],
+["중간고사","kiểm tra giữa kỳ","Midterm Exam","academic","thi보다 kiểm tra"],
+["기말고사","kiểm tra cuối kỳ","Final Exam","academic","학기말 평가"],
+["수행평가","đánh giá quá trình","Continuous Assessment","academic","과제·발표 포함"],
+["과제","bài tập","Assignment / Homework","academic","숙제"],
+["출석","điểm danh / chuyên cần","Attendance","academic","điểm danh=출석 체크, chuyên cần=출석률"],
+["지각","đi học muộn","Tardy / Late","academic","muộn = 북부 표준"],
+["조퇴","về sớm","Early Leave","academic","사전 허가"],
+["결석","nghỉ học","Absence","academic","lý do nghỉ học = 결석 사유"],
+["병결 통보","thông báo nghỉ ốm","Sick Leave Notification","academic",""],
+["보충수업","lớp phụ đạo","Remedial Class","academic",""],
+["학부모 상담","buổi trao đổi với phụ huynh","Parent Meeting","academic","PTC 포함"],
+["학부모-교사 면담","họp phụ huynh với giáo viên","PTC (Parent-Teacher Conference)","academic",""],
+["방과후 활동","hoạt động ngoại khóa sau giờ học","ECA / ASA","academic","약어 병기"],
+["현장학습","chuyến học tập thực tế","Field Trip","academic","dã ngoại보다 공식적"],
+["방학","kỳ nghỉ","School Break","academic","hè/đông 등"],
+["개학","khai giảng / bắt đầu năm học","School Opening","academic","행사와 시작 구분"],
+["오리엔테이션","buổi định hướng","Orientation","academic","입학 전 안내"],
+["IB PYP","Chương trình Tiểu học IB","IB PYP","academic","Primary Years Programme"],
+["IB MYP","Chương trình Trung học cơ sở IB","IB MYP","academic","Middle Years Programme"],
+["IB DP","Chương trình Tú tài Quốc tế","IB DP","academic","현장은 영문 약어 사용"],
+["AP","chương trình AP","AP","academic","Advanced Placement"],
+["IGCSE","chương trình IGCSE","IGCSE","academic","Cambridge 계열"],
+["케임브리지","Cambridge","Cambridge","academic",""],
+["학점","tín chỉ","Credit","academic","고등 과정"],
+["진로 상담","tư vấn hướng nghiệp","Career Counseling","academic","진학 포함"],
+["대학 입시 원서","hồ sơ ứng tuyển đại học","University Application","academic",""],
+
+/* C. 생활·안전·보건 (life) */
+["통학버스","xe đưa đón học sinh","School Bus","life","공식 표현"],
+["스쿨버스 노선","tuyến xe đưa đón","School Bus Route","life","노선번호 확인"],
+["등교","đến trường","Arrival","life",""],
+["하교","giờ tan học","Dismissal","life","하교 픽업"],
+["승하차 장소","điểm đón/trả học sinh","Pick-up / Drop-off Point","life","장소 재확인"],
+["조기 하교","ra về sớm","Early Dismissal","life","허가 필요"],
+["픽업 위임","ủy quyền đón học sinh","Pick-up Authorization","life","신분증 확인"],
+["급식","bữa ăn tại trường","School Meal","life","점심 포함"],
+["식당 / 카페테리아","căng tin","Cafeteria","life","북부 공식 표기는 căng tin"],
+["식단표","thực đơn","Menu","life","주간 식단"],
+["알레르기","dị ứng","Allergy","life","음식·약물"],
+["음식 알레르기","dị ứng thực phẩm","Food Allergy","life","보건실 공유"],
+["보건실 / 양호실","phòng y tế","Nurse’s Office","life","y tế = 의료"],
+["간호사","y tá trường học","School Nurse","life",""],
+["투약","cho uống thuốc","Medication","life","학부모 동의 필요"],
+["응급처치","sơ cứu","First Aid","life",""],
+["보호자 연락처","số liên hệ của người giám hộ","Guardian Contact","life","최신화 필요"],
+["비상 연락","liên hệ khẩn cấp","Emergency Contact","life",""],
+["교복","đồng phục","Uniform","life","사이즈 확인"],
+["복장 규정","quy định trang phục","Dress Code","life",""],
+["실내화","dép đi trong nhà","Indoor Shoes","life","학교별 용어"],
+["체험학습","hoạt động trải nghiệm","Experiential Learning","life","현장학습과 유사"],
+["학교 폭력","bạo lực học đường","School Violence","life","민감 표현"],
+["또래 괴롭힘","bắt nạt","Bullying","life","민감 표현, 완곡하게"],
+["상담실","phòng tư vấn học đường","Counseling Office","life","정서 지원"],
+["안전 교육","giáo dục an toàn","Safety Education","life","버스·화재 등"],
+["사고 보고서","báo cáo sự cố","Incident Report","life","부상 포함"],
+["출입증","thẻ ra vào","Access Pass","life","방문객용"],
+["방문객 등록","đăng ký khách thăm","Visitor Registration","life","보안 데스크"],
+
+/* D. 행정·비자 (admin) */
+["비자","thị thực / visa","Visa","admin","문서는 thị thực, 구어는 visa"],
+["임시거주증","thẻ tạm trú","TRC (Temporary Residence Card)","admin",""],
+["비자 연장","gia hạn thị thực","Visa Extension","admin","만료 전"],
+["비자 만료","hết hạn thị thực","Visa Expiry","admin","날짜 확인"],
+["체류 기간","thời hạn lưu trú","Stay Duration","admin","여권 스탬프 확인"],
+["노동허가증","giấy phép lao động","Work Permit","admin","학부모 서류 맥락"],
+["여권","hộ chiếu","Passport","admin","유효기간 확인"],
+["초청장","thư mời","Invitation Letter","admin","비자용"],
+["학생 재학증명서","giấy xác nhận học sinh đang theo học","Student Enrollment Letter","admin","긴 공식 표현"],
+["학생증","thẻ học sinh","Student ID","admin","발급 안내"],
+["보험","bảo hiểm","Insurance","admin","종류 확인"],
+["건강보험","bảo hiểm y tế","Health Insurance","admin","민간보험과 구분"],
+["법정 대리인","người đại diện theo pháp luật","Legal Representative","admin","공식 서류"],
+["현지 후견인","người giám hộ tại Việt Nam","Local Guardian","admin","부모 부재 시"],
+["주소 등록","đăng ký địa chỉ cư trú","Address Registration","admin","거주지 등록"],
+["전입신고","khai báo tạm trú","Temporary Residence Declaration","admin","베트남 체류 신고"],
+["공증","công chứng","Notarization","admin","원본 확인"],
+["번역 공증","công chứng bản dịch","Notarized Translation","admin","서류 제출용"],
+["아포스티유","chứng nhận Apostille","Apostille","admin","베트남 적용 여부는 기관 확인"],
+["세금 코드","mã số thuế","Tax Code","admin","개인/법인"],
+["은행 계좌","tài khoản ngân hàng","Bank Account","admin","환불 계좌"],
+["행정실","văn phòng hành chính","Administration Office","admin",""],
+["입학처","phòng tuyển sinh","Admissions Office","admin","학교별 공식 부서명 확인"],
+["연락 담당자","nhân viên liên lạc","Korean Liaison / Liaison Officer","admin",""],
+["통역 요청","yêu cầu phiên dịch","Interpretation Request","admin","구두/회의"],
+["학부모 민원·건의","phản ánh và góp ý của phụ huynh","Parent Feedback / Complaint","admin","완곡하게 전달"],
+["교장","hiệu trưởng","Principal","admin",""],
+["부교장","phó hiệu trưởng","Vice Principal","admin",""],
+["학부모","phụ huynh","Parent","admin","quý phụ huynh로 호칭"]
+];
+
+/* 자주 쓰는 통역 표현 16 — Gemini 안 + Claude 교정 */
+var QUICK = [
+["통역 조율","잠시만요, 다시 말씀해 주세요.","Xin vui lòng nhắc lại giúp tôi."],
+["통역 조율","조금만 천천히 말씀해 주세요.","Xin vui lòng nói chậm lại một chút ạ."],
+["통역 조율","제가 통역해 드리겠습니다.","Tôi sẽ phiên dịch giúp anh/chị."],
+["통역 조율","발언이 정확히 전달되었는지 확인하겠습니다.","Tôi xin phép xác nhận lại nội dung vừa trao đổi."],
+["입학처","원서 접수 절차를 안내해 드리겠습니다.","Tôi xin hướng dẫn quy trình nộp hồ sơ nhập học."],
+["입학처","학교 투어를 예약하고 싶습니다.","Tôi muốn đặt lịch tham quan trường (Campus Tour)."],
+["입학처","입학 평가(WIDA/MAP) 일정을 안내드립니다.","Xin thông báo lịch kiểm tra đầu vào (WIDA/MAP)."],
+["입학처","필요 서류(성적표, 예방접종 기록)를 제출해 주세요.","Vui lòng nộp bảng điểm và hồ sơ tiêm chủng."],
+["학비·행정","등록금 납부 기한과 환불 규정을 확인해 주세요.","Xin kiểm tra hạn nộp học phí và chính sách hoàn phí."],
+["학비·행정","비자 및 거주증(TRC) 발급용 서류가 필요합니다.","Tôi cần giấy tờ hỗ trợ làm thẻ tạm trú (TRC)."],
+["학사·생활","아이 컨디션 난조로 오늘 결석합니다.","Cháu hôm nay không khỏe nên xin phép nghỉ học."],
+["학사·생활","오늘 하교 시 픽업 담당자를 변경합니다.","Tôi xin phép thay đổi người đón cháu chiều nay."],
+["학사·생활","아이의 식품 알레르기 정보를 전달합니다.","Tôi xin thông báo thông tin dị ứng thực phẩm của cháu."],
+["학사·생활","스쿨버스 탑승 위치와 시간을 확인하고 싶습니다.","Tôi muốn kiểm tra lại điểm đón và giờ xe buýt đưa đón học sinh."],
+["방과후·상담","방과 후 활동(ECA/ASA) 신청은 언제까지인가요?","Hạn đăng ký hoạt động ngoại khóa sau giờ học (ECA/ASA) là khi nào?"],
+["방과후·상담","담임 선생님과의 학부모 면담(PTC)을 요청합니다.","Tôi muốn yêu cầu buổi họp phụ huynh với giáo viên chủ nhiệm (PTC)."]
+];
+
+/* 학부모 상담·회의 빈출 문장 31 — ChatGPT 초안 + Claude 보충 */
+var SENTENCES = [
+["인사","안녕하세요. 오늘 면담에 참석해 주셔서 감사합니다.","Xin chào quý phụ huynh. Cảm ơn anh chị đã tham dự buổi trao đổi hôm nay."],
+["자기소개","저는 오늘 한국어와 베트남어 통역을 맡은 담당자입니다.","Tôi là người phụ trách phiên dịch tiếng Hàn và tiếng Việt hôm nay."],
+["통역 시작","선생님 말씀을 먼저 듣고, 제가 순서대로 통역하겠습니다.","Tôi sẽ nghe ý kiến của thầy/cô trước, sau đó phiên dịch lần lượt."],
+["발화 요청","한 번에 한 문장씩 말씀해 주시면 정확히 통역하겠습니다.","Xin anh chị và thầy/cô nói từng câu một để tôi phiên dịch chính xác."],
+["담임 소개","이분은 학생의 담임 선생님입니다.","Đây là giáo viên chủ nhiệm của em."],
+["목적 안내","오늘은 학생의 학교생활과 학업 상황을 함께 확인하겠습니다.","Hôm nay chúng ta sẽ cùng trao đổi về tình hình học tập và sinh hoạt của em tại trường."],
+["칭찬","학생은 수업 태도가 좋고 친구들과도 잘 지냅니다.","Em có thái độ học tập tốt và hòa đồng với các bạn."],
+["참여도","수업 중 발표와 참여가 점점 좋아지고 있습니다.","Mức độ phát biểu và tham gia trong giờ học của em đang tiến bộ dần."],
+["성적 설명","이번 성적표는 학업 성취도와 과제 수행을 함께 반영했습니다.","Bảng điểm lần này phản ánh cả kết quả học tập và việc hoàn thành bài tập của em."],
+["출석","최근 결석과 지각 기록을 함께 확인하겠습니다.","Chúng ta sẽ cùng kiểm tra lại số buổi nghỉ học và đi học muộn gần đây."],
+["과제","과제 제출 기한을 지키는 것이 중요합니다.","Việc nộp bài tập đúng hạn là rất quan trọng."],
+["주의","다만 수업 집중도가 떨어지는 시간이 있어 지도가 필요합니다.","Tuy nhiên, có một số thời điểm em chưa thật sự tập trung trong giờ học nên cần được hỗ trợ thêm."],
+["완곡 표현","학교에서는 이 부분을 개선할 수 있도록 함께 도와드리고 싶습니다.","Nhà trường mong muốn phối hợp để hỗ trợ em cải thiện điểm này."],
+["행동 문제","친구와의 갈등이 있었고, 현재 선생님이 상황을 확인하고 있습니다.","Đã có mâu thuẫn giữa em và bạn, hiện thầy/cô đang xác minh tình hình."],
+["보건","보건실 방문 기록이 있어 학부모님께 공유드립니다.","Nhà trường xin chia sẻ với quý phụ huynh về việc em đã đến phòng y tế."],
+["급식","알레르기 정보가 있으면 반드시 학교에 알려 주셔야 합니다.","Nếu em có thông tin dị ứng, anh chị vui lòng thông báo cho nhà trường."],
+["버스","스쿨버스 승하차 장소와 시간을 다시 확인하겠습니다.","Tôi xin xác nhận lại điểm đón/trả và thời gian xe đưa đón học sinh."],
+["입학평가","입학 평가는 학생의 현재 수준을 확인하기 위한 절차입니다.","Bài kiểm tra đầu vào nhằm xác định trình độ hiện tại của em."],
+["서류","추가로 제출하실 서류는 이전 학교 성적증명서와 예방접종 기록입니다.","Hồ sơ cần bổ sung gồm bảng điểm trường trước và hồ sơ tiêm chủng."],
+["학비","등록금 납부 기한과 환불 규정을 다시 안내드리겠습니다.","Tôi xin thông tin lại về hạn thanh toán học phí và chính sách hoàn phí."],
+["질문 유도","궁금하신 점이 있으시면 편하게 말씀해 주세요.","Nếu anh chị có câu hỏi, xin cứ trao đổi thoải mái."],
+["재확인","제가 이해한 내용이 맞는지 다시 확인하겠습니다.","Tôi xin phép xác nhận lại xem mình đã hiểu đúng chưa."],
+["일정","다음 상담은 다음 주 수요일 오후 2시에 가능합니다.","Buổi trao đổi tiếp theo có thể vào 14 giờ thứ Tư tuần sau."],
+["오리엔테이션","입학 전 오리엔테이션에서 등교 절차를 안내드립니다.","Trong buổi định hướng trước khi nhập học, nhà trường sẽ hướng dẫn quy trình đến trường."],
+["ECA","방과후 활동 신청 기간은 이번 주 금요일까지입니다.","Thời hạn đăng ký hoạt động ngoại khóa sau giờ học là đến thứ Sáu tuần này."],
+["PTC","학부모-교사 면담 예약은 온라인으로 하실 수 있습니다.","Anh chị có thể đặt lịch họp phụ huynh với giáo viên trực tuyến."],
+["통역 정정","방금 통역한 표현을 더 정확히 정정하겠습니다.","Tôi xin chỉnh lại phần vừa phiên dịch cho chính xác hơn."],
+["민원 접수","말씀해 주신 내용은 담당 부서에 전달하겠습니다.","Tôi sẽ chuyển ý kiến của anh chị đến bộ phận phụ trách."],
+["정중한 거절","학교 정책상 어려운 점을 정중히 말씀드리겠습니다.","Rất tiếc, theo quy định của nhà trường thì việc này chưa thể thực hiện được ạ."],
+["마무리","오늘 논의한 내용은 학교에서 기록하고 후속 안내를 드리겠습니다.","Nội dung trao đổi hôm nay sẽ được nhà trường ghi nhận và thông tin tiếp theo."],
+["인사","참석해 주셔서 감사합니다. 안전하게 돌아가십시오.","Cảm ơn anh chị đã tham dự. Chúc anh chị về nhà an toàn."]
+];
+
+var TONE = [
+"교장: Hiệu trưởng, 부교장: Phó hiệu trưởng, 교사: thầy/cô, 학부모: quý phụ huynh / anh chị 로 부릅니다.",
+"통역사는 1인칭임을 분명히 합니다: “Tôi xin phiên dịch lại…” / “제가 통역드리겠습니다.”",
+"타인의 말을 옮길 때는 출처를 밝힙니다: “Thầy/cô cho biết rằng…”, “Phụ huynh chia sẻ rằng…”",
+"민감한 내용은 단정 대신 완곡하게: “cần được hỗ trợ thêm”, “có thể cải thiện”.",
+"못 들었을 때: “Xin lỗi, tôi chưa nghe rõ phần cuối. Anh chị có thể nhắc lại không ạ?”",
+"실수 정정: “Tôi xin đính chính lại cho chính xác hơn.”",
+"끼어들 때: “Xin phép được ngắt lời một chút để xác nhận thông tin.”",
+"숫자·날짜·금액은 반드시 복창하고 화면·서류와 대조합니다.",
+"한국식 직역을 피하고 베트남 학교 행정 표현으로 바꿉니다: 입학처 = phòng tuyển sinh.",
+"남부 구어체(hổng, ảnh, dzậy) 대신 북부 표준(không, anh ấy, như vậy)을 공식 자리에서 씁니다."
+];
+
+var NUMGUIDE = [
+"2,500,000 đồng = hai triệu năm trăm nghìn đồng (250만 동) / 25.000.000 đồng = hai mươi lăm triệu đồng (2,500만 동)",
+"베트남식 표기는 점(.)을 천 단위에 씁니다: 2.500.000 = 한국식 2,500,000 (소수점과 혼동 금지)",
+"12월 20일 = ngày 20 tháng 12 · 요일: thứ Hai, thứ Ba, thứ Tư, thứ Năm, thứ Sáu, thứ Bảy, Chủ nhật",
+"3교시 = tiết 3 · 14:30 = 14 giờ 30 phút · 10% = mười phần trăm · 10학년 = khối 10 / lớp 10",
+"숫자 복창 확인: “Tôi xin phép xác nhận lại con số: số tiền là hai mươi lăm triệu đồng, hạn là ngày 20 tháng 12, đúng không ạ?”"
+];
+
+var CATS = [["all","전체"],["admission","입학·학비"],["academic","학사·수업"],["life","생활·안전"],["admin","행정·비자"],["custom","내 용어집"]];
+var CATNAME = {admission:"입학·학비",academic:"학사·수업",life:"생활·안전",admin:"행정·비자",custom:"내 용어집"};
+
+var MSG = {
+  freeFail: "기본 번역 서버에 연결하지 못했습니다. 잠시 후 [다시 시도]를 누르거나, 설정에서 고정밀 AI 모드를 켜 주세요. (직접 입력한 문장은 용어집으로 확인할 수 있습니다.)",
+  noKey: "OpenAI API 키가 설정되지 않았습니다. [설정] 탭에서 키를 입력하거나 무료 기본 모드로 바꿔 주세요.",
+  needAiForSummary: "‘방금 말 1줄 요약’은 고정밀 AI 모드에서 됩니다. [설정]에서 OpenAI API 키를 저장해 주세요.",
+  perm: "마이크 사용 권한이 차단되어 있습니다. 주소창 왼쪽의 자물쇠/설정 아이콘에서 마이크를 ‘허용’으로 바꾼 뒤 새로고침해 주세요.",
+  https: "보안 연결(HTTPS)에서만 마이크 음성 인식을 쓸 수 있습니다. 직접 입력은 지금도 됩니다.",
+  unsupported: "이 브라우저는 음성 인식을 지원하지 않습니다. Android Chrome·데스크톱 Chrome에서 되며, 지금은 아래 입력창에 직접 입력해 주세요.",
+  nospeech: "음성이 감지되지 않았습니다. 마이크 가까이에서 다시 말씀해 주세요.",
+  network: "음성 인식 서비스에 연결하지 못했습니다. 네트워크를 확인하거나 직접 입력해 주세요.",
+  idle: "마이크 버튼을 누르고 말씀하세요. 직접 입력도 됩니다.",
+  listening: "듣는 중… 말씀을 마치면 자동으로 번역됩니다. (멈추려면 마이크를 다시 누르세요)",
+  empty: "대화가 시작되면 실시간 통역 스크립트가 이곳에 기록됩니다.\n마이크 버튼을 누르거나, 아래 자주 쓰는 문구를 선택하세요."
+};
+
+/* ================= 저장소 ================= */
+var LS = window.localStorage;
+var K = {theme:"vni_theme", dir:"vni_dir", mode:"vni_mode", font:"vni_font", model:"vni_model", key:"vni_api_key", lines:"vni_lines", title:"vni_title", pin:"vni_pinned", custom:"vni_custom_ids", intro:"vni_intro_dismissed"};
+
+function lsGet(k, d){ try { var v = LS.getItem(k); return v === null ? d : v; } catch(e){ return d; } }
+function lsSet(k, v){ try { LS.setItem(k, String(v)); } catch(e){} }
+function lsDel(k){ try { LS.removeItem(k); } catch(e){} }
+function lsJson(k, d){ try { var v = LS.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+
+var S = {
+  dir: lsGet(K.dir, "ko-vi") === "vi-ko" ? "vi-ko" : "ko-vi",
+  theme: lsGet(K.theme, "light") === "dark" ? "dark" : "light",
+  font: lsGet(K.font, "normal"),
+  mode: lsGet(K.mode, "free") === "ai" ? "ai" : "free",
+  model: lsGet(K.model, "gpt-4o-mini") === "gpt-4o" ? "gpt-4o" : "gpt-4o-mini",
+  lines: [],
+  pinned: lsGet(K.pin, "") || null,
+  title: lsGet(K.title, ""),
+  tab: "interp",
+  panel: "glossary",
+  gcat: "all",
+  gq: "",
+  pq: "",
+  customIds: lsJson(K.custom, []),
+  custom: {},
+  wantListen: false,
+  listening: false,
+  recRunning: false,
+  restartCount: 0,
+  wakeLock: null,
+  rec: null
+};
+if (!(S["customIds"] instanceof Array)) S.customIds = [];
+var __lines = lsJson(K.lines, []);
+if (__lines instanceof Array) S.lines = __lines;
+if (["normal","large","xlarge"].indexOf(S.font) < 0) S.font = "normal";
+for (var __i = 0; __i < S.lines.length; __i++){
+  if (S.lines[__i].state === "pending"){
+    S.lines[__i].state = "error";
+    S.lines[__i].err = "이전에 번역이 끝나지 않았습니다. [다시 시도]를 눌러 주세요.";
+  }
+}
+
+/* ================= 공용 도우미 ================= */
+function $(id){ return document.getElementById(id); }
+function qsa(sel, root){ return (root || document).querySelectorAll(sel); }
+function on(el, ev, fn){ if (el) el.addEventListener(ev, fn); }
+function esc(s){
+  /* 작은따옴표는 숫자가 없는 문자(’)로 바꿔, 엔티티(&#39;) 안의 숫자가 강조 정규식에 걸리지 않게 한다. */
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "\u2019");
+}
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function fmtTime(ts){ var d = new Date(ts); return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+function fmtDate(ts){ var d = new Date(ts); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+function fmtDateTime(ts){ return fmtDate(ts) + " " + fmtTime(ts); }
+function newId(){ return "l" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
+function curFrom(){ return S.dir === "ko-vi" ? "ko" : "vi"; }
+function curTo(){ return S.dir === "ko-vi" ? "vi" : "ko"; }
+function langLabel(code){ return code === "ko" ? "🇰🇷 한국어" : "🇻🇳 Tiếng Việt"; }
+function dirLabel(from){ return from === "ko" ? "한국어 → 베트남어" : "베트남어 → 한국어"; }
+
+/* ================= 용어집 인덱스 ================= */
+function allTerms(){
+  var out = [];
+  for (var i = 0; i < GLOSSARY.length; i++){
+    var g = GLOSSARY[i];
+    out.push({id: "g" + i, ko: g[0], vi: g[1], en: g[2], cat: g[3], note: g[4], custom: false});
+  }
+  for (var j = 0; j < S.customIds.length; j++){
+    var id = S.customIds[j];
+    var c = S.custom[id];
+    if (c && c instanceof Array){
+      out.push({id: id, ko: c[0], vi: c[1], en: c[2] || "", cat: "custom", note: c[3] || "", custom: true});
+    }
+  }
+  return out;
+}
+function loadCustom(){
+  S.custom = {};
+  for (var i = 0; i < S.customIds.length; i++){
+    var id = S.customIds[i];
+    var c = lsJson("vni_custom_" + id, null);
+    if (c && c instanceof Array) S.custom[id] = c;
+  }
+}
+
+var TERM_INDEX = [];
+var _termRe = null;
+function buildTermIndex(){
+  TERM_INDEX = [];
+  _termRe = null;
+  var all = allTerms();
+  for (var i = 0; i < all.length; i++){
+    var t = all[i];
+    var srcs = [t.ko, t.vi, t.en];
+    for (var j = 0; j < srcs.length; j++){
+      var raw = String(srcs[j] || "");
+      if (!raw || raw === "—") continue;
+      var parts = raw.split(/\s*\/\s*/);
+      for (var m = 0; m < parts.length; m++){
+        var k = parts[m].split(" (")[0].trim();
+        if (k.length >= 2 && !/[<>]/.test(k)) TERM_INDEX.push({key: k, t: t});
+      }
+    }
+  }
+  TERM_INDEX.sort(function(a, b){ return b.key.length - a.key.length; });
+}
+function termRegex(){
+  if (!TERM_INDEX.length) return null;
+  if (_termRe) return _termRe;
+  var keys = [];
+  for (var i = 0; i < TERM_INDEX.length; i++){
+    keys.push(TERM_INDEX[i].key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  }
+  _termRe = new RegExp(keys.join("|"), "gi");
+  return _termRe;
+}
+function termTip(t){
+  var s = t.ko + " = " + t.vi;
+  if (t.en && t.en !== "—") s += " (" + t.en + ")";
+  if (t.note && t.note !== "—") s += " · " + t.note;
+  return s;
+}
+
+/* ================= 숫자·날짜·금액 하이라이트 ================= */
+var NUM_RE = new RegExp(
+  "ngày\\s+\\d{1,2}\\s+tháng\\s+\\d{1,2}(?:\\s+năm\\s+\\d{4})?" + "|" +
+  "\\d{1,2}월\\s*\\d{1,2}일" + "|" +
+  "\\d{4}[-./]\\d{1,2}[-./]\\d{1,2}" + "|" +
+  "\\d{1,2}:\\d{2}(?::\\d{2})?" + "|" +
+  "(?:\\d{1,3}(?:[.,]\\d{3})+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?)(?:\\s*(?:%|만\\s*동|억\\s*동|만\\s*원|동|VND|đồng|USD|달러|원|đ|교시|학년|번째|번|명|개월|개|주일|주|일|시|분|초|점|년|월|층|호|회|차|박|권|쪽|페이지|tiết|khối|lớp|giờ|phút|ngày|tháng|năm|tuần|điểm|phần trăm))?",
+  "gi");
+
+function hiNums(html){
+  var parts = html.split(/(<[^>]+>)/g);
+  var stack = [], out = [];
+  for (var i = 0; i < parts.length; i++){
+    var p = parts[i];
+    if (!p) continue;
+    if (p.charAt(0) === "<"){
+      if (/^<span\b/i.test(p)) stack.push(/class="hl"/.test(p) ? "hl" : "x");
+      else if (/^<\/span>/i.test(p)) stack.pop();
+      out.push(p);
+      continue;
+    }
+    if (stack.indexOf("hl") >= 0) out.push(p);
+    else out.push(p.replace(NUM_RE, function(m){ return '<span class="hl">' + m + "</span>"; }));
+  }
+  return out.join("");
+}
+function termWrap(m){
+  var low = m.toLowerCase();
+  for (var i = 0; i < TERM_INDEX.length; i++){
+    if (TERM_INDEX[i].key.toLowerCase() === low){
+      return '<span class="term" title="' + esc(termTip(TERM_INDEX[i].t)) + '">' + m + "</span>";
+    }
+  }
+  return m;
+}
+/* 숫자·날짜·금액을 먼저 감싸고, 그 안쪽(hl 스팬 내부)은 용어 매칭을 건너뛴다.
+   → "3교시", "10학년" 처럼 숫자+단위가 한 칩으로 유지된다. */
+function decorate(text){
+  var h = esc(text).replace(NUM_RE, function(m){ return '<span class="hl">' + m + "</span>"; });
+  var re = termRegex();
+  if (!re) return h;
+  var parts = h.split(/(<[^>]+>)/g);
+  var stack = [], out = [];
+  for (var i = 0; i < parts.length; i++){
+    var p = parts[i];
+    if (!p) continue;
+    if (p.charAt(0) === "<"){
+      if (/^<span\b/i.test(p)) stack.push(/class="hl"/.test(p) ? "hl" : "x");
+      else if (/^<\/span>/i.test(p)) stack.pop();
+      out.push(p);
+      continue;
+    }
+    if (stack.indexOf("hl") >= 0) out.push(p);
+    else out.push(p.replace(re, termWrap));
+  }
+  return out.join("");
+}
+
+/* ================= 상태 저장 ================= */
+function saveLines(){ lsSet(K.lines, JSON.stringify(S.lines)); }
+function savePin(){ if (S.pinned) lsSet(K.pin, S.pinned); else lsDel(K.pin); }
+function findLine(id){
+  for (var i = 0; i < S.lines.length; i++) if (S.lines[i].id === id) return S.lines[i];
+  return null;
+}
+
+/* ================= 토스트 ================= */
+var __toastTimer = null;
+function toast(msg){
+  var el = $("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.hidden = false;
+  if (__toastTimer) clearTimeout(__toastTimer);
+  __toastTimer = setTimeout(function(){ var t = $("toast"); if (t) t.hidden = true; }, 2400);
+}
+
+/* ================= 스크립트 렌더 ================= */
+function renderPin(){
+  var bar = $("pinBar");
+  if (!bar) return;
+  var e = S.pinned ? findLine(S.pinned) : null;
+  if (!e){ bar.hidden = true; return; }
+  bar.hidden = false;
+  var ps = $("pinSrc"), pd = $("pinDst");
+  if (ps) ps.innerHTML = decorate(e.src);
+  if (pd) pd.innerHTML = decorate(e.state === "done" ? e.dst : (e.state === "error" ? "(번역 실패)" : "(번역 중…)"));
+}
+
+function cardHTML(e){
+  var pinned = S.pinned === e.id;
+  var cls = "card " + (e.from === "ko" ? "kr" : "vi") + (pinned ? " pinned" : "");
+  var h = '<article class="' + cls + '" data-id="' + esc(e.id) + '">';
+  h += '<div class="card-head">';
+  h += '<span class="time">' + esc(fmtTime(e.ts)) + "</span>";
+  h += '<span class="lang">' + langLabel(e.from) + "</span>";
+  h += '<span class="card-tools">';
+  h += '<button class="ibtn act-pin" type="button" data-id="' + esc(e.id) + '">' + (pinned ? "고정됨" : "고정") + "</button>";
+  h += '<button class="ibtn act-copy" type="button" data-id="' + esc(e.id) + '">복사</button>';
+  h += '<button class="ibtn act-del" type="button" data-id="' + esc(e.id) + '">삭제</button>';
+  h += "</span></div>";
+  h += '<p class="src">' + decorate(e.src) + "</p>";
+  if (e.state === "done"){
+    h += '<p class="dst">' + decorate(e.dst) + "</p>";
+  } else if (e.state === "error"){
+    h += '<p class="dst err">' + esc(e.err || MSG.freeFail) + '<button class="retrybtn act-retry" type="button" data-id="' + esc(e.id) + '">다시 시도</button></p>';
+  } else {
+    h += '<p class="dst pending">번역 중…</p>';
+  }
+  h += '<div class="card-foot">';
+  h += '<span class="engine">' + esc(e.engine || (e.state === "done" ? "" : "무료 번역")) + "</span>";
+  h += '<button class="sumbtn act-sum" type="button" data-id="' + esc(e.id) + '">방금 말 1줄 요약</button>';
+  h += "</div>";
+  if (e.summary){
+    h += '<div class="summary" data-sumstate="' + esc(e.sumState || "") + '">' + esc(e.summary) + "</div>";
+  }
+  h += "</article>";
+  return h;
+}
+
+function bindCards(){
+  var cards = qsa("#transcript .card");
+  for (var i = 0; i < cards.length; i++){
+    (function(card){
+      var id = card.getAttribute("data-id");
+      var b1 = card.querySelector(".act-pin"), b2 = card.querySelector(".act-copy"), b3 = card.querySelector(".act-del"), b4 = card.querySelector(".act-retry"), b5 = card.querySelector(".act-sum");
+      on(b1, "click", function(){ togglePin(id); });
+      on(b2, "click", function(){ copyEntry(id); });
+      on(b3, "click", function(){ deleteEntry(id); });
+      on(b4, "click", function(){ retryEntry(id); });
+      on(b5, "click", function(){ summarizeEntry(id); });
+    })(cards[i]);
+  }
+}
+
+function renderTranscript(){
+  var box = $("transcript");
+  if (!box) return;
+  if (!S.lines.length){
+    box.innerHTML = '<div class="empty">' + esc(MSG.empty).replace(/\n/g, "<br>") + "</div>";
+    return;
+  }
+  var h = "";
+  for (var i = 0; i < S.lines.length; i++) h += cardHTML(S.lines[i]);
+  box.innerHTML = h;
+  bindCards();
+}
+
+function renderAll(){ renderTranscript(); renderPin(); renderNoteMeta(); }
+
+/* ================= 번역: 무료 ================= */
+function parseGoogle(j){
+  try {
+    if (!j || !j[0]) return "";
+    var out = "";
+    for (var i = 0; i < j[0].length; i++){ if (j[0][i] && j[0][i][0]) out += j[0][i][0]; }
+    return out.trim();
+  } catch(e){ return ""; }
+}
+function parseMyMemory(j){
+  try { return (j && j.responseData && j.responseData.translatedText) ? String(j.responseData.translatedText).trim() : ""; } catch(e){ return ""; }
+}
+function fetchJson(url, opts){
+  if (typeof fetch !== "function") throw new Error("no fetch");
+  return fetch(url, opts).then(function(r){
+    if (r && r.ok === false){ var er = new Error("http " + r.status); er.status = r.status; throw er; }
+    return r.json();
+  });
+}
+
+function translateFree(text, from, to, cb){
+  var finished = false;
+  function ok(tr, eng){ if (finished) return; finished = true; cb(null, tr, eng); }
+  function bad(){ if (finished) return; finished = true; cb(MSG.freeFail); }
+  var gurl = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + from + "&tl=" + to + "&dt=t&q=" + encodeURIComponent(text);
+  fetchJson(gurl).then(function(j){
+    var t = parseGoogle(j);
+    if (!t) throw new Error("empty");
+    ok(t, "Google 무료 번역");
+  }).catch(function(){
+    var murl = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=" + from + "%7C" + to;
+    return fetchJson(murl).then(function(j){
+      var t = parseMyMemory(j);
+      if (!t) throw new Error("empty");
+      ok(t, "MyMemory 무료 번역");
+    }).catch(function(){
+      return fetchJson("api/translate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text, from: from, to: to }) })
+        .then(function(j){ if (j && j.translation) ok(j.translation, "미니앱 번역"); else bad(); })
+        .catch(function(){ bad(); });
+    });
+  });
+}
+
+/* ================= 번역: 고정밀 AI (OpenAI) ================= */
+function getKey(){ return lsGet(K.key, ""); }
+function keyMasked(){
+  var k = getKey();
+  if (!k) return "";
+  return "sk-…" + k.slice(-4);
+}
+var CORE_KO = ["등록금 / 학비","환불 규정","입학 평가","학부모-교사 면담","방과후 활동","임시거주증","통학버스","알레르기","보건실 / 양호실","납부 기한","합격 통지","예방접종 기록"];
+
+function glossaryContext(text){
+  var all = allTerms();
+  var picked = [], seen = {}, low = String(text).toLowerCase();
+  function add(t){ if (!seen[t.ko]){ seen[t.ko] = 1; picked.push(t); } }
+  for (var i = 0; i < all.length && picked.length < 16; i++){
+    var t = all[i];
+    var keys = [t.ko, t.vi, t.en];
+    for (var j = 0; j < keys.length; j++){
+      var kk = String(keys[j] || "").toLowerCase();
+      if (kk && kk.length >= 2 && low.indexOf(kk) >= 0){ add(t); break; }
+    }
+  }
+  for (var c = 0; c < CORE_KO.length && picked.length < 24; c++){
+    for (var m = 0; m < all.length; m++){
+      if (all[m].ko === CORE_KO[c]){ add(all[m]); break; }
+    }
+  }
+  var out = [];
+  for (var n = 0; n < picked.length; n++){
+    var x = picked[n];
+    out.push("- " + x.ko + " = " + x.vi + (x.en ? " (" + x.en + ")" : ""));
+  }
+  return out.join("\n");
+}
+function systemPrompt(from, to, text){
+  var L = [];
+  L.push("당신은 하노이의 국제학교(입학처 Admissions · 한국인 학부모 연락 Korean Liaison)에서 쓰는 " + (from === "ko" ? "한국어→베트남어" : "베트남어→한국어") + " 통역 보조입니다.");
+  L.push("- 자연스럽고 정확하게 번역하세요. 베트남어는 하노이(북부) 표준 표기와 성조 부호를 지키세요.");
+  L.push("- 국제학교 행정·학사 용어와 영문 약어(TRC, PTC, ECA/ASA, WIDA, MAP, Tuition 등)는 현장에서 쓰는 그대로 두세요.");
+  L.push("- 숫자·날짜·금액은 빠뜨리지 말고 정확히 옮기세요. 베트남 숫자 표기는 2.500.000처럼 점을 천 단위에 씁니다.");
+  L.push("- 설명·따옴표·머리말 없이 번역문만 출력하세요.");
+  L.push("[용어집 참고]");
+  L.push(glossaryContext(text));
+  return L.join("\n");
+}
+function aiErrorText(e){
+  var st = e && e.status;
+  if (st === 401) return "AI 번역 호출에 실패했습니다 — API 키가 올바르지 않습니다(401). [설정]에서 키를 확인해 주세요.";
+  if (st === 429) return "AI 번역 호출에 실패했습니다 — 사용 한도를 초과했거나 크레딧이 부족합니다(429). 잠시 후 다시 시도해 주세요.";
+  return "AI 번역 호출에 실패했습니다(네트워크·권한). 잠시 후 [다시 시도]를 누르거나 무료 모드로 바꿔 주세요.";
+}
+function aiRequest(payload, cb){
+  var key = getKey();
+  if (!key){ cb(MSG.noKey); return; }
+  var done = false;
+  function ok(t){ if (done) return; done = true; cb(null, t); }
+  function fail(e){
+    if (done) return;
+    var body = { key: key, model: payload.model, messages: payload.messages, max_tokens: payload.max_tokens, temperature: payload.temperature };
+    fetchJson("api/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function(j){
+        var o = j && j.text ? String(j.text).trim() : "";
+        if (!o) throw new Error("empty");
+        ok(o);
+      }).catch(function(){ if (!done){ done = true; cb(aiErrorText(e)); } });
+  }
+  fetchJson("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+    body: JSON.stringify(payload)
+  }).then(function(j){
+    var out = (j && j.choices && j.choices[0] && j.choices[0].message) ? String(j.choices[0].message.content || "").trim() : "";
+    if (!out) throw new Error("empty");
+    ok(out);
+  }).catch(function(e){ fail(e); });
+}
+function translateAI(text, from, to, cb){
+  if (!getKey()){ cb(MSG.noKey); return; }
+  var payload = {
+    model: S.model, temperature: 0.2, max_tokens: 600,
+    messages: [{ role: "system", content: systemPrompt(from, to, text) }, { role: "user", content: text }]
+  };
+  aiRequest(payload, function(err, out){
+    if (err) return cb(err);
+    cb(null, out, "OpenAI " + S.model);
+  });
+}
+function translateText(text, from, to, cb){
+  if (S.mode === "ai") translateAI(text, from, to, cb);
+  else translateFree(text, from, to, cb);
+}
+
+/* ================= 스크립트 항목 조작 ================= */
+function addText(text, opts){
+  text = String(text == null ? "" : text).trim();
+  if (!text) return null;
+  opts = opts || {};
+  var from = opts.from || curFrom(), to = opts.to || curTo();
+  var e = {
+    id: newId(), ts: opts.ts || Date.now(), from: from, to: to,
+    src: text, dst: opts.dst || "", state: opts.dst ? "done" : "pending",
+    engine: opts.engine || (opts.dst ? "빠른 문구" : ""), summary: "", sumState: ""
+  };
+  S.lines.unshift(e);
+  saveLines();
+  renderTranscript();
+  if (!opts.dst) translateEntry(e);
+  return e;
+}
+function translateEntry(e){
+  translateText(e.src, e.from, e.to, function(err, tr, engine){
+    var cur = findLine(e.id);
+    if (!cur) return;
+    if (err){ cur.state = "error"; cur.err = err; cur.dst = ""; }
+    else { cur.state = "done"; cur.dst = tr; cur.engine = engine || ""; }
+    saveLines();
+    renderAll();
+  });
+}
+function retryEntry(id){
+  var e = findLine(id);
+  if (!e) return;
+  e.state = "pending"; e.dst = ""; e.err = "";
+  saveLines(); renderTranscript();
+  translateEntry(e);
+}
+function togglePin(id){
+  S.pinned = (S.pinned === id) ? null : id;
+  savePin(); renderAll();
+}
+function deleteEntry(id){
+  var out = [];
+  for (var i = 0; i < S.lines.length; i++) if (S.lines[i].id !== id) out.push(S.lines[i]);
+  S.lines = out;
+  if (S.pinned === id){ S.pinned = null; savePin(); }
+  saveLines(); renderAll();
+}
+function copyEntry(id){
+  var e = findLine(id);
+  if (!e) return;
+  copyText(e.src + "\n" + (e.dst || ""), function(ok){ toast(ok ? "문장을 복사했습니다." : "복사에 실패했습니다. 길게 눌러 직접 복사해 주세요."); });
+}
+function summarizeEntry(id){
+  var e = findLine(id);
+  if (!e) return;
+  if (!(S.mode === "ai" && getKey())){
+    e.summary = MSG.needAiForSummary; e.sumState = "info";
+    saveLines(); renderTranscript();
+    return;
+  }
+  e.sumState = "pending"; e.summary = "요약 중…";
+  renderTranscript();
+  var payload = {
+    model: S.model, temperature: 0.2, max_tokens: 140,
+    messages: [
+      { role: "system", content: "다음 통역 내용의 핵심을 한국어 한 문장(40자 내외)으로 요약하세요. 금액·날짜·이름은 반드시 넣고, 요약문만 출력하세요." },
+      { role: "user", content: "원문: " + e.src + "\n번역: " + (e.dst || "") }
+    ]
+  };
+  aiRequest(payload, function(err, out){
+    var cur = findLine(id);
+    if (!cur) return;
+    if (err){ cur.sumState = "error"; cur.summary = err; }
+    else { cur.sumState = "done"; cur.summary = out; }
+    saveLines(); renderTranscript();
+  });
+}
+
+/* ================= 클립보드·다운로드 ================= */
+function copyText(t, cb){
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ if (cb) cb(true); }, function(){ fallbackCopy(t, cb); });
+      return;
+    }
+  } catch(e){}
+  fallbackCopy(t, cb);
+}
+function fallbackCopy(t, cb){
+  var ok = false;
+  try {
+    var ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly", "");
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand && document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+  } catch(e){ ok = false; }
+  if (cb) cb(!!ok);
+}
+function downloadText(name, text){
+  try {
+    var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch(e){} }, 600);
+  } catch(e){
+    toast("파일 저장에 실패했습니다. [전체 복사]를 이용해 주세요.");
+  }
+}
+
+/* ================= 회의록 ================= */
+function orderedLines(){ return S.lines.slice().reverse(); }
+function titleOr(){ return String(S.title || "").trim() || (fmtDate(Date.now()) + " 입학상담"); }
+function buildExport(kind){
+  var title = titleOr();
+  var modeTxt = (S.mode === "ai" && getKey()) ? ("고정밀 AI 모드 (" + S.model + ")") : "무료 기본 모드";
+  var lines = orderedLines();
+  var out = [];
+  if (kind === "md"){
+    out.push("# " + title);
+    out.push("");
+    out.push("- 내보낸 시각: " + fmtDateTime(Date.now()));
+    out.push("- 모드: " + modeTxt);
+    out.push("- 기록: " + lines.length + "개");
+    out.push("");
+    for (var i = 0; i < lines.length; i++){
+      var e = lines[i];
+      out.push("### " + fmtTime(e.ts) + " · " + dirLabel(e.from));
+      out.push("");
+      out.push("- **원문**: " + e.src);
+      out.push("- **번역**: " + (e.dst || (e.state === "error" ? "(번역 실패)" : "(번역 중)")));
+      if (e.summary && e.sumState === "done") out.push("- **1줄 요약**: " + e.summary);
+      out.push("");
+    }
+  } else {
+    out.push("[회의록] " + title);
+    out.push("내보낸 시각: " + fmtDateTime(Date.now()));
+    out.push("모드: " + modeTxt);
+    out.push("기록: " + lines.length + "개");
+    out.push("========================================");
+    for (var j = 0; j < lines.length; j++){
+      var x = lines[j];
+      out.push("");
+      out.push("[" + fmtTime(x.ts) + "] " + dirLabel(x.from));
+      out.push("원문: " + x.src);
+      out.push("번역: " + (x.dst || (x.state === "error" ? "(번역 실패)" : "(번역 중)")));
+      if (x.summary && x.sumState === "done") out.push("요약: " + x.summary);
+    }
+  }
+  return out.join("\n");
+}
+function renderNoteMeta(){
+  var c = $("noteCount");
+  if (c) c.textContent = "기록 " + S.lines.length + "개 · 자동 저장됨";
+  var t = $("noteTitle");
+  if (t && t.value !== S.title) t.value = S.title;
+}
+
+/* ================= 언어 방향 ================= */
+function updateDirUI(){
+  document.body.setAttribute("data-dir", S.dir);
+  var src = $("dirSrc"), dst = $("dirDst"), hint = $("dirHint"), ti = $("textInput");
+  if (S.dir === "ko-vi"){
+    if (src) src.textContent = "🇰🇷 한국어";
+    if (dst) dst.textContent = "🇻🇳 Tiếng Việt";
+    if (hint) hint.textContent = "한국어로 말하거나 입력하면 베트남어로 번역합니다.";
+    if (ti) ti.setAttribute("placeholder", "여기에 한국어를 입력하세요");
+  } else {
+    if (src) src.textContent = "🇻🇳 Tiếng Việt";
+    if (dst) dst.textContent = "🇰🇷 한국어";
+    if (hint) hint.textContent = "베트남어로 말하거나 입력하면 한국어로 번역합니다.";
+    if (ti) ti.setAttribute("placeholder", "Nhập tiếng Việt ở đây…");
+  }
+}
+function toggleDir(){
+  S.dir = S.dir === "ko-vi" ? "vi-ko" : "ko-vi";
+  lsSet(K.dir, S.dir);
+  updateDirUI();
+  if (S.recRunning){ restartRecognition(); }
+}
+
+/* ================= 테마·글자 크기·모드 ================= */
+function applyTheme(){
+  if (document.documentElement) document.documentElement.setAttribute("data-theme", S.theme);
+  var b = $("themeBtn");
+  if (b) b.textContent = S.theme === "dark" ? "☀" : "☾";
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", S.theme === "dark" ? "#0c1117" : "#f3f5f9");
+}
+function toggleTheme(){
+  S.theme = S.theme === "dark" ? "light" : "dark";
+  lsSet(K.theme, S.theme);
+  applyTheme();
+}
+function applyFont(){
+  if (document.documentElement) document.documentElement.setAttribute("data-fs", S.font);
+  var bs = qsa(".fsb");
+  for (var i = 0; i < bs.length; i++){
+    if (bs[i].getAttribute("data-fs") === S.font) bs[i].classList.add("active");
+    else bs[i].classList.remove("active");
+  }
+}
+function updateModeUI(){
+  var badge = $("modeBadge");
+  var ai = S.mode === "ai" && !!getKey();
+  if (badge){
+    badge.textContent = ai ? ("AI 정밀 · " + S.model) : "무료 모드";
+    if (ai) badge.classList.add("ai"); else badge.classList.remove("ai");
+  }
+  var mf = $("modeFree"), ma = $("modeAi");
+  if (mf && ma){
+    if (S.mode === "ai" && getKey()){ ma.classList.add("active"); mf.classList.remove("active"); }
+    else { mf.classList.add("active"); ma.classList.remove("active"); }
+  }
+  var ks = $("keyState");
+  if (ks) ks.textContent = getKey() ? ("저장된 키: " + keyMasked() + " (이 브라우저에만 저장됨)") : "저장된 키가 없습니다.";
+  var sel = $("modelSel");
+  if (sel) sel.value = S.model;
+}
+function setMode(m){
+  if (m === "ai" && !getKey()){
+    toast("먼저 아래에서 OpenAI API 키를 입력하고 [키 저장]을 눌러 주세요.");
+    showTab("settings");
+    return;
+  }
+  S.mode = m === "ai" ? "ai" : "free";
+  lsSet(K.mode, S.mode);
+  updateModeUI();
+}
+
+/* ================= 탭·패널 ================= */
+function showTab(tab){
+  S.tab = tab;
+  if (tab === "glossary" || tab === "phrases" || tab === "notes" || tab === "settings") S.panel = tab;
+  document.body.setAttribute("data-tab", tab);
+  var navs = qsa(".bnav");
+  for (var i = 0; i < navs.length; i++){
+    if (navs[i].getAttribute("data-tab") === tab) navs[i].classList.add("active");
+    else navs[i].classList.remove("active");
+  }
+  var stabs = qsa(".stab");
+  for (var j = 0; j < stabs.length; j++){
+    var p = stabs[j].getAttribute("data-panel");
+    if (p === S.panel) stabs[j].classList.add("active"); else stabs[j].classList.remove("active");
+  }
+  var panels = qsa("#side .panel");
+  for (var k = 0; k < panels.length; k++){
+    if (panels[k].getAttribute("data-panel") === S.panel) panels[k].classList.add("active");
+    else panels[k].classList.remove("active");
+  }
+}
+
+/* ================= 용어집 렌더 ================= */
+function renderCats(){
+  var box = $("gCats");
+  if (!box) return;
+  var h = "";
+  for (var i = 0; i < CATS.length; i++){
+    var c = CATS[i];
+    h += '<button class="chip gcat' + (S.gcat === c[0] ? " active" : "") + '" type="button" data-cat="' + c[0] + '">' + c[1] + "</button>";
+  }
+  box.innerHTML = h;
+  var bs = qsa("#gCats .gcat");
+  for (var j = 0; j < bs.length; j++){
+    (function(b){ on(b, "click", function(){ S.gcat = b.getAttribute("data-cat"); renderCats(); renderGlossary(); }); })(bs[j]);
+  }
+}
+function glossaryFilter(){
+  var q = String(S.gq || "").trim().toLowerCase();
+  var all = allTerms();
+  var out = [];
+  for (var i = 0; i < all.length; i++){
+    var t = all[i];
+    if (S.gcat !== "all" && t.cat !== S.gcat) continue;
+    if (q){
+      var hay = (t.ko + " " + t.vi + " " + t.en + " " + t.note).toLowerCase();
+      if (hay.indexOf(q) < 0) continue;
+    }
+    out.push(t);
+  }
+  return out;
+}
+function renderGlossary(){
+  var box = $("gList");
+  if (!box) return;
+  var list = glossaryFilter();
+  if (!list.length){
+    box.innerHTML = '<p class="gempty">' + (S.gcat === "custom" ? "등록된 고유 용어가 없습니다.<br>상담 교사 성함, 캠퍼스 건물명 등 자주 쓰는 단어를 아래에서 추가해 보세요." : "찾는 용어가 없습니다. 검색어를 바꾸거나 [내 용어집]에 직접 추가해 보세요.") + "</p>";
+    return;
+  }
+  var h = "";
+  for (var i = 0; i < list.length; i++){
+    var t = list[i];
+    h += '<div class="gitem" data-cat="' + esc(t.cat) + '">';
+    if (t.custom) h += '<button class="g-del" type="button" data-del="' + esc(t.id) + '" aria-label="용어 삭제">삭제</button>';
+    h += '<div class="g-top"><span class="g-ko">' + esc(t.ko) + "</span>" + (t.en && t.en !== "—" ? '<span class="g-en">' + esc(t.en) + "</span>" : "") + "</div>";
+    h += '<div class="g-vi">' + esc(t.vi) + "</div>";
+    if (t.note && t.note !== "—") h += '<div class="g-note">' + esc(t.note) + "</div>";
+    h += "</div>";
+  }
+  box.innerHTML = h;
+  var dels = qsa("#gList .g-del");
+  for (var j = 0; j < dels.length; j++){
+    (function(b){ on(b, "click", function(){ removeCustom(b.getAttribute("data-del")); }); })(dels[j]);
+  }
+}
+function addCustom(){
+  var ko = String(($("cKo") || {}).value || "").trim();
+  var vi = String(($("cVi") || {}).value || "").trim();
+  var en = String(($("cEn") || {}).value || "").trim();
+  var note = String(($("cNote") || {}).value || "").trim();
+  if (!ko || !vi){ toast("한국어와 베트남어(또는 영문)를 모두 입력해 주세요."); return; }
+  var id = "c" + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36);
+  S.customIds.push(id);
+  S.custom[id] = [ko, vi, en, note];
+  lsSet("vni_custom_" + id, JSON.stringify([ko, vi, en, note]));
+  lsSet(K.custom, JSON.stringify(S.customIds));
+  buildTermIndex();
+  if ($("cKo")) $("cKo").value = "";
+  if ($("cVi")) $("cVi").value = "";
+  if ($("cEn")) $("cEn").value = "";
+  if ($("cNote")) $("cNote").value = "";
+  if (S.gcat !== "all" && S.gcat !== "custom") S.gcat = "custom";
+  renderCats(); renderGlossary(); renderTranscript(); renderPin();
+  toast("새 용어가 저장되었습니다.");
+}
+function removeCustom(id){
+  var out = [], arr = [];
+  for (var i = 0; i < S.customIds.length; i++){
+    if (S.customIds[i] !== id){ out.push(S.customIds[i]); }
+  }
+  S.customIds = out;
+  delete S.custom[id];
+  lsDel("vni_custom_" + id);
+  lsSet(K.custom, JSON.stringify(S.customIds));
+  buildTermIndex();
+  renderCats(); renderGlossary(); renderTranscript(); renderPin();
+  toast("용어를 삭제했습니다.");
+}
+
+/* ================= 문구 렌더 ================= */
+function quickAdd(item){
+  var ko = item[1], vi = item[2];
+  if (S.dir === "ko-vi") addText(ko, { from: "ko", to: "vi", dst: vi, engine: "빠른 문구" });
+  else addText(vi, { from: "vi", to: "ko", dst: ko, engine: "빠른 문구" });
+  toast("스크립트에 추가했습니다.");
+}
+function renderQuick(){
+  var box = $("quickList");
+  if (!box) return;
+  var h = "";
+  for (var i = 0; i < QUICK.length; i++){
+    h += '<button class="qbtn" type="button" data-qi="' + i + '"><span class="qcat">' + esc(QUICK[i][0]) + '</span><span class="qko">' + esc(QUICK[i][1]) + '</span><span class="qvi">' + esc(QUICK[i][2]) + "</span></button>";
+  }
+  box.innerHTML = h;
+  var bs = qsa("#quickList .qbtn");
+  for (var j = 0; j < bs.length; j++){
+    (function(b){ on(b, "click", function(){ quickAdd(QUICK[parseInt(b.getAttribute("data-qi"), 10)]); showTab("interp"); }); })(bs[j]);
+  }
+}
+function renderSentences(){
+  var box = $("sentList");
+  if (!box) return;
+  var q = String(S.pq || "").trim().toLowerCase();
+  var h = "", n = 0;
+  for (var i = 0; i < SENTENCES.length; i++){
+    var s = SENTENCES[i];
+    if (q && (s[0] + " " + s[1] + " " + s[2]).toLowerCase().indexOf(q) < 0) continue;
+    n++;
+    h += '<button class="sitem" type="button" data-si="' + i + '"><span class="ssit">' + esc(s[0]) + '</span><span class="sko">' + esc(s[1]) + '</span><br><span class="svi">' + esc(s[2]) + "</span></button>";
+  }
+  if (!n) h = '<p class="gempty">찾는 문장이 없습니다. 검색어를 바꿔 보세요.</p>';
+  box.innerHTML = h;
+  var bs = qsa("#sentList .sitem");
+  for (var j = 0; j < bs.length; j++){
+    (function(b){ on(b, "click", function(){
+      var it = SENTENCES[parseInt(b.getAttribute("data-si"), 10)];
+      if (S.dir === "ko-vi") addText(it[1], { from: "ko", to: "vi", dst: it[2], engine: "빠른 문구" });
+      else addText(it[2], { from: "vi", to: "ko", dst: it[1], engine: "빠른 문구" });
+      toast("스크립트에 추가했습니다.");
+      showTab("interp");
+    }); })(bs[j]);
+  }
+}
+function renderGuides(){
+  var tl = $("toneList");
+  if (tl){
+    var h = "";
+    for (var i = 0; i < TONE.length; i++) h += "<li>" + esc(TONE[i]) + "</li>";
+    tl.innerHTML = h;
+  }
+  var ng = $("numGuide");
+  if (ng){
+    var g = "";
+    for (var j = 0; j < NUMGUIDE.length; j++) g += "<li>" + esc(NUMGUIDE[j]) + "</li>";
+    ng.innerHTML = g;
+  }
+}
+
+/* ================= 음성 인식 (Web Speech API) ================= */
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function setStatus(msg, kind){
+  var el = $("liveStatus");
+  if (!el) return;
+  el.textContent = msg;
+  el.setAttribute("data-kind", kind || "");
+}
+function setLive(t){
+  var el = $("livePreview");
+  if (el) el.textContent = t || "";
+}
+function updateMicUI(){
+  var b = $("micBtn");
+  if (!b) return;
+  if (S.wantListen){
+    b.classList.add("on");
+    b.setAttribute("aria-pressed", "true");
+    b.setAttribute("aria-label", "음성 듣기 멈추기");
+  } else {
+    b.classList.remove("on");
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", "음성 듣기 시작");
+  }
+}
+function requestWake(){
+  try {
+    if (window.navigator && navigator.wakeLock && navigator.wakeLock.request){
+      navigator.wakeLock.request("screen").then(function(w){ S.wakeLock = w; }, function(){});
+    }
+  } catch(e){}
+}
+function releaseWake(){
+  try { if (S.wakeLock && S.wakeLock.release) S.wakeLock.release(); } catch(e){}
+  S.wakeLock = null;
+}
+function speechErrorText(code){
+  if (code === "not-allowed" || code === "service-not-allowed") return MSG.perm;
+  if (code === "no-speech") return MSG.nospeech;
+  if (code === "audio-capture") return "마이크를 찾을 수 없습니다. 기기의 마이크를 확인해 주세요.";
+  if (code === "network") return MSG.network;
+  if (code === "language-not-supported") return "이 브라우저는 한국어/베트남어 음성 인식을 지원하지 않습니다. 직접 입력해 주세요.";
+  return "음성 인식 오류(" + code + "). 다시 시도하거나 직접 입력해 주세요.";
+}
+function makeRec(rec){
+  rec.lang = curFrom() === "ko" ? "ko-KR" : "vi-VN";
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
+  rec.onstart = function(){
+    S.listening = true; S.recRunning = true; S.restartCount = 0;
+    updateMicUI();
+    setStatus(MSG.listening, "ok");
+  };
+  rec.onresult = function(ev){
+    S.restartCount = 0;
+    var interim = "", finals = "";
+    var start = ev.resultIndex || 0;
+    for (var i = start; i < ev.results.length; i++){
+      var r = ev.results[i];
+      var txt = r && r[0] ? (r[0].transcript || "") : "";
+      if (r.isFinal) finals += txt; else interim += txt;
+    }
+    if (interim) setLive(interim);
+    if (finals && String(finals).trim()){
+      setLive("");
+      addText(String(finals).trim(), { from: curFrom(), to: curTo() });
+    }
+  };
+  rec.onerror = function(ev){
+    var code = ev && ev.error;
+    if (code === "aborted") return;
+    if (code === "no-speech"){ setStatus(MSG.nospeech, "warn"); return; }
+    if (code === "not-allowed" || code === "service-not-allowed"){ S.wantListen = false; releaseWake(); updateMicUI(); }
+    setStatus(speechErrorText(code), "err");
+  };
+  rec.onend = function(){
+    S.recRunning = false; S.listening = false;
+    if (S.wantListen){
+      S.restartCount++;
+      if (S.restartCount > 8){
+        S.wantListen = false; releaseWake(); updateMicUI();
+        setStatus(MSG.nospeech, "warn");
+        return;
+      }
+      setTimeout(function(){
+        if (!S.wantListen) return;
+        try { rec.start(); } catch(e){}
+      }, 350);
+    } else {
+      releaseWake(); updateMicUI();
+    }
+  };
+  return rec;
+}
+function stopListening(){
+  S.wantListen = false;
+  if (S.rec){ try { S.rec.stop(); } catch(e){} }
+  S.listening = false; S.recRunning = false;
+  releaseWake(); updateMicUI();
+  setLive("");
+  setStatus(MSG.idle, "");
+}
+function startListening(){
+  if (!SR){ setStatus(MSG.unsupported, "err"); toast("이 브라우저는 음성 인식을 지원하지 않습니다. 직접 입력해 주세요."); return; }
+  try {
+    var proto = (window.location && window.location.protocol) || "https:";
+    if (proto !== "https:" && proto !== "file:" && proto !== "http://localhost:" && proto !== "http://127.0.0.1"){
+      setStatus(MSG.https, "err");
+    }
+  } catch(e){}
+  S.wantListen = true;
+  requestWake();
+  try {
+    if (S.rec){ try { S.rec.onend = null; S.rec.stop(); } catch(e){} }
+    var rec = new SR();
+    if (!rec) throw new Error("no rec");
+    S.rec = makeRec(rec);
+    S.rec.start();
+    updateMicUI();
+  } catch(e){
+    S.wantListen = false; updateMicUI();
+    setStatus(MSG.unsupported, "err");
+  }
+}
+function restartRecognition(){
+  if (!SR || !S.wantListen) return;
+  try { if (S.rec){ S.rec.onend = null; S.rec.stop(); } } catch(e){}
+  startListening();
+}
+function toggleMic(){
+  if (S.wantListen) stopListening();
+  else startListening();
+}
+
+/* ================= Whisper 받아쓰기 ================= */
+function whisperRun(){
+  var st = $("whisperStatus");
+  function say(m){ if (st) st.textContent = m; }
+  var fi = $("whisperFile");
+  if (!getKey()){ say(MSG.noKey); return; }
+  if (!fi || !fi.files || !fi.files[0]){ say("먼저 녹음 파일을 선택해 주세요."); return; }
+  var file = fi.files[0];
+  if (file.size && file.size > 25 * 1024 * 1024){ say("파일이 25MB를 넘습니다. 30초 이내로 나눠 올려 주세요."); return; }
+  var key = getKey(), lang = curFrom();
+  say("받아쓰는 중…");
+  function done(txt){
+    if (!txt){ say("받아쓰기 결과가 비었습니다. 다른 파일로 다시 시도해 주세요."); return; }
+    say("받아쓰기 완료 — 스크립트에 추가합니다.");
+    addText(txt, { from: lang, to: lang === "ko" ? "vi" : "ko" });
+  }
+  function viaBackend(){
+    try {
+      var fr = new FileReader();
+      fr.onload = function(){
+        var b64 = String(fr.result || "").split(",")[1] || "";
+        fetchJson("api/whisper", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: key, data: b64, mime: file.type || "audio/webm", lang: lang }) })
+          .then(function(j){ if (j && j.text) done(String(j.text).trim()); else say("받아쓰기에 실패했습니다."); })
+          .catch(function(){ say("받아쓰기에 실패했습니다(네트워크)."); });
+      };
+      fr.onerror = function(){ say("파일을 읽지 못했습니다."); };
+      fr.readAsDataURL(file);
+    } catch(e){ say("이 브라우저에서는 파일을 읽지 못했습니다."); }
+  }
+  try {
+    var fd = new FormData();
+    fd.append("file", file);
+    fd.append("model", "whisper-1");
+    fd.append("language", lang);
+    fetch("https://api.openai.com/v1/audio/transcriptions", { method: "POST", headers: { "Authorization": "Bearer " + key }, body: fd })
+      .then(function(r){ if (r && r.ok === false) throw new Error("http " + r.status); return r.json(); })
+      .then(function(j){ var t = j && j.text ? String(j.text).trim() : ""; if (!t) throw new Error("empty"); done(t); })
+      .catch(function(){ viaBackend(); });
+  } catch(e){ viaBackend(); }
+}
+
+/* ================= 이벤트 연결 ================= */
+function wire(){
+  on($("dirToggle"), "click", toggleDir);
+  on($("themeBtn"), "click", toggleTheme);
+  on($("settingsBtn"), "click", function(){ showTab("settings"); });
+  on($("introClose"), "click", function(){
+    var c = $("introCard"); if (c) c.hidden = true;
+    lsSet(K.intro, "1");
+  });
+  function sendInput(){
+    var ti = $("textInput");
+    var v = ti ? ti.value : "";
+    if (!String(v || "").trim()){ toast("번역할 말을 입력해 주세요."); return; }
+    addText(String(v));
+    ti.value = "";
+  }
+  on($("sendBtn"), "click", sendInput);
+  on($("textInput"), "keydown", function(ev){
+    if (ev && (ev.key === "Enter" || ev.keyCode === 13)){
+      if (ev.preventDefault) ev.preventDefault();
+      sendInput();
+    }
+  });
+  on($("micBtn"), "click", toggleMic);
+  on($("pinClose"), "click", function(){ S.pinned = null; savePin(); renderAll(); });
+
+  on($("btnCopyAll"), "click", function(){
+    copyText(buildExport("txt"), function(ok){ toast(ok ? "통역 회의록 전체가 클립보드에 복사되었습니다." : "복사에 실패했습니다."); });
+  });
+  on($("btnTxt"), "click", function(){ downloadText(fmtDate(Date.now()) + "_통역회의록.txt", buildExport("txt")); });
+  on($("btnMd"), "click", function(){ downloadText(fmtDate(Date.now()) + "_통역회의록.md", buildExport("md")); });
+  on($("btnClear"), "click", function(){ var m = $("confirmClear"); if (m) m.hidden = false; });
+  on($("btnClearNo"), "click", function(){ var m = $("confirmClear"); if (m) m.hidden = true; });
+  on($("btnClearYes"), "click", function(){
+    S.lines = []; S.pinned = null; S.title = fmtDate(Date.now()) + " 입학상담";
+    saveLines(); savePin(); lsSet(K.title, S.title);
+    var m = $("confirmClear"); if (m) m.hidden = true;
+    renderAll(); toast("새 회의를 시작했습니다.");
+  });
+  on($("noteTitle"), "input", function(){ var t = $("noteTitle"); if (t){ S.title = t.value; lsSet(K.title, S.title); } });
+  on($("noteTitle"), "change", function(){ var t = $("noteTitle"); if (t){ S.title = t.value; lsSet(K.title, S.title); } });
+
+  on($("gSearch"), "input", function(){ var g = $("gSearch"); S.gq = g ? g.value : ""; renderGlossary(); });
+  on($("pSearch"), "input", function(){ var p = $("pSearch"); S.pq = p ? p.value : ""; renderSentences(); });
+  on($("addTermBtn"), "click", addCustom);
+
+  on($("modeFree"), "click", function(){ setMode("free"); });
+  on($("modeAi"), "click", function(){ setMode("ai"); });
+  on($("saveKeyBtn"), "click", function(){
+    var v = String(($("apiKeyInput") || {}).value || "").trim();
+    if (!v){ toast("API 키를 입력해 주세요."); return; }
+    if (v.indexOf("sk-") !== 0){ toast("OpenAI API 키는 sk- 로 시작합니다."); return; }
+    if (!$("keyConsent").checked){ toast("저장 동의 체크박스를 먼저 눌러 주세요."); return; }
+    lsSet(K.key, v);
+    if ($("apiKeyInput")) $("apiKeyInput").value = "";
+    if ($("keyConsent")) $("keyConsent").checked = false;
+    S.mode = "ai"; lsSet(K.mode, "ai");
+    updateModeUI();
+    toast("API 키를 이 브라우저에 저장했습니다.");
+  });
+  on($("delKeyBtn"), "click", function(){
+    lsDel(K.key);
+    S.mode = "free"; lsSet(K.mode, "free");
+    updateModeUI();
+    toast("저장된 API 키를 삭제했습니다.");
+  });
+  on($("modelSel"), "change", function(){
+    var s = $("modelSel");
+    S.model = (s && s.value === "gpt-4o") ? "gpt-4o" : "gpt-4o-mini";
+    lsSet(K.model, S.model);
+    updateModeUI();
+  });
+  var fsb = qsa(".fsb");
+  for (var i = 0; i < fsb.length; i++){
+    (function(b){ on(b, "click", function(){ S.font = b.getAttribute("data-fs") || "normal"; lsSet(K.font, S.font); applyFont(); }); })(fsb[i]);
+  }
+  var bn = qsa(".bnav");
+  for (var j = 0; j < bn.length; j++){
+    (function(b){ on(b, "click", function(){ showTab(b.getAttribute("data-tab")); }); })(bn[j]);
+  }
+  var st = qsa(".stab");
+  for (var k = 0; k < st.length; k++){
+    (function(b){ on(b, "click", function(){ showTab(b.getAttribute("data-panel")); }); })(st[k]);
+  }
+  on($("whisperBtn"), "click", whisperRun);
+}
+
+/* ================= 초기화 ================= */
+function init(){
+  loadCustom();
+  buildTermIndex();
+  if (!S.title) S.title = fmtDate(Date.now()) + " 입학상담";
+  if (lsGet(K.intro, "") === "1"){ var ic = $("introCard"); if (ic) ic.hidden = true; }
+  applyTheme();
+  applyFont();
+  updateDirUI();
+  updateModeUI();
+  renderCats();
+  renderGlossary();
+  renderQuick();
+  renderSentences();
+  renderGuides();
+  renderAll();
+  showTab("interp");
+  wire();
+  try {
+    if (window.addEventListener){
+      window.addEventListener("online", function(){ toast("다시 연결되었습니다."); });
+      window.addEventListener("offline", function(){ toast("네트워크 연결이 끊겼습니다. 직접 입력한 내용은 용어집으로 확인할 수 있습니다."); });
+    }
+    if (document.addEventListener){
+      document.addEventListener("visibilitychange", function(){ if (S.wantListen && !document.hidden) requestWake(); });
+    }
+  } catch(e){}
+}
+
+if (document.readyState === "loading" && document.addEventListener){
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+
+/* 테스트·디버그용 공개 (UI에는 영향 없음) */
+window.VNI = {
+  S: S, K: K, MSG: MSG, GLOSSARY: GLOSSARY, QUICK: QUICK, SENTENCES: SENTENCES, TONE: TONE, NUMGUIDE: NUMGUIDE, CATS: CATS,
+  decorate: decorate, hiNums: hiNums, esc: esc, buildExport: buildExport, glossaryFilter: glossaryFilter,
+  allTerms: allTerms, glossaryContext: glossaryContext, systemPrompt: systemPrompt,
+  addText: addText, translateFree: translateFree, translateAI: translateAI, togglePin: togglePin, deleteEntry: deleteEntry,
+  showTab: showTab, toggleDir: toggleDir, setMode: setMode, updateModeUI: updateModeUI, keyMasked: keyMasked,
+  renderGlossary: renderGlossary, renderSentences: renderSentences, summarizeEntry: summarizeEntry,
+  init: init
+};
+})();
+</script>
+</body>
+</html>
