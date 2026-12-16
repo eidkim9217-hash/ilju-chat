@@ -856,13 +856,13 @@ function branchRelation(a, b){
   return {name: list[0], list: list};
 }
 const REL_SENT = {
-  '육합': '관계와 기회가 부드럽게 붙는 흐름이다.',
-  '삼합': '같은 방향의 사람과 일이 힘을 모은다.',
-  '충': '변화와 이동, 갈등 신호가 강하니 서두르지 말라.',
-  '형': '반복되는 습관 문제가 드러나 조정이 필요하다.',
-  '해': '믿었던 부분에서 미세한 어긋남이 생길 수 있다.',
-  '파': '작은 균열을 방치하면 관계 피로가 커진다.',
-  '같음': '익숙한 주제가 커지며 장점과 단점이 함께 확대된다.'
+  '육합': '관계와 기회가 부드럽게 붙는 흐름입니다.',
+  '삼합': '같은 방향의 사람과 일이 힘을 모읍니다.',
+  '충': '변화와 이동, 갈등의 신호가 강하니 서두르지 않는 편이 좋습니다.',
+  '형': '반복되는 습관의 문제가 드러나 조정이 필요합니다.',
+  '해': '믿었던 부분에서 미세한 어긋남이 생길 수 있습니다.',
+  '파': '작은 균열을 방치하면 관계의 피로가 커집니다.',
+  '같음': '익숙한 주제가 커지며 장점과 단점이 함께 확대됩니다.'
 };
 const REL_SCORE = {'육합':8, '삼합':6, '충':-12, '형':-8, '해':-6, '파':-4, '같음':2, '없음':0};
 
@@ -2163,12 +2163,12 @@ function paintBujeok(ctx, W, H, rep){
     ctx.fillStyle = PAPER_MUTED; ctx.font = '500 19px ' + SANS;
     ctx.fillText(p ? p.label : '시주', bx + colW / 2, sy + 34);
     if (p){
-      ctx.fillStyle = CANVAS_EL[p.elStem] || PAPER_INK; ctx.font = '600 76px ' + SERIF;
-      ctx.fillText(p.st.ch, bx + colW / 2, sy + 112);
-      ctx.fillStyle = PAPER_INK; ctx.font = '600 64px ' + SERIF;
-      ctx.fillText(p.br.ch, bx + colW / 2, sy + 186);
-      ctx.fillStyle = PAPER_MUTED; ctx.font = '400 19px ' + SANS;
-      ctx.fillText(p.st.hanja + p.br.hanja + ' · ' + p.tenGod, bx + colW / 2, sy + 230);
+      ctx.fillStyle = CANVAS_EL[p.elStem] || PAPER_INK; ctx.font = '600 72px ' + SERIF;
+      ctx.fillText(p.st.ch, bx + colW / 2, sy + 100);
+      ctx.fillStyle = PAPER_INK; ctx.font = '600 60px ' + SERIF;
+      ctx.fillText(p.br.ch, bx + colW / 2, sy + 180);
+      ctx.fillStyle = PAPER_MUTED; ctx.font = '400 18px ' + SANS;
+      ctx.fillText(p.st.hanja + p.br.hanja + ' · ' + p.tenGod, bx + colW / 2, sy + 226);
     } else {
       ctx.fillStyle = PAPER_MUTED; ctx.font = '600 58px ' + SERIF; ctx.fillText('時', bx + colW / 2, sy + 118);
       ctx.fillStyle = PAPER_MUTED; ctx.font = '400 21px ' + SANS; ctx.fillText('미상', bx + colW / 2, sy + 196);
@@ -2176,14 +2176,14 @@ function paintBujeok(ctx, W, H, rep){
   }
 
   /* 총평 */
-  ctx.fillStyle = RULE; ctx.fillRect(110, 646, W - 220, 1);
+  ctx.fillStyle = RULE; ctx.fillRect(110, 634, W - 220, 1);
   ctx.fillStyle = PAPER_MUTED; ctx.font = '500 20px ' + SANS;
-  ctx.fillText('二〇二七 · 一年의 總評', W / 2, 646);
+  ctx.fillText('二〇二七 · 一年의 總評', W / 2, 664);
 
-  ctx.fillStyle = PAPER_INK; ctx.font = '600 34px ' + SERIF;
-  var lines = wrapLines(ctx, rep.summary.line, W - 200).slice(0, 3);
-  var ty = 712;
-  lines.forEach(function(ln){ ctx.fillText(ln, W / 2, ty); ty += 50; });
+  ctx.fillStyle = PAPER_INK; ctx.font = '600 31px ' + SERIF;
+  var lines = wrapLines(ctx, rep.summary.line, W - 170).slice(0, 4);
+  var ty = 726;
+  lines.forEach(function(ln){ ctx.fillText(ln, W / 2, ty); ty += 46; });
 
   /* 조심할 달 */
   var wy = Math.max(ty + 22, 830);
@@ -2197,7 +2197,7 @@ function paintBujeok(ctx, W, H, rep){
   wl.forEach(function(ln, k){ ctx.fillText(ln, W / 2, wy + 136 + k * 28); });
 
   /* 낙관 */
-  ctx.save(); ctx.translate(W - 168, H - 212); ctx.rotate(-0.055);
+  ctx.save(); ctx.translate(W - 172, H - 246); ctx.rotate(-0.055);
   ctx.fillStyle = PAPER_SEAL; ctx.fillRect(-48, -48, 96, 96);
   ctx.strokeStyle = 'rgba(248,240,224,0.45)'; ctx.lineWidth = 2; ctx.strokeRect(-40, -40, 80, 80);
   ctx.fillStyle = '#f8f0e4'; ctx.font = '600 34px ' + SERIF;
