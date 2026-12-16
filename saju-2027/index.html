@@ -228,7 +228,7 @@
 
   /* ── 부적 ── */
   .bujeok-box{display:flex; gap:26px; align-items:flex-start; flex-wrap:wrap}
-  .bujeok-preview{flex:0 0 190px; max-width:190px}
+  .bujeok-preview{flex:0 0 208px; max-width:208px}
   .bujeok-preview canvas{width:100%; height:auto; display:block; border:1px solid var(--rule-2)}
   .bujeok-side{flex:1; min-width:210px; padding-top:2px}
   .save-btn{
@@ -294,7 +294,7 @@
   .mchart .mbar.money{fill:var(--seal)} .mchart .mbar.caution{fill:var(--ink)} .mchart .mbar.change{fill:var(--su)}
   .mchart .mbar.spend{fill:var(--to)}
   .mchart .mlabel{fill:var(--muted); font-size:10px; text-anchor:middle; font-family:var(--sans); letter-spacing:.04em}
-  .mchart .mval{fill:var(--muted); font-size:9px; text-anchor:middle; font-family:var(--sans)}
+  .mchart .mval{fill:var(--ink-2); font-size:10px; text-anchor:middle; font-family:var(--sans); font-weight:500}
   .mchart .mgrid{stroke:var(--rule); stroke-width:1; stroke-dasharray:1 5}
   .legend{display:flex; gap:16px; flex-wrap:wrap; margin:14px 0 0; font-size:11px; color:var(--muted)}
   .legend i{display:inline-block; width:7px; height:7px; margin-right:6px; vertical-align:1px; border-radius:0}
@@ -441,7 +441,7 @@
     .dw-item:nth-child(1){border-left:0}
     .months{grid-template-columns:1fr 1fr; column-gap:34px}
     .month-item:nth-child(1){border-top:0}
-    .bujeok-preview{flex-basis:210px; max-width:210px}
+    .bujeok-preview{flex-basis:232px; max-width:232px}
     .wrap{padding-left:32px; padding-right:32px}
   }
   @media (max-width:430px){
@@ -1829,7 +1829,7 @@ function t1FreeHTML(rep){
   var genderTag = c.input.gender === 'm' ? '남' : (c.input.gender === 'f' ? '여' : '성별 미선택');
   var banner = '<div class="pillar-banner">' +
     '<span class="pill-tag"><b>띠</b>' + esc(c.year.br.animal + '띠 · ' + c.year.chars + '년') + '</span>' +
-    '<span class="pill-tag"><b>일주</b>' + esc(c.day.br.animal + ' · ' + c.day.st.ch + c.day.br.ch + '일주') + '</span>' +
+    '<span class="pill-tag"><b>일주</b>' + esc(c.day.st.ch + c.day.br.ch + '일주 · ' + c.day.br.animal) + '</span>' +
     '<span class="pill-tag"><b>일간</b>' + esc(c.day.st.ch + ' ' + c.day.st.hanja + ' · ' + EL_KO[c.dayEl] + ' ' + EL_HANJA[c.dayEl]) + '</span>' +
     '<span class="pill-tag">' + esc(dateTag + ' · ' + hourTag + ' · ' + genderTag) + '</span>' +
     (c.convLabel ? '<span class="pill-tag">' + esc(c.convLabel) + '</span>' : '') +
@@ -1982,7 +1982,7 @@ function t1PaidHTML(rep){
   '</div>';
   return '<div class="paid-head"><div><div class="kicker">990원 · 全體 풀이</div><h2 class="card-title">2027 정미년 전체 풀이</h2></div><span class="paid-badge">試製</span></div>' +
     '<div class="paid-section" data-sec="months">' +
-      '<div class="sec-title"><span class="num">一</span>열두 달의 흐름</div>' +
+      '<div class="sec-title"><span class="num">壹</span>열두 달의 흐름</div>' +
       '<p class="sec-sub">한 해의 높낮이를 알면 언제 밀고 언제 멈출지가 보입니다. 가장 높은 달과 가장 낮은 달을 먼저 확인하십시오.</p>' +
       '<div class="mchart-box">' + monthlyChartSVG(rep.months) + '</div>' +
       '<div class="legend"><span><i class="lg-money"></i>돈 들어오는 달</span><span><i class="lg-caution"></i>가장 조심할 달</span><span><i class="lg-change"></i>판이 바뀌는 달</span></div>' +
@@ -1990,17 +1990,17 @@ function t1PaidHTML(rep){
       '<div class="months" id="monthList">' + monthsHTML + '</div>' +
     '</div>' +
     '<div class="paid-section" data-sec="four">' +
-      '<div class="sec-title"><span class="num">二</span>네 갈래의 세운</div>' +
+      '<div class="sec-title"><span class="num">貳</span>네 갈래의 세운</div>' +
       '<p class="sec-sub">재물과 일, 인연과 몸. 올해의 기운이 어디에 먼저 닿는지 차례로 짚었습니다.</p>' +
       '<div class="areas">' + ['money','job','love','health'].map(function(k){ return areaCardHTML(rep.four[k]); }).join('') + '</div>' +
     '</div>' +
     '<div class="paid-section" data-sec="people">' +
-      '<div class="sec-title"><span class="num">三</span>멀리할 사람과 곁에 둘 사람</div>' +
+      '<div class="sec-title"><span class="num">參</span>멀리할 사람과 곁에 둘 사람</div>' +
       '<p class="sec-sub">사람의 결을 알면 인연의 거리를 정하기가 쉬워집니다.</p>' +
       peopleHTML(rep) +
     '</div>' +
     '<div class="paid-section" data-sec="daewoon">' +
-      '<div class="sec-title"><span class="num">四</span>대운의 큰 흐름</div>' +
+      '<div class="sec-title"><span class="num">肆</span>대운의 큰 흐름</div>' +
       '<p class="sec-sub">십 년마다 바뀌는 큰 흐름입니다. 성별을 고르면 순행·역행과 시작 나이까지 계산합니다.</p>' +
       daewoonHTML(rep) +
     '</div>';
@@ -2059,21 +2059,21 @@ function t2FreeHTML(g){
 function t2PaidHTML(g){
   return '<div class="paid-head"><div><div class="kicker">990원 · 合婚 풀이</div><h2 class="card-title">' + esc(g.typeLabel) + '의 속마음</h2></div><span class="paid-badge">試製</span></div>' +
     '<div class="paid-section g-section" data-sec="type">' +
-      '<h3><span class="num">一</span>' + esc(g.typeLabel) + '의 결</h3>' +
+      '<h3><span class="num">壹</span>' + esc(g.typeLabel) + '의 결</h3>' +
       '<p class="sec-sub">' + esc(g.typeKicker) + '</p>' +
       '<p class="g-text">' + esc(g.typeIntro) + '</p>' +
       '<blockquote class="g-quote">' + esc(g.verdict.line) + '</blockquote>' +
     '</div>' +
     '<div class="paid-section g-section" data-sec="hidden">' +
-      '<h3><span class="num">二</span>감추고 있는 속마음</h3>' +
+      '<h3><span class="num">貳</span>감추고 있는 속마음</h3>' +
       '<p class="g-text" id="t2Hidden">' + esc(g.hidden) + '</p>' +
     '</div>' +
     '<div class="paid-section g-section" data-sec="fight">' +
-      '<h3><span class="num">三</span>다툴 때 되풀이되는 장면</h3>' +
+      '<h3><span class="num">參</span>다툴 때 되풀이되는 장면</h3>' +
       '<p class="g-text" id="t2Fight">' + esc(g.fight) + '</p>' +
     '</div>' +
     '<div class="paid-section g-section" data-sec="flow">' +
-      '<h3><span class="num">四</span>2027년 두 사람의 흐름</h3>' +
+      '<h3><span class="num">肆</span>2027년 두 사람의 흐름</h3>' +
       '<p class="g-text" id="t2Flow">' + esc(g.flow) + '</p>' +
       '<div class="flow-grid">' +
         '<div class="flow-box"><div class="fb-k">가장 부드러운 달</div><div class="fb-v">' + g.bestMonth + '월</div><div class="fb-s">' + g.monthsA[g.bestMonth - 1].chars + '월 · 흐름이 좋습니다</div></div>' +
@@ -2081,7 +2081,7 @@ function t2PaidHTML(g){
       '</div>' +
     '</div>' +
     '<div class="paid-section g-section" data-sec="rx">' +
-      '<h3><span class="num">五</span>오래 가게 하는 세 가지</h3>' +
+      '<h3><span class="num">伍</span>오래 가게 하는 세 가지</h3>' +
       '<ol class="rx-list">' + g.remedies.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
     '</div>';
 }
