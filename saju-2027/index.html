@@ -1449,20 +1449,50 @@ function build2027Report(inp){
   /* 피해야 할 사람 유형 */
   const tgc = chart.tgCounts;
   const elc = chart.elCounts;
-  const avoidScores = [
-    (tgc['상관'] * 2) + (elc['화'] >= 3 ? 2 : 0),
-    (tgc['겁재'] * 2) + (r.재성 <= 0 ? 2 : 0),
-    (tgc['편관'] * 2) + (r.관성 >= 3 ? 1 : 0),
-    (tgc['비견'] * 2) + (r.비겁 >= 3 ? 1 : 0),
-    (r.인성 * 2) + (r.식상 === 0 ? 2 : 0),
-    (elc['화'] >= 3 ? 2 : 0) + (elc['수'] <= 1 ? 2 : 0) + Math.round(elc['화'] / 2)
+  const avoidCand = [
+    {i:0, el:tgc['상관'] >= Math.max(2, tgc['편관']), score: tgc['상관'] * 2 + (elc['화'] >= 3 ? 2 : 0),
+     rule: '상관 ' + tgc['상관'] + '자 · 화(火) ' + elc['화'] + '자'},
+    {i:1, el:tgc['겁재'] >= 2, score: tgc['겁재'] * 2 + (r.재성 <= 0 ? 3 : 0),
+     rule: '겁재 ' + tgc['겁재'] + '자 · 재성 ' + r.재성 + '자'},
+    {i:2, el:tgc['편관'] >= Math.max(2, tgc['정관']), score: tgc['편관'] * 2 + (r.관성 >= 3 ? 1 : 0),
+     rule: '편관 ' + tgc['편관'] + '자 · 관성 ' + r.관성 + '자'},
+    {i:3, el:tgc['비견'] >= 2, score: tgc['비견'] * 2 + (r.비겁 >= 3 ? 1 : 0),
+     rule: '비견 ' + tgc['비견'] + '자 · 비겁 ' + r.비겁 + '자'},
+    {i:4, el:r.인성 >= 3 && r.식상 <= 1, score: r.인성 * 2,
+     rule: '인성 ' + r.인성 + '자 · 식상 ' + r.식상 + '자'},
+    {i:5, el:elc['화'] >= 3, score: elc['화'] * 2 + (elc['수'] <= 1 ? 2 : 0),
+     rule: '화(火) ' + elc['화'] + '자 · 수(水) ' + elc['수'] + '자'}
   ];
-  let avoidIdx = 0;
-  for (let i = 1; i < avoidScores.length; i++) if (avoidScores[i] > avoidScores[avoidIdx]) avoidIdx = i;
-  const avoid = {
-    name: AVOID_TYPES[avoidIdx].name, rule: AVOID_TYPES[avoidIdx].rule, text: AVOID_TYPES[avoidIdx].text,
-    why: AVOID_TYPES[avoidIdx].rule + ' — 당신의 원국에서 이 조합이 상대적으로 강하게 나타납니다.'
-  };
+  const eligible = avoidCand.filter(function(cd){ return cd.el; });
+  let avoid;
+  if (eligible.length){
+    let pickA = eligible[0];
+    eligible.forEach(function(cd){ if (cd.score > pickA.score) pickA = cd; });
+    avoid = {
+      name: AVOID_TYPES[pickA.i].name, rule: pickA.rule, text: AVOID_TYPES[pickA.i].text,
+      why: '당신의 원국 구성에서 ' + pickA.rule + ' 조합이 두드러집니다.'
+    };
+  } else {
+    /* 특정 십성이 두드러지지 않는 원국 — 가장 강한 십성 그룹으로 정직하게 안내 */
+    const groupMap = {비겁:3, 식상:0, 재성:1, 관성:2, 인성:4};
+    const groupCount = {비겁:r.비겁, 식상:r.식상, 재성:r.재성, 관성:r.관성, 인성:r.인성};
+    let gName = '비겁';
+    Object.keys(groupCount).forEach(function(k){ if (groupCount[k] > groupCount[gName]) gName = k; });
+    const idx = groupMap[gName];
+    const whyMap = {
+      비겁: '원국에서 비겁(경쟁·자존심) 기운이 가장 강합니다. 비교가 잦은 사람과 붙으면 에너지가 먼저 닳습니다.',
+      식상: '원국에서 식상(표현·추진) 기운이 가장 강합니다. 말이 앞서는 사람과 붙으면 일이 자주 엇갈립니다.',
+      재성: '원국에서 재성(현실·돈) 기운이 가장 강합니다. 돈 이야기에 흔들리기 쉬우니 계산이 흐린 사람과는 거리를 두세요.',
+      관성: '원국에서 관성(책임·규율) 기운이 가장 강합니다. 압박만 주는 사람과 붙으면 스스로를 몰아붙이게 됩니다.',
+      인성: '원국에서 인성(생각·수용) 기운이 가장 강합니다. 생각만 많은 사람과 붙으면 실행이 함께 늦어집니다.'
+    };
+    avoid = {
+      name: AVOID_TYPES[idx].name,
+      rule: gName + ' ' + groupCount[gName] + '자 — 원국에서 가장 강한 기운',
+      text: AVOID_TYPES[idx].text,
+      why: whyMap[gName]
+    };
+  }
 
   /* 귀인 유형 — 필요한 오행(희신)을 채워주는 사람 */
   const favEl = chart.strength.favorable[0] || chart.lacking;
