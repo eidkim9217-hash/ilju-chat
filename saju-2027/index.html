@@ -193,7 +193,7 @@
   .pillar{
     position:relative; text-align:center; padding:12px 4px 10px; border-radius:14px;
     background:var(--panel-2); border:1px solid var(--line); border-top:3px solid var(--elc,var(--gold));
-    min-width:0;
+    min-width:0; overflow:hidden;
   }
   .pillar[data-el="목"]{--elc:var(--el-mok)} .pillar[data-el="화"]{--elc:var(--el-hwa)}
   .pillar[data-el="토"]{--elc:var(--el-to)} .pillar[data-el="금"]{--elc:var(--el-geum)} .pillar[data-el="수"]{--elc:var(--el-su)}
@@ -203,14 +203,14 @@
   .pillar .p-stem,.pillar .p-branch{
     font-family:Hahmlet,"Nanum Myeongjo","Noto Serif KR",serif; font-weight:800; line-height:1.12;
   }
-  .pillar .p-stem{font-size:clamp(26px,6.4vw,36px); color:var(--elc); margin-top:4px}
-  .pillar .p-branch{font-size:clamp(22px,5.4vw,30px); color:var(--ink)}
-  .pillar .p-hanja-inline{font-size:.44em; font-weight:600; opacity:.72; margin-left:1px; vertical-align:super; letter-spacing:0}
+  .pillar .p-stem{font-size:clamp(24px,6vw,32px); color:var(--elc); margin-top:2px}
+  .pillar .p-branch{font-size:clamp(21px,5.2vw,28px); color:var(--ink)}
+  .pillar .p-hanja{font-family:Hahmlet,"Nanum Myeongjo","Noto Serif KR",serif; font-size:11px; letter-spacing:.1em; color:var(--ink-2); margin-top:3px; opacity:.85}
   .pillar .p-el{font-size:10.5px; color:var(--ink-2); margin-top:6px}
   .pillar .p-sub{font-size:10px; color:var(--muted); margin-top:2px}
   .pillar.pillar-empty{border-top-style:dashed; opacity:.66}
   .pillar.pillar-empty .p-stem{color:var(--muted)}
-  .pillar.pillar-empty .p-hanja-inline{display:none}
+  .pillar.pillar-empty .p-hanja{opacity:.45}
   .pillar.pillar-day{box-shadow:0 0 0 1px var(--gold) inset}
   .warn-note{margin-top:12px; font-size:12px; color:var(--ink-2); background:var(--gold-soft); border:1px solid var(--line); border-radius:12px; padding:9px 12px}
   .warn-note b{color:var(--gold-2)}
@@ -438,6 +438,7 @@
     .bujeok-preview{flex-basis:220px; max-width:220px}
   }
   @media (max-width:400px){
+    .tab-btn{font-size:12.5px; padding:10px 5px; letter-spacing:-.04em}
     .wrap{padding-left:12px; padding-right:12px}
     .card{padding:16px 13px}
     .pillars{gap:6px}
@@ -1829,13 +1830,15 @@ function t1FreeHTML(rep){
       return '<div class="pillar pillar-empty" data-role="hour">' +
         '<div class="p-label">시주 <span>時柱</span></div><div class="p-tg">미상</div>' +
         '<div class="p-stem">時</div><div class="p-branch">—</div>' +
-        '<div class="p-el">시간 모름</div><div class="p-sub">시간 입력 시 시주 완성</div></div>';
+        '<div class="p-hanja">未知</div>' +
+        '<div class="p-el">시간 모름</div><div class="p-sub">입력 시 시주 완성</div></div>';
     }
     return '<div class="pillar' + (p.role === 'day' ? ' pillar-day' : '') + '" data-el="' + p.elStem + '" data-role="' + p.role + '">' +
       '<div class="p-label">' + p.label + ' <span>' + p.labelHanja + '</span></div>' +
       '<div class="p-tg">' + p.tenGod + '</div>' +
-      '<div class="p-stem">' + p.st.ch + '<span class="p-hanja-inline">' + p.st.hanja + '</span></div>' +
-      '<div class="p-branch">' + p.br.ch + '<span class="p-hanja-inline">' + p.br.hanja + '</span></div>' +
+      '<div class="p-stem">' + p.st.ch + '</div>' +
+      '<div class="p-branch">' + p.br.ch + '</div>' +
+      '<div class="p-hanja">' + p.st.hanja + p.br.hanja + '</div>' +
       '<div class="p-el">' + p.elStem + '(' + EL_HANJA[p.elStem] + ') · ' + p.br.animal + '</div>' +
       '<div class="p-sub">' + (p.role === 'day' ? '일지 ' : '지지 ') + p.branchTenGod + '</div>' +
     '</div>';
