@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7EEDB">
+<title>일주단톡방 — 우리 방 사주 역할극</title>
+<meta name="description" content="친구 생년월일만 넣으면, 우리 단톡방이 어떤 방인지 10초 만에 역할극 카드로 뽑아주는 사주 놀이.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="일주단톡방">
+<meta property="og:title" content="일주단톡방 — 우리 방 사주 역할극">
+<meta property="og:description" content="친구 생년월일만 넣으면, 우리 단톡방이 어떤 방인지 10초 만에 역할극 카드로! 카톡방에 링크 던지고 친구들과 같이 해보세요.">
+<meta property="og:url" content="https://eidkim9217-hash.github.io/ilju-chat/">
+<meta property="og:image" content="https://eidkim9217-hash.github.io/ilju-chat/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="일주단톡방 — 우리 방 사주 역할극">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="일주단톡방 — 우리 방 사주 역할극">
+<meta name="twitter:description" content="친구 생년월일만 넣으면, 우리 단톡방이 어떤 방인지 10초 만에 역할극 카드로!">
+<meta name="twitter:image" content="https://eidkim9217-hash.github.io/ilju-chat/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23C13E2B'/%3E%3Crect x='6' y='6' width='52' height='52' rx='8' fill='none' stroke='%23FAF3E3' stroke-opacity='.55' stroke-width='2'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='serif' font-weight='800' font-size='36' fill='%23FAF3E3'%3E一%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme: light dark;
+    --paper:#F7EEDB;
+    --paper-2:#EFE1C4;
+    --card:#FFFCF5;
+    --card-2:#F7EFDD;
+    --ink:#231A12;
+    --ink-soft:#7A6853;
+    --line:#E0CFAE;
+    --gold:#B08124;
+    --gold-deep:#8C6216;
+    --gold-bright:#D9A93A;
+    --gold-soft:rgba(217,169,58,.16);
+    --seal:#C13E2B;
+    --seal-soft:rgba(193,62,43,.12);
+    --bar:#241C16;
+    --bar-fg:#FAF3E3;
+    --chat-a:#F6E7C3;
+    --chat-b:#F1DDB1;
+    --dot:rgba(120,85,30,.12);
+    --pill-bg:rgba(60,40,15,.08);
+    --bubble:#FFFDF8;
+    --glow-1:rgba(226,181,69,.24);
+    --glow-2:rgba(193,62,43,.08);
+    --shadow:0 14px 34px rgba(90,60,20,.14);
+    --shadow-sm:0 4px 14px rgba(90,60,20,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#14100C;
+      --paper-2:#1D1610;
+      --card:#201811;
+      --card-2:#2A2017;
+      --ink:#F5E9D6;
+      --ink-soft:#B7A287;
+      --line:#3D3024;
+      --gold:#E0B553;
+      --gold-deep:#F0C868;
+      --gold-bright:#F2CE72;
+      --gold-soft:rgba(224,181,83,.14);
+      --seal:#E7604B;
+      --seal-soft:rgba(231,96,75,.15);
+      --bar:#0E0A07;
+      --bar-fg:#F3E3C8;
+      --chat-a:#221A12;
+      --chat-b:#1A140E;
+      --dot:rgba(255,220,150,.07);
+      --pill-bg:rgba(255,230,180,.10);
+      --bubble:#2B2118;
+      --glow-1:rgba(224,181,83,.11);
+      --glow-2:rgba(231,96,75,.08);
+      --shadow:0 14px 34px rgba(0,0,0,.5);
+      --shadow-sm:0 4px 14px rgba(0,0,0,.4);
+    }
+  }
+
+  /* 오행 색 */
+  .el-목{--el-bg:#DCEFE2;--el-ink:#1C6A44;--el-deep:#2E8B5B}
+  .el-화{--el-bg:#FCE4DD;--el-ink:#B23A26;--el-deep:#D2482F}
+  .el-토{--el-bg:#F7ECCC;--el-ink:#86620F;--el-deep:#C29422}
+  .el-금{--el-bg:#ECEEF3;--el-ink:#535A6B;--el-deep:#7D8496}
+  .el-수{--el-bg:#DFE7F6;--el-ink:#26417C;--el-deep:#3A62B0}
+  @media (prefers-color-scheme: dark){
+    .el-목{--el-bg:#173325;--el-ink:#8FE0B4;--el-deep:#58C08E}
+    .el-화{--el-bg:#3A1D16;--el-ink:#FF9C86;--el-deep:#D9644C}
+    .el-토{--el-bg:#352A12;--el-ink:#F0CD73;--el-deep:#C79B3A}
+    .el-금{--el-bg:#2A2E38;--el-ink:#CBD2E0;--el-deep:#8E96A8}
+    .el-수{--el-bg:#182442;--el-ink:#9DBAF0;--el-deep:#4E79C9}
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+    color:var(--ink);
+    line-height:1.5;
+    background:
+      radial-gradient(900px 420px at 88% -8%, var(--glow-1), transparent 62%),
+      radial-gradient(700px 380px at -10% 6%, var(--glow-2), transparent 60%),
+      var(--paper);
+    min-height:100vh;
+    -webkit-tap-highlight-color:transparent;
+  }
+  [hidden]{display:none !important}
+  button{font:inherit;color:inherit}
+  input{font:inherit}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px calc(44px + env(safe-area-inset-bottom))}
+
+  /* ── Hero ── */
+  .hero{padding:calc(18px + env(safe-area-inset-top)) 2px 4px;display:flex;flex-direction:column;gap:4px}
+  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold-deep)}
+  .ver{display:inline-block;background:var(--gold-soft);border:1px solid var(--gold-bright);border-radius:999px;padding:1px 7px;margin-left:4px;font-size:10.5px;letter-spacing:0}
+  .seal{color:var(--seal);transform:rotate(-5deg);filter:drop-shadow(0 2px 0 rgba(0,0,0,.08));line-height:0}
+  .hero-title{margin:2px 0 0;font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:46px;line-height:1.05;letter-spacing:-.01em;color:var(--ink)}
+  .hero-title .tt{color:var(--gold-deep);background:linear-gradient(transparent 64%, var(--gold-soft) 64%);border-radius:4px;padding:0 3px}
+  .hero-lede{margin:4px 0 10px;font-size:14px;color:var(--ink-soft);line-height:1.55;word-break:keep-all}
+  .hero-lede b{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  .chip:active{transform:translateY(1px)}
+  .chip-hot{border-color:var(--gold-bright);background:var(--gold-soft);color:var(--gold-deep)}
+
+  /* ── Layout ── */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:16px}
+  .area-members{grid-area:members}
+  .area-cards{grid-area:cards}
+  .area-room{grid-area:room}
+  .area-sim{grid-area:sim}
+  @media (min-width:900px){
+    html[data-wide] .layout{
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+      grid-template-areas:"members room" "cards room" "sim sim";
+      align-items:start;
+    }
+    html[data-wide] .area-sim{max-width:720px;width:100%;margin:0 auto}
+  }
+  @media (max-width:360px){
+    .mgrid{grid-template-columns:minmax(0,1fr)}
+    .icard-top{font-size:10px}
+  }
+  .sec{min-width:0}
+  .sec-head{display:flex;gap:10px;align-items:flex-start;margin:0 2px 10px}
+  .sec-no{font-family:'Jua','Pretendard',sans-serif;font-size:26px;line-height:1;color:var(--gold-deep);flex:0 0 auto;padding-top:2px}
+  .sec-ht{min-width:0}
+  .sec-ht h2{margin:0;font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:20px;line-height:1.25;color:var(--ink);word-break:keep-all}
+  .sec-ht p{margin:3px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.5;word-break:keep-all}
+  .free-tag,.price-tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:4px;vertical-align:2px;white-space:nowrap}
+  .free-tag{background:var(--gold-soft);color:var(--gold-deep);border:1px solid var(--gold-bright)}
+  .price-tag{background:var(--seal-soft);color:var(--seal);border:1px solid var(--seal)}
+
+  /* ── Buttons ── */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer;text-align:center;transition:transform .08s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn-gold{background:linear-gradient(180deg,#EDC766,#CD9A33);border-color:#A4771E;color:#2A1A05;box-shadow:0 4px 0 rgba(122,86,16,.35)}
+  .btn-solid{background:var(--bar);border-color:var(--bar);color:var(--bar-fg);box-shadow:0 4px 0 rgba(0,0,0,.22)}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .btn-block{width:100%;margin-top:8px}
+  .btn.pulse{animation:pulse 1s ease 2}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(193,62,43,.55)}50%{box-shadow:0 0 0 10px rgba(193,62,43,0)}}
+  .linkbtn{background:none;border:0;padding:0;font-weight:800;color:var(--seal);text-decoration:underline;cursor:pointer}
+
+  /* ── 01 멤버 ── */
+  .panel{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:12px;box-shadow:var(--shadow-sm)}
+  .member-list{display:flex;flex-direction:column;gap:8px}
+  .mrow{display:grid;grid-template-columns:44px minmax(0,1fr) 30px;gap:8px;align-items:start;padding:10px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+  .m-av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--paper-2);border:1.5px solid var(--line);margin-top:16px}
+  .m-av.el-목,.m-av.el-화,.m-av.el-토,.m-av.el-금,.m-av.el-수{background:var(--el-bg);border-color:var(--el-deep);color:var(--el-ink)}
+  .mgrid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:8px;min-width:0}
+  .field{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .field span{font-size:11px;font-weight:700;color:var(--ink-soft);letter-spacing:.01em}
+  .field input{width:100%;min-width:0;height:40px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:700}
+  .field input:focus{outline:none;border-color:var(--gold-bright);box-shadow:0 0 0 3px var(--gold-soft)}
+  .field input[type=date]{padding:0 8px}
+  .mchip{grid-column:1/-1;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:9px;background:var(--paper-2);color:var(--ink-soft);line-height:1.4;overflow-wrap:anywhere}
+  .mchip.el-목,.mchip.el-화,.mchip.el-토,.mchip.el-금,.mchip.el-수{background:var(--el-bg);color:var(--el-ink)}
+  .mchip-empty{background:var(--paper-2)!important;color:var(--ink-soft)!important;font-weight:600}
+  .mdel{width:30px;height:30px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink-soft);font-size:13px;cursor:pointer;display:grid;place-items:center;margin-top:18px}
+  .mdel:disabled{opacity:.3}
+  .mbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .mbar .btn{min-height:40px;padding:8px 13px;font-size:13px;border-radius:12px}
+  .privacy{margin:10px 2px 0;font-size:11.5px;color:var(--ink-soft);line-height:1.5;word-break:keep-all}
+  .invite-banner{margin:0 0 10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--gold-bright);background:var(--gold-soft);color:var(--gold-deep);font-size:12.5px;font-weight:700;line-height:1.55;word-break:keep-all}
+  .invite-banner b{color:var(--ink)}
+
+  /* ── 02 일주 카드 ── */
+  .icard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (min-width:620px){.icard-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .icard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px;border-radius:18px;border:1.5px solid var(--el-deep);background:var(--card);box-shadow:var(--shadow-sm);cursor:pointer;color:var(--ink);min-width:0;width:100%;overflow:hidden;font-family:inherit}
+  .icard:active{transform:translateY(1px)}
+  .icard:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+  .icard-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;row-gap:2px;width:calc(100% + 24px);margin:-12px -12px 8px;padding:9px 12px;background:var(--el-bg);border-bottom:1.5px solid var(--el-deep);font-size:11px;font-weight:800;color:var(--el-ink);border-radius:16px 16px 0 0}
+  .ibadge,.ihanja{white-space:nowrap}
+  .ihanja{opacity:.85}
+  .icard-emoji{width:100%;display:grid;place-items:center;margin:2px 0 5px}
+  .icard-emoji span{width:62px;height:62px;display:grid;place-items:center;font-size:34px;border-radius:50%;background:var(--el-bg);border:2px solid var(--el-deep);line-height:1}
+  .icard-name{font-weight:800;font-size:15px;width:100%;overflow-wrap:anywhere}
+  .icard-char{font-family:'Jua','Pretendard',sans-serif;font-size:15px;color:var(--el-ink);width:100%;overflow-wrap:anywhere;line-height:1.25}
+  .icard-role{font-size:12.5px;font-weight:700;color:var(--gold-deep);line-height:1.35;overflow-wrap:anywhere;word-break:keep-all}
+  .icard-more{display:none;width:100%;margin-top:7px;padding-top:8px;border-top:1px dashed var(--line)}
+  .icard.open .icard-more{display:block}
+  .kwrow{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+  .kw{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--el-bg);color:var(--el-ink)}
+  .blurb{font-size:12.5px;line-height:1.5;margin:0 0 6px;color:var(--ink);word-break:keep-all}
+  .traits{font-size:11.5px;line-height:1.45;margin:0;color:var(--ink-soft);word-break:keep-all}
+  .icard-hint{font-size:11px;font-weight:700;color:var(--ink-soft);margin-top:7px}
+  .empty{grid-column:1/-1;padding:24px 14px;text-align:center;color:var(--ink-soft);border:1.5px dashed var(--line);border-radius:16px;font-size:13.5px}
+
+  /* ── 03 역할극 카드 ── */
+  .chatcard{border-radius:22px;overflow:hidden;border:1.5px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+  .cc-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--bar);color:var(--bar-fg)}
+  .cc-ic{opacity:.65;font-size:13px;flex:0 0 auto}
+  .cc-ttl{flex:1;min-width:0;text-align:center}
+  .cc-room{font-family:'Jua','Pretendard',sans-serif;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cc-cnt{font-size:11px;opacity:.72;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cc-body{padding:14px 12px 16px;background-color:var(--chat-a);background-image:radial-gradient(var(--dot) 1px, transparent 1.2px);background-size:14px 14px;display:flex;flex-direction:column;gap:9px}
+  .cc-day{align-self:center;font-size:11px;font-weight:700;color:var(--ink-soft);background:var(--pill-bg);padding:3px 11px;border-radius:999px}
+  .cc-member{display:flex;gap:10px;align-items:center;background:var(--bubble);border:1px solid var(--line);border-radius:16px;padding:10px 12px;min-width:0;box-shadow:var(--shadow-sm)}
+  .cc-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--el-bg);border:1.5px solid var(--el-deep);color:var(--el-ink);line-height:1}
+  .cc-mtxt{min-width:0;flex:1}
+  .cc-name{font-weight:800;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;overflow-wrap:anywhere}
+  .cc-ilju{font-weight:600;font-size:11px;color:var(--ink-soft);white-space:nowrap}
+  .cc-role{font-family:'Jua','Pretendard',sans-serif;font-size:15px;color:var(--gold-deep);margin-top:2px;overflow-wrap:anywhere;line-height:1.3}
+  .cc-secttl{font-family:'Jua','Pretendard',sans-serif;font-size:13.5px;letter-spacing:.03em;color:var(--ink-soft);margin-top:5px;padding-left:2px}
+  .cc-awards{display:flex;flex-direction:column;gap:6px}
+  .cc-award{display:flex;gap:8px;align-items:flex-start;background:var(--bubble);border:1px dashed var(--line);border-radius:12px;padding:8px 10px;font-size:13.5px;font-weight:700;line-height:1.45;overflow-wrap:anywhere;word-break:keep-all}
+  .cc-aico{flex:0 0 auto}
+  .cc-bubbles{display:flex;flex-direction:column;gap:6px}
+  .cc-bubrow{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+  .cc-bubname{font-size:11px;font-weight:800;color:var(--ink-soft);padding-left:4px}
+  .cc-bubble{background:var(--bubble);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:7px 11px;font-size:13.5px;line-height:1.45;max-width:100%;overflow-wrap:anywhere;word-break:keep-all}
+  .cc-foot{padding:9px 12px;text-align:center;font-size:11px;color:var(--bar-fg);background:var(--bar);opacity:.92}
+  .empty-card{border:1.5px dashed var(--line);border-radius:20px;padding:26px 16px;text-align:center;background:var(--card);color:var(--ink-soft);font-size:13.5px;line-height:1.6}
+  .empty-ico{font-size:30px;margin-bottom:4px}
+  .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .card-actions.single{grid-template-columns:1fr}
+  .invite-box{margin-top:8px;border:1.5px solid var(--line);border-radius:16px;background:var(--card-2);padding:10px 12px}
+  .invite-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:'Jua','Pretendard',sans-serif;font-size:13px;color:var(--ink-soft);margin-bottom:6px}
+  .invite-text{display:block;width:100%;min-height:220px;border:0;border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;line-height:1.55;padding:10px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+
+  /* ── 04 시뮬레이션 ── */
+  .sim-shell{border-radius:22px;overflow:hidden;border:1.5px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+  .sim-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;background:var(--bar);color:var(--bar-fg)}
+  .sim-title{font-family:'Jua','Pretendard',sans-serif;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sim-meta{font-size:11.5px;opacity:.8;white-space:nowrap}
+  .sim-empty{padding:28px 16px;text-align:center;color:var(--ink-soft);font-size:13.5px}
+  .chat{padding:14px 12px;display:flex;flex-direction:column;gap:12px;background-color:var(--chat-a);background-image:radial-gradient(var(--dot) 1px, transparent 1.2px);background-size:14px 14px}
+  .msg{display:flex;gap:8px;align-items:flex-start;min-width:0}
+  .cav{width:34px;height:34px;flex:0 0 34px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:var(--el-bg);border:1.2px solid var(--el-deep);color:var(--el-ink);line-height:1}
+  .mbody{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+  .mname{font-size:11.5px;font-weight:800;color:var(--ink-soft);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .mtag{font-weight:700;font-size:10.5px;color:var(--el-ink);background:var(--el-bg);padding:1px 7px;border-radius:999px}
+  .bubble{background:var(--bubble);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 11px;font-size:14px;line-height:1.5;max-width:100%;overflow-wrap:anywhere;word-break:keep-all;box-shadow:var(--shadow-sm)}
+  .locked-wrap{position:relative}
+  .locked-lines{max-height:380px;overflow:hidden;filter:blur(5px);opacity:.85;-webkit-mask-image:linear-gradient(#000 45%, transparent 100%);mask-image:linear-gradient(#000 45%, transparent 100%);pointer-events:none;user-select:none;-webkit-user-select:none}
+  .lock-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;background:linear-gradient(180deg, transparent 0%, var(--chat-a) 42%, var(--chat-a) 100%)}
+  .lock-card{width:100%;max-width:350px;text-align:center;padding:16px 14px;border-radius:20px;background:var(--card);border:1.5px solid var(--gold-bright);box-shadow:var(--shadow)}
+  .lock-ico{font-size:26px;line-height:1}
+  .lock-title{font-family:'Jua','Pretendard',sans-serif;font-size:16px;margin:5px 0 4px;line-height:1.35;word-break:keep-all}
+  .lock-sub{font-size:12px;color:var(--ink-soft);margin-bottom:10px;line-height:1.45;word-break:keep-all}
+  .pay-notice{margin-top:8px;font-size:12px;line-height:1.45;color:var(--seal);background:var(--seal-soft);padding:8px 10px;border-radius:10px;word-break:keep-all}
+  .unlock-banner{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;text-align:center;padding:9px 12px;font-size:12px;background:var(--gold-soft);color:var(--gold-deep);border-bottom:1px dashed var(--gold-bright);line-height:1.45}
+  .extras{padding:14px 12px;display:flex;flex-direction:column;gap:12px;background:var(--card)}
+  .extra{border:1px solid var(--line);border-radius:16px;padding:12px 13px;background:var(--card-2);min-width:0}
+  .extra-h{font-family:'Jua','Pretendard',sans-serif;font-size:15px;margin-bottom:6px;color:var(--ink);line-height:1.3}
+  .extra p{margin:0 0 6px;font-size:13.5px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .extra p:last-child{margin-bottom:0}
+  .rel{border-radius:12px;padding:9px 11px;margin-bottom:8px;border:1px solid transparent}
+  .rel:last-child{margin-bottom:0}
+  .rel-good{background:rgba(214,86,116,.10);border-color:rgba(214,86,116,.35)}
+  .rel-clash{background:var(--gold-soft);border-color:rgba(184,137,43,.4)}
+  .rel-h{font-weight:800;font-size:13px;margin-bottom:3px;word-break:keep-all}
+  .rel p{margin:0;font-size:12.5px;color:var(--ink);line-height:1.5}
+  .tiplist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.5}
+  .tiplist li{padding-left:2px;word-break:keep-all;overflow-wrap:anywhere}
+  .soon{font-size:10.5px;font-weight:800;color:var(--seal);background:var(--seal-soft);padding:2px 7px;border-radius:999px;margin-left:4px;white-space:nowrap}
+  .sim-note{padding:0 14px 16px;font-size:11.5px;color:var(--ink-soft);line-height:1.5;background:var(--card);word-break:keep-all}
+
+  /* ── Footer ── */
+  .foot{margin-top:22px}
+  .foot-card{border:1.5px dashed var(--line);border-radius:18px;padding:14px 16px;background:var(--card);color:var(--ink-soft)}
+  .foot-title{font-family:'Jua','Pretendard',sans-serif;font-size:14px;color:var(--ink);margin-bottom:6px}
+  .foot ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.55;word-break:keep-all}
+  .foot b{color:var(--ink)}
+
+  /* ── Toast ── */
+  .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,16px);max-width:calc(100vw - 32px);background:var(--bar);color:var(--bar-fg);padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.28);word-break:keep-all}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="eyebrow">사주 역할극 시제품 <span class="ver">v0.1</span></div>
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="50" height="50">
+          <rect x="3" y="3" width="58" height="58" rx="10" fill="none" stroke="currentColor" stroke-width="4"/>
+          <rect x="9" y="9" width="46" height="46" rx="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+          <text x="32" y="30" text-anchor="middle" font-family="Hahmlet, serif" font-weight="800" font-size="22" fill="currentColor">一</text>
+          <text x="32" y="53" text-anchor="middle" font-family="Hahmlet, serif" font-weight="800" font-size="22" fill="currentColor">週</text>
+        </svg>
+      </div>
+    </div>
+    <h1 class="hero-title">일주<span class="tt">단톡방</span></h1>
+    <p class="hero-lede">친구 생년월일만 넣으면, 우리 단톡방이 <b>어떤 방인지</b> 10초 만에 역할극 카드로 뽑아주는 사주 놀이.</p>
+    <nav class="chips" aria-label="섹션 바로가기">
+      <button type="button" class="chip" data-go="sec-members">① 멤버</button>
+      <button type="button" class="chip" data-go="sec-cards">② 일주 카드</button>
+      <button type="button" class="chip" data-go="sec-roomcard">③ 역할극 카드</button>
+      <button type="button" class="chip chip-hot" data-go="sec-sim">④ 🔒 풀버전 대화</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+
+    <section class="sec area-members" id="sec-members">
+      <div class="sec-head">
+        <span class="sec-no">01</span>
+        <div class="sec-ht">
+          <h2>우리 방 멤버</h2>
+          <p>본인 + 친구 2~5명 · 생년월일은 <b>양력</b> 기준이에요.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="invite-banner" id="inviteBanner" hidden></div>
+        <div class="member-list" id="memberList"></div>
+        <div class="mbar">
+          <button type="button" class="btn btn-ghost" id="addMember">＋ 멤버 추가</button>
+          <button type="button" class="btn btn-ghost" id="resetSample">↺ 샘플 4인으로 되돌리기</button>
+        </div>
+        <p class="privacy">🔐 친구 생년월일은 본인이 동의한 것만 입력해 주세요. 입력값은 이 브라우저에만 저장되고, <b>초대 링크를 복사할 때만</b> 링크 안에 담겨요.</p>
+      </div>
+    </section>
+
+    <section class="sec area-cards" id="sec-cards">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <div class="sec-ht">
+          <h2>멤버별 일주 카드 <span class="free-tag">무료</span></h2>
+          <p>카드를 누르면 오행·띠·성격 키워드와 단톡방 역할이 펼쳐져요.</p>
+        </div>
+      </div>
+      <div class="icard-grid" id="iljuCards"></div>
+    </section>
+
+    <section class="sec area-room" id="sec-roomcard">
+      <div class="sec-head">
+        <span class="sec-no">03</span>
+        <div class="sec-ht">
+          <h2>우리 단톡방 역할극 카드 <span class="free-tag">무료</span></h2>
+          <p>2명 이상이면 자동 완성 · 캡처해서 단톡방에 던져 보세요.</p>
+        </div>
+      </div>
+      <div id="roomCard"></div>
+      <div class="card-actions" id="cardActions">
+        <button type="button" class="btn btn-gold" id="saveCardBtn">📸 카드 이미지 저장</button>
+        <button type="button" class="btn btn-solid" id="copyInviteBtn">🔗 카톡방에 초대 링크 복사</button>
+      </div>
+      <div class="invite-box" id="inviteBox" hidden>
+        <div class="invite-head"><span>📋 초대 링크 — 길게 눌러 전체 복사</span><button type="button" class="linkbtn" id="closeInvite">닫기</button></div>
+        <textarea class="invite-text" id="inviteText" readonly aria-label="초대 링크"></textarea>
+      </div>
+    </section>
+
+    <section class="sec area-sim" id="sec-sim">
+      <div class="sec-head">
+        <span class="sec-no">04</span>
+        <div class="sec-ht">
+          <h2>🔒 이 멤버들이 실제 카톡방에서 대화하면? <span class="price-tag">20줄 풀버전 · 990원</span></h2>
+          <p>앞 3줄은 무료 맛보기 · 나머지 17줄과 케미 분석은 990원 풀버전이에요.</p>
+        </div>
+      </div>
+      <div class="sim-shell" id="simShell">
+        <div class="sim-head">
+          <div class="sim-title" id="simTitle">우리 단톡방</div>
+          <div class="sim-meta" id="simMeta"></div>
+        </div>
+        <div id="simBody"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="foot-card">
+      <div class="foot-title">정직하게 알려드려요</div>
+      <ul>
+        <li>일주는 양력 생년월일을 율리우스 적일(JDN)로 계산한 <b>60갑자 일주</b>예요. 예) 1993-02-20 → 임신(壬申)</li>
+        <li>대화와 분석은 사주를 소재로 한 <b>규칙 기반 가상 역할극</b>이에요. 실제 성향·운명·관계를 단정하지 않아요.</li>
+        <li>입력한 이름·생년월일은 이 브라우저에만 저장되고 서버로 전송되지 않아요. 대신 <b>초대 링크에는 방 멤버 정보가 함께 담겨요</b> — 공개된 단톡방에만 공유해 주세요.</li>
+        <li>시제품 v0.1 — 990원 결제는 아직 연결되지 않았어요. <b>'시제품 체험'</b> 버튼으로 풀버전을 미리 열어볼 수 있어요.</li>
+      </ul>
+    </div>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═══════════ 일주단톡방 코어 (DOM 없음) — 계산 · 데이터 · 대화 생성 ═══════════ */
+(function(global){
+'use strict';
+
+/* ============================================================
+   1. 천간 · 지지 · 60갑자 데이터
+   ============================================================ */
+const STEMS = [
+  {ch:'갑', hanja:'甲', color:'푸른', el:'목', elHanja:'木', epithet:'큰나무', emoji:'🌳', trait:'큰 나무처럼 곧고 뻗어 나가는 기운'},
+  {ch:'을', hanja:'乙', color:'푸른', el:'목', elHanja:'木', epithet:'꽃덩굴', emoji:'🌿', trait:'덩굴처럼 유연하게 자라나는 기운'},
+  {ch:'병', hanja:'丙', color:'붉은', el:'화', elHanja:'火', epithet:'한낮 태양', emoji:'☀️', trait:'태양처럼 환하게 비추는 기운'},
+  {ch:'정', hanja:'丁', color:'붉은', el:'화', elHanja:'火', epithet:'촛불', emoji:'🕯️', trait:'촛불처럼 은은하지만 꺼지지 않는 기운'},
+  {ch:'무', hanja:'戊', color:'노란', el:'토', elHanja:'土', epithet:'큰 산', emoji:'⛰️', trait:'산처럼 묵직하게 자리를 지키는 기운'},
+  {ch:'기', hanja:'己', color:'노란', el:'토', elHanja:'土', epithet:'너른 들판', emoji:'🌾', trait:'들판처럼 유연하게 품는 기운'},
+  {ch:'경', hanja:'庚', color:'하얀', el:'금', elHanja:'金', epithet:'바위', emoji:'🪨', trait:'바위처럼 단단하고 결단력 있는 기운'},
+  {ch:'신', hanja:'辛', color:'하얀', el:'금', elHanja:'金', epithet:'보석', emoji:'💎', trait:'보석처럼 섬세하고 반짝이는 기운'},
+  {ch:'임', hanja:'壬', color:'검은', el:'수', elHanja:'水', epithet:'바다', emoji:'🌊', trait:'바다처럼 넓고 유연하게 흐르는 기운'},
+  {ch:'계', hanja:'癸', color:'검은', el:'수', elHanja:'水', epithet:'이슬비', emoji:'🌧️', trait:'이슬비처럼 조용히 스며드는 기운'}
+];
+
+const BRANCHES = [
+  {ch:'자', hanja:'子', animal:'쥐', emoji:'🐭', trait:'영리한 시작의 기운'},
+  {ch:'축', hanja:'丑', animal:'소', emoji:'🐮', trait:'묵묵히 쌓는 기운'},
+  {ch:'인', hanja:'寅', animal:'호랑이', emoji:'🐯', trait:'용맹하게 뻗는 기운'},
+  {ch:'묘', hanja:'卯', animal:'토끼', emoji:'🐰', trait:'다정하고 섬세한 기운'},
+  {ch:'진', hanja:'辰', animal:'용', emoji:'🐲', trait:'스케일 크게 품는 기운'},
+  {ch:'사', hanja:'巳', animal:'뱀', emoji:'🐍', trait:'속을 잘 안 보이는 지혜의 기운'},
+  {ch:'오', hanja:'午', animal:'말', emoji:'🐴', trait:'앞으로 달려가는 추진의 기운'},
+  {ch:'미', hanja:'未', animal:'양', emoji:'🐑', trait:'온화하게 감싸는 기운'},
+  {ch:'신', hanja:'申', animal:'원숭이', emoji:'🐵', trait:'재치 있게 톡톡 튀는 기운'},
+  {ch:'유', hanja:'酉', animal:'닭', emoji:'🐔', trait:'반짝이는 완벽의 기운'},
+  {ch:'술', hanja:'戌', animal:'개', emoji:'🐶', trait:'의리와 충직의 기운'},
+  {ch:'해', hanja:'亥', animal:'돼지', emoji:'🐷', trait:'너그럽게 품는 낙천의 기운'}
+];
+
+/* 60갑자(갑자 0 … 계해 59) — [단톡방 kind, 역할 태그, 성격 키워드 3, 한 줄 소개] */
+const ILJU_EXTRA = [
+  /* 0 갑자 */  ['initiator','일단 지르고 보는 대장',['추진력','승부욕','리더십'],'생각보다 손이 먼저 나가는 행동파. 시작은 항상 이 사람이 한다.', '시동걸기 달인'],
+  /* 1 을축 */  ['accountant','가계부 쓰는 조용한 실세',['현실감각','꼼꼼함','인내심'],'말수는 적어도 돈 얘기 나오면 눈이 번쩍 뜬다. 조용히 다 계산해 둔 사람.', '조용한 금고'],
+  /* 2 병인 */  ['hyper','새벽 2시 급발진러',['열정','화끈함','직진'],'한번 불붙으면 새벽 2시에도 카톡을 보낸다. 텐션의 주인공.', '야행성 불꽃'],
+  /* 3 정묘 */  ['nightowl','감성 폭발 새벽 시인',['섬세함','감성','예술혼'],'낮엔 조용한데 밤이 되면 문장이 예뻐진다. 사소한 것에 잘 감동한다.', '달빛 토끼'],
+  /* 4 무진 */  ['organizer','묵묵히 다 챙기는 어른',['포용력','책임감','든든함'],'말없이 준비물을 다 챙겨오는 사람. 결국 이 사람이 방을 굴린다.', '산같은 어른'],
+  /* 5 기사 */  ['storyteller','단톡방 정보통',['지혜','요령','정보력'],'어디서든 소문이 먼저 들어오는 사람. 톡톡 튀는 잡담이 끊이지 않는다.', '소문의 시작'],
+  /* 6 경오 */  ['analyst','팩트로 찌르는 직설 사수',['직설','결단력','명확함'],'돌려 말 못 해서 가끔 칼 같다. 그런데 하는 말은 다 맞다.', '팩폭 사수'],
+  /* 7 신미 */  ['supporter','인스타 감성 리액션 요정',['섬세함','미적 감각','배려'],'예쁜 걸 예쁘다고 바로 알아보고 리액션을 아끼지 않는다.', '감성 요정'],
+  /* 8 임신 */  ['joker','아이디어 뿜뿜 분위기 메이커',['재치','활동력','변덕'],'재밌는 생각이 끊이질 않는다. 분위기가 가라앉으면 얘가 먼저 드립을 친다.', '아이디어 뱅크'],
+  /* 9 계유 */  ['analyst','디테일 집착 팩트체커',['총명함','까칠함','완벽주의'],'팩트 아닌 말은 못 넘긴다. 디테일을 짚어주는 방의 검색창.', '디테일 탐정'],
+  /* 10 갑술 */ ['organizer','의리로 다 잡는 총무',['의리','고집','리더십'],'한번 우리 편이라 생각하면 끝까지 챙긴다. 모임의 실질적 총무.', '의리 총무'],
+  /* 11 을해 */ ['foodie','먹는 얘기에만 진심인 먹방러',['낙천적','식복','유연함'],'어떤 대화가 오가든 결국 먹는 얘기로 끝낸다. 같이 먹으면 맛있어 보인다.', '먹복 요정'],
+  /* 12 병자 */ ['challenger','해보고 결정하는 도전러',['활동력','승부욕','즉흥성'],'고민하느니 일단 부딪쳐 본다. 밝다가도 갑자기 차분해지는 반전 매력.', '낮밤 반전러'],
+  /* 13 정축 */ ['ghost','조용히 사라졌다가 다 해놓고 오는 잠수왕',['인내심','내실','조용한 실행'],'연락이 잘 안 되지만 나타나면 일을 다 해놓고 온다. 묵묵한 실세.', '잠수 실세'],
+  /* 14 무인 */ ['initiator','그냥 내가 정하는 리더',['카리스마','추진력','고집'],'토론이 길어지면 결국 "그냥 이거 하자"로 끝낸다. 방의 결정권자.', '결정권자'],
+  /* 15 기묘 */ ['mediator','눈치 빠른 중재자',['배려심','현실감각','눈치'],'싸움 나려 하면 제일 먼저 말을 돌린다. 다정하지만 속은 단단하다.', '평화 중재자'],
+  /* 16 경진 */ ['challenger','강행 돌격대장',['추진력','결단력','밀어붙임'],'한번 방향 잡으면 밀고 나간다. 망설이는 사람을 제일 답답해한다.', '돌격대장'],
+  /* 17 신사 */ ['accountant','알뜰살뜰 회계 담당',['세련됨','계산 빠름','꼼꼼함'],'겉은 화려한데 지갑은 철저하다. 할인 정보는 제일 먼저 안다.', '알뜰 계산기'],
+  /* 18 임오 */ ['hyper','텐션 담당 흥부자',['활발함','자유로움','표현력'],'가만히 있질 못한다. 어디 가든 이 사람이 있으면 심심할 틈이 없다.', '흥 폭주기관차'],
+  /* 19 계미 */ ['doubt','걱정 많고 챙겨주는 안전제일',['온순함','걱정러','배려'],'계획 세우기 전에 변수부터 생각한다. 잔소리 같아도 다 걱정에서 나온 말.', '걱정 대장'],
+  /* 20 갑신 */ ['storyteller','말로 하는 재주꾼',['재주','변화','입담'],'말 하나는 기가 막힌다. 어떤 얘기든 재밌게 부풀려서 전달한다.', '입담 재주꾼'],
+  /* 21 을유 */ ['observer','분위기 파악 1등 눈치왕',['섬세함','예민함','눈치'],'말은 잘 안 하지만 눈치는 누구보다 빠르다. 분위기 이상하면 제일 먼저 안다.', '눈치 레이더'],
+  /* 22 병술 */ ['initiator','의리로 다 끌어오는 영업왕',['의리','열정','활동력'],'어디서든 사람을 끌어모은다. 한번 친해지면 끝까지 간다.', '인맥 영업왕'],
+  /* 23 정해 */ ['supporter','정 많아서 못 거절하는 공감러',['따뜻함','공감력','정 많음'],'남 얘기에 자기 일처럼 진심으로 반응한다. 거절을 못 해서 가끔 손해.', '공감 요정'],
+  /* 24 무자 */ ['doubt','신중하게 계산하는 현실주의자',['신중함','계산','고집'],'확신이 들 때까지 안 움직인다. 한번 정하면 흔들림이 없다.', '신중 계산러'],
+  /* 25 기축 */ ['challenger','우직하게 밀고 나가는 고집',['성실함','우직함','고집'],'느려 보여도 끝까지 해낸다. 말보다 행동으로 보여주는 타입.', '우직한 뚝심'],
+  /* 26 경인 */ ['initiator','독립심 강한 돌격대장',['결단력','독립심','추진력'],'남 눈치 안 보고 자기 길을 간다. 리더가 될 수밖에 없는 기질.', '독립 지향러'],
+  /* 27 신묘 */ ['supporter','센스 있는 감성 담당',['섬세함','센스','배려'],'분위기 파악하고 적절한 한 마디를 건넨다. 방의 감성을 책임진다.', '센스 리액터'],
+  /* 28 임진 */ ['challenger','큰 그림 그리는 판 짜는 사람',['스케일','유연함','포부'],'작은 일로 안 싸운다. 판을 크게 보는 쪽으로 대화를 이끈다.', '판 짜는 사람'],
+  /* 29 계사 */ ['analyst','촉 빠른 속마음 분석러',['직관','신중함','지혜'],'표정만 봐도 속마음을 읽는다. 말은 부드러운데 분석은 냉정하다.', '속마음 독심술'],
+  /* 30 갑오 */ ['hyper','분위기 띄우는 흥부자',['활발함','베풂','표현력'],'그냥 있는 것만으로도 방이 밝아진다. 남 챙기는 것도 좋아한다.', '분위기 흥부자'],
+  /* 31 을미 */ ['procrast','결정 미루다 저녁에 정하는 소소한 행복러',['낙천적','눈치','현실감각'],'뭐 하나 정하는 데 한참 걸리지만, 작은 기쁨은 잘 찾아낸다.', '소확행 수집가'],
+  /* 32 병신 */ ['joker','드립 치는 분위기 메이커',['재치','활동력','표현력'],'갑자기 웃긴 한 방을 날린다. 방에서 제일 말이 많은 사람.', '드립 제조기'],
+  /* 33 정유 */ ['analyst','완벽주의 편집장',['완벽주의','자존심','섬세함'],'어물쩍 넘기는 걸 못 참는다. 깐깐하지만 결과물은 확실히 좋다.', '완벽 편집장'],
+  /* 34 무술 */ ['organizer','든든한 방패 총무',['의리','신중함','책임감'],'뒤에서 묵묵히 다 챙긴다. 힘든 일이 생기면 제일 먼저 나서는 사람.', '든든한 방패'],
+  /* 35 기해 */ ['foodie','다 좋다고 맛있는 건 다 먹는 천사',['낙천적','배려','식복'],'싫은 소리를 잘 못 한다. 다들 순하다고 생각하지만 은근 고집 있다.', '천사 표정'],
+  /* 36 경자 */ ['analyst','냉정한 해결사',['총명함','결단력','냉철'],'문제가 생기면 감정보다 해결책부터 꺼낸다. 방의 냉정한 두뇌.', '냉철 해결사'],
+  /* 37 신축 */ ['organizer','조용한 노력파',['성실함','인내심','꼼꼼함'],'티 안 내고 다 해놓는다. 나중에 보면 이 사람이 반을 다 해둔 상태.', '조용한 노력파'],
+  /* 38 임인 */ ['challenger','큰판 벌이는 호탕러',['스케일','열정','대범함'],'작게 하지 않는다. 뭐든 한번 하면 크게 한다.', '호탕 큰판러'],
+  /* 39 계묘 */ ['nightowl','새벽 감성 시인',['감성','섬세함','직관'],'밤에 감성 버튼이 눌린다. 공감 가는 글을 잘 쓴다.', '새벽 시인'],
+  /* 40 갑진 */ ['organizer','다 이끄는 반장',['리더십','포용력','추진력'],'목표가 생기면 사람까지 챙기며 굴러간다. 방의 자연스러운 리더.', '만능 반장'],
+  /* 41 을사 */ ['storyteller','앞에선 조용 뒤에선 수다',['지혜','섬세함','반전'],'낯설면 조용하고 친해지면 말이 많아진다. 친해지면 제일 수다스럽다.', '반전 수다왕'],
+  /* 42 병오 */ ['hyper','텐션 999 폭주열차',['열정','화끈함','표현력'],'텐션 조절 기능이 없다. 방에 한 명만 있어도 엄청 시끄럽다.', '텐션 폭주열차'],
+  /* 43 정미 */ ['supporter','조용한 다정함',['섬세함','내향적','다정함'],'표현은 작게 하지만 마음은 누구보다 깊다. 수줍게 챙겨주는 타입.', '수줍 다정러'],
+  /* 44 무신 */ ['joker','유쾌한 해결사',['재치','활동력','융통성'],'웃기면서도 일은 척척 해결한다. 분위기 메이커 겸 만능 해결사.', '만능 해결사'],
+  /* 45 기유 */ ['accountant','알뜰 꼼꼼 가계부',['성실함','현실감각','꼼꼼함'],'영수증 하나 안 버린다. 정산할 때 제일 믿음직한 사람.', '가계부 요정'],
+  /* 46 경술 */ ['challenger','의리 한 방에 가는 직진남',['의리','강직함','직진'],'돌아가는 말 싫어한다. 한번 마음먹으면 끝까지 간다.', '직진 의리남'],
+  /* 47 신해 */ ['joker','웃기다가 독설 퍼레이드',['재치','낙천적','독설'],'웃기다가 팩폭을 날린다. 당하는 사람은 웃으면서도 찔린다.', '독설 개그맨'],
+  /* 48 임자 */ ['storyteller','머리 회전 최고 재주꾼',['총명함','융통성','수다'],'어떤 얘기에도 받아칠 말이 있다. 말로 하는 재주가 탁월하다.', '말빨 재주꾼'],
+  /* 49 계축 */ ['ghost','결정적일 때 나타나는 잠수함',['인내심','신중함','조용함'],'평소엔 조용하지만 중요한 순간에 딱 나타난다. 그런데 그때까지 연락이 잘 안 된다.', '잠수함'],
+  /* 50 갑인 */ ['challenger','할 말은 하는 당당러',['기개','리더십','직설'],'하고 싶은 말은 꼭 한다. 당당해서 미워하기 어렵다.', '당당 토커'],
+  /* 51 을묘 */ ['mediator','다정다감 분위기 정화기',['섬세함','감성','배려'],'방에서 싸움이 나면 이 사람이 분위기를 정화한다. 다들 말이 부드러워진다.', '분위기 정화기'],
+  /* 52 병진 */ ['initiator','판을 키우는 추진력',['열정','스케일','포용력'],'작은 계획도 크게 키워서 추진한다. 방의 분위기를 끌고 가는 사람.', '판 키우기 달인'],
+  /* 53 정사 */ ['observer','눈치 백단 센스 담당',['지혜','섬세함','눈치'],'말은 적게 해도 핵심은 다 안다. 적절한 타이밍에 한 마디 던진다.', '센스 탐지기'],
+  /* 54 무오 */ ['initiator','묵직한 리더',['카리스마','신뢰감','고집'],'말수가 적어도 존재감이 있다. 결정이 필요할 때 나선다.', '과묵한 리더'],
+  /* 55 기미 */ ['organizer','챙길 건 다 챙기는 살림꾼',['섬세함','현실감각','배려'],'누가 뭘 안 챙겼는지 다 안다. 방의 살림은 이 사람이 한다.', '살림 만렙'],
+  /* 56 경신 */ ['challenger','실행력 만렙 돌격대장',['재치','결단력','실행력'],'생각하면 바로 한다. 망설이는 시간이 없다.', '실행력 괴물'],
+  /* 57 신유 */ ['analyst','미적 감각의 완벽주의',['세련됨','완벽주의','자존심'],'보기엔 별거 아닌 것도 완벽하게 해야 직성이 풀린다.', '미적 완벽러'],
+  /* 58 임술 */ ['initiator','의리 깡패 호탕러',['의리','활동력','대범함'],'친구 일엔 누구보다 먼저 나선다. 통 크게 쓰고 통 크게 잊는다.', '의리 호탕러'],
+  /* 59 계해 */ ['supporter','다 받아주는 마음의 바다',['낙천적','수용력','지혜'],'누가 뭘 말해도 다 받아준다. 방에서 제일 편한 사람.', '마음의 바다']
+];
+
+const EL_KO   = {목:'나무', 화:'불', 토:'흙', 금:'쇠', 수:'물'};
+const EL_HANJA= {목:'木', 화:'火', 토:'土', 금:'金', 수:'水'};
+const EL_LABEL= {목:'푸른', 화:'붉은', 토:'노란', 금:'하얀', 수:'검은'};
+const EL_ORDER= ['목','화','토','금','수'];
+const EL_SUFFIX={목:'새싹 수다방', 화:'핫텐션 폭주방', 토:'든든 모임방', 금:'칼정리 방', 수:'새벽 감성방'};
+const EL_VIBE  ={
+  목:'아이디어와 수다가 마르지 않지만 결정은 늦어지는 방',
+  화:'텐션과 추진력으로 일단 질러놓고 보는 방',
+  토:'누군가가 묵묵히 다 챙겨야 굴러가는 방',
+  금:'팩트와 정리가 칼같아서 일은 깔끔한 방',
+  수:'감성과 잡담이 조용히 흐르는 방'
+};
+
+/* ============================================================
+   2. 60갑자 일주 계산 (율리우스 적일 기반)
+   ============================================================ */
+function jdnFromYMD(y, m, d){
+  const a = Math.floor((14 - m) / 12);
+  const yy = y + 4800 - a;
+  const mm = m + 12 * a - 3;
+  return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+}
+function iljuIndexFromYMD(y, m, d){
+  return ((jdnFromYMD(y, m, d) + 49) % 60 + 60) % 60;   // 0 = 갑자
+}
+function iljuFromBirth(birth){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(birth || '').trim());
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  if (y < 1900 || y > 2100) return null;
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return iljuIndexFromYMD(y, mo, d);
+}
+function stemOf(i){ return i % 10; }
+function branchOf(i){ return i % 12; }
+function elOfStem(s){ return EL_ORDER[Math.floor(s / 2)]; }
+
+/* 한국어 조사 결합 (받침 유무) */
+function hasBatchim(s){
+  const t = String(s == null ? '' : s).trim();
+  if (!t) return false;
+  const ch = t.charCodeAt(t.length - 1);
+  if (ch < 0xAC00 || ch > 0xD7A3) return false;
+  return (ch - 0xAC00) % 28 !== 0;
+}
+function josa(name, p){
+  const b = hasBatchim(name);
+  switch (p){
+    case '가': return name + (b ? '이' : '가');
+    case '는': return name + (b ? '은' : '는');
+    case '와': return name + (b ? '과' : '와');
+    case '랑': return name + (b ? '이랑' : '랑');
+    case '를': return name + (b ? '을' : '를');
+    case '야': return name + (b ? '아' : '야');
+    default: return name;
+  }
+}
+
+function metaOf(member){
+  const idx = iljuFromBirth(member.birth);
+  if (idx === null) return null;
+  const s = stemOf(idx), b = branchOf(idx);
+  const st = STEMS[s], br = BRANCHES[b], ex = ILJU_EXTRA[idx];
+  return {
+    idx, stem:s, branch:b, st, br,
+    el: elOfStem(s),
+    kind: ex[0], role: ex[1], kw: ex[2], blurb: ex[3], nick: ex[4],
+    chars: st.ch + br.ch,
+    hanja: st.hanja + br.hanja,
+    charName: st.epithet + ' ' + br.animal,
+    emoji: br.emoji
+  };
+}
+
+/* ============================================================
+   3. 관계(합·충) · 어워드 · 방 제목
+   ============================================================ */
+const YUKHAP_KEYS = ['0-1','2-11','3-10','4-9','5-8','6-7'];
+const CHUNG_KEYS  = ['0-6','1-7','2-8','3-9','4-10','5-11'];
+const SAMHAP = [[8,0,4],[11,3,7],[2,6,10],[5,9,1]];
+function pairIn(keys, a, b){ return keys.includes(a + '-' + b) || keys.includes(b + '-' + a); }
+function branchSamhap(a, b){ return SAMHAP.some(g => g.includes(a) && g.includes(b)); }
+
+function pairRelation(A, B){
+  const sa = A.stem, sb = B.stem, ba = A.branch, bb = B.branch;
+  let harm = 0, clash = 0, harmText = '', clashText = '';
+  if (sa % 5 === sb % 5 && sa !== sb){ harm = Math.max(harm, 4); harmText = '천간이 합(合)을 이뤄 말이 잘 통하는 케미'; }
+  if (pairIn(YUKHAP_KEYS, ba, bb)){ if (harm < 5){ harm = 5; harmText = '지지가 육합(六合) — 붙어 다니면 편안하고 티키타카가 잘 맞는 사이'; } }
+  if (branchSamhap(ba, bb) && harm < 4){ harm = 4; harmText = '지지가 삼합(三合) — 같이 있으면 시너지가 터지는 조합'; }
+  const ea = EL_ORDER.indexOf(A.el), eb = EL_ORDER.indexOf(B.el);
+  if (ea === eb && harm < 3){ harm = 3; harmText = '같은 오행 동지 — 설명 안 해도 알아듣지만 가끔 부딪힌다'; }
+  if (((eb - ea + 5) % 5 === 1 || (ea - eb + 5) % 5 === 1) && harm < 2){ harm = 2; harmText = '서로 기운을 북돋는 상생 — 한쪽이 지치면 다른 쪽이 받쳐준다'; }
+  if (pairIn(CHUNG_KEYS, ba, bb)){ clash = Math.max(clash, 5); clashText = '지지가 정면 충(沖) — 사소한 걸로 티격태격, 그래도 서로 신경 쓰는 사이'; }
+  const diff = (eb - ea + 5) % 5;
+  if ((diff === 2 || diff === 3) && clash < 3){ clash = 3; clashText = '천간이 서로 극(剋) — 한 명이 밀면 한 명이 꼭 받아치는 티키타카'; }
+  return {harm, clash, harmText, clashText};
+}
+
+function bestPairs(list, rng){
+  let harm = null, clash = null;
+  const n = list.length;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++){
+    const r = pairRelation(list[i].meta, list[j].meta);
+    if (r.harm > 0 && (!harm || r.harm > harm.score || (r.harm === harm.score && rng() < 0.45)))
+      harm = {a:i, b:j, score:r.harm, short:r.harmText};
+    if (r.clash > 0 && (!clash || r.clash > clash.score || (r.clash === clash.score && rng() < 0.45)))
+      clash = {a:i, b:j, score:r.clash, short:r.clashText};
+  }
+  if (harm && clash && harm.a === clash.a && harm.b === clash.b){
+    let alt = null;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++){
+      if (i === harm.a && j === harm.b) continue;
+      const r = pairRelation(list[i].meta, list[j].meta);
+      if (r.clash > 0 && (!alt || r.clash > alt.score)) alt = {a:i, b:j, score:r.clash, short:r.clashText};
+    }
+    if (alt) clash = alt;
+  }
+  if (n >= 2){
+    if (!harm){
+      const a = Math.floor(rng() * n);
+      let b = Math.floor(rng() * (n - 1)); if (b >= a) b++;
+      harm = {a, b, score:0, short:'겉으론 안 맞는 것 같은데 은근히 통하는 사이', fallback:true};
+    }
+    if (!clash){
+      const a = Math.floor(rng() * n);
+      let b = Math.floor(rng() * (n - 1)); if (b >= a) b++;
+      clash = {a, b, score:0, short:'기질이 정반대라 부딪히는 사이', fallback:true};
+    }
+  }
+  return {harm, clash};
+}
+
+const LOST_SCORE = [3,1,2,4,1,2,5,2,3,4,1,4]; // 자 축 인 묘 진 사 오 미 신 유 술 해
+const KIND_W = {
+  night2am:  {nightowl:5, hyper:4, joker:3, procrast:2, storyteller:2, challenger:1, initiator:1, supporter:1},
+  organizer: {organizer:5, accountant:4, initiator:3, mediator:2, supporter:1},
+  late:      {ghost:5, nightowl:4, procrast:4, observer:2, storyteller:1},
+  mood:      {joker:5, hyper:4, supporter:3, storyteller:2, mediator:1}
+};
+
+function topBy(list, fn, rng){
+  let best = -1, bestIdx = 0, top = [];
+  for (let i = 0; i < list.length; i++){
+    const sc = fn(list[i]);
+    if (sc > best){ best = sc; top = [i]; }
+    else if (sc === best) top.push(i);
+  }
+  bestIdx = top[Math.floor(rng() * top.length)];
+  return bestIdx;
+}
+
+function computeAwards(list, pairs, rng){
+  const nm = i => list[i].dn;
+  const out = [];
+  let i;
+  i = topBy(list, m => LOST_SCORE[m.meta.branch], rng);
+  out.push({icon:'🧭', key:'lost', text:`여행 가면 제일 먼저 길 잃을 사람 1위 — ${nm(i)}`});
+  i = topBy(list, m => KIND_W.organizer[m.meta.kind] || 0, rng);
+  out.push({icon:'🧾', key:'organizer', text:`이 방의 총무(사실상 다 하는 사람) — ${nm(i)}`});
+  if (pairs.clash)
+    out.push({icon:'💸', key:'money', text:`돈 빌려주면 안 되는 조합 — ${josa(nm(pairs.clash.a), '가')} ${nm(pairs.clash.b)}한테 빌려주면 "다음 주에 갚을게"를 3년째 듣습니다`});
+  if (pairs.harm)
+    out.push({icon:'💞', key:'chem', text:`여행 가면 케미 터지는 조합 — ${nm(pairs.harm.a)} + ${nm(pairs.harm.b)}`});
+  i = topBy(list, m => KIND_W.night2am[m.meta.kind] || 0, rng);
+  out.push({icon:'🌙', key:'night', text:`새벽 2시에 갑자기 카톡 보낼 사람 — ${nm(i)}`});
+  i = topBy(list, m => KIND_W.mood[m.meta.kind] || 0, rng);
+  out.push({icon:'🎉', key:'mood', text:`이 사람 없으면 방이 3일 만에 조용해짐 — ${nm(i)}`});
+  i = topBy(list, m => KIND_W.late[m.meta.kind] || 0, rng);
+  out.push({icon:'⏰', key:'late', text:`약속에 30분 늦게 와도 화가 안 나는 사람 — ${nm(i)}`});
+  return out;
+}
+
+function dominantEl(list){
+  const c = {};
+  list.forEach(m => { c[m.meta.el] = (c[m.meta.el] || 0) + 1; });
+  return Object.entries(c).sort((a, b) => b[1] - a[1])[0][0];
+}
+function roomTitle(list){
+  if (!list.length) return '우리 단톡방';
+  const suf = EL_SUFFIX[dominantEl(list)];
+  const nm = list.map(m => m.dn);
+  if (nm.length === 1) return `${nm[0]}의 ${suf}`;
+  if (nm.length === 2) return `${nm[0]}·${nm[1]}의 ${suf}`;
+  return `${nm[0]}·${nm[1]} 외 ${nm.length - 2}명의 ${suf}`;
+}
+
+/* ============================================================
+   4. 단톡방 대화 시나리오 (6종 × 20줄)
+   ============================================================ */
+const SCENARIOS = [
+  {
+    id:'trip', name:'주말 여행', icon:'🚞',
+    beats:[
+      {k:['initiator','organizer','hyper','challenger'], L:['다들 이번 주말 뭐 해? 날씨 미쳤다던데','이번 주말에 우리 어디 좀 다녀오자']},
+      {k:['supporter','joker','hyper','foodie'], L:['오 좋아 좋아!! 나 토요일 비어 있음','가자 가자 ㅋㅋ 어디 가는데?']},
+      {k:['initiator','hyper','challenger'], L:['강릉 어때? 기차 타고 2시간이면 감','양평이나 가평도 좋지 않냐']},
+      {k:['foodie'], L:['강릉 가면 초당순두부는 먹어야지 ㅋㅋ','가서 뭐 먹을지부터 정하자']},
+      {k:['organizer','accountant'], L:['그럼 내가 기차부터 찾아볼게. {@other|는} 숙소 좀 봐줘','예산은 1인당 15만원 선으로 잡자']},
+      {k:['observer','mediator','supporter'], L:['ㅇㅇ 난 어디든 좋아','나는 아무거나 괜찮아 ㅋㅋ']},
+      {k:['doubt','procrast','analyst'], L:['강릉 주말에 사람 엄청 많다던데… 괜찮을까?','기차표 벌써 다 팔린 거 아님?']},
+      {k:['accountant','organizer'], L:['숙소 2인실 12만원이네. 1박이면 나눠서 3만원꼴','지금 예약 안 하면 저녁엔 20만원 넘어감 ㄷㄷ']},
+      {k:['ghost'], L:['ㅇㅇ 지금 봤다 ㅋㅋ 나도 갈래 어디 가는데?','(한 시간 뒤) 미안 폰 못 봄 ㅋㅋ 나도 끼워줘']},
+      {k:['hyper','challenger'], L:['일단 예약부터 질러놓자! 취소는 그때 생각하자고','지금 안 잡으면 주말에 다 나감!!']},
+      {who:'clashA', L:['야 {@clashB} 이거 진짜 괜찮은 거 맞냐?','{@clashB|는} 어떻게 생각해? 나는 강릉 쪽']},
+      {who:'clashB', L:['그건 아닌 것 같은데… 난 다른 데가 낫지','돈 아깝다 진짜 ㅋㅋ 가까운 데 가자']},
+      {k:['mediator','supporter','joker'], L:['ㅋㅋㅋ 누가 싸운 거 아니지? 다 좋아 다 좋아','둘 티키타카 장난 아니다 ㅋㅋ']},
+      {k:['joker','supporter'], L:['야 {@other} 또 잠수 탔네 ㅋㅋㅋ','{@ghost} 어디 갔어 ㅋㅋㅋ']},
+      {k:['analyst','accountant'], L:['정리하면 기차 4만원 + 숙소 6만원 = 1인당 10만원선','예약은 오늘 자정 전에 끝내는 게 맞음']},
+      {k:['nightowl','observer','mediator'], L:['이런 여행은 밤에 바다 보러 가야 제맛인데','나는 은근히 밤바다 기대 중 ㅎㅎ']},
+      {k:['doubt','procrast','observer'], L:['아 근데 숙소 어디로 할지는 좀 더 보고…','토요일 비 온다던데 괜찮겠어?']},
+      {k:['organizer','initiator'], L:['그럼 강릉으로 확정! 내가 기차표 결제할게','좋았어, 강릉 확정. 다들 토요일 아침 9시까지 역']},
+      {k:['supporter','joker','foodie'], L:['ㅋㅋㅋ 총무는 역시 {@organizer} ㅋㅋ','콜!! 난 카메라 챙길게']},
+      {k:['joker','supporter','mediator','hyper'], L:['여행 계획 끝! 안 오는 사람 바보 ㅋㅋ','정리 완벽하다 ㅋㅋ 이 방 최고']}
+    ]
+  },
+  {
+    id:'dinner', name:'금요일 저녁 메뉴', icon:'🍽️',
+    beats:[
+      {k:['initiator','organizer','hyper'], L:['금요일 저녁 다들 시간 돼? 오랜만에 한잔하자','금요일에 뭐 먹을지 지금 정해야 함 ㅋㅋ']},
+      {k:['supporter','joker','hyper'], L:['오 좋아!! 난 금요일 완전 오키','7시 맞지? 나는 된다']},
+      {k:['foodie'], L:['무조건 고기 가야 됨','난 마라탕 땡긴다 진짜']},
+      {k:['hyper','challenger'], L:['고기 콜!! 지금 예약 걸자','둘 다 가능 ㅋㅋ 난 매운 거 환영']},
+      {k:['organizer','accountant'], L:['7시는 자리 없을 수 있으니 6시 반으로 잡자','다섯 명이면 이인석+삼인석 예약해야 됨']},
+      {k:['observer','mediator'], L:['ㅇㅇ 난 아무거나 잘 먹어','나 매운 것만 빼주면 다 좋아']},
+      {k:['doubt','procrast'], L:['마라탕은 웨이팅 길다던데… 괜찮을까?','금요일 저녁이면 어디든 사람 많겠지?']},
+      {k:['analyst'], L:['지난주에 성수 갔을 때 7시에 30분 기다렸음','예약 가능한 곳부터 확인하는 게 빠름']},
+      {k:['ghost'], L:['ㅇㅇ 지금 봤다 ㅋㅋ 뭐 먹는데?','(30분 뒤) 나도 금요일 가능!!']},
+      {k:['challenger','hyper'], L:['예약 안 되면 그냥 돌아다니다 들어가는 거지 뭐','사람 많은 데 가야 분위기 산다 ㅋㅋ']},
+      {who:'clashA', L:['그래서 {@clashB|는} 뭐 먹고 싶은데?','{@clashB|는} 고기 좋아? 난 고기 콜']},
+      {who:'clashB', L:['고기는 지난주에 먹었잖아 ㅋㅋ 초밥 가자','난 매운 거 싫다고 했잖아 ㅋㅋ 다른 거 먹자']},
+      {k:['mediator','joker','supporter'], L:['ㅋㅋㅋ 둘 취향이 완전 정반대네','싸우지 말고 회 먹자, 회 ㅋㅋ']},
+      {k:['joker','supporter'], L:['{@ghost} 또 뒤늦게 등장 ㅋㅋㅋ','야 {@clashA|와} {@clashB|는} 왜 맨날 티격태격이냐 ㅋㅋ']},
+      {k:['accountant'], L:['1인당 3만원 정도 잡으면 되겠다. 더치페이 ㅇㅋ?','술값은 따로 계산하자 ㅋㅋ']},
+      {k:['foodie'], L:['디저트는 따로 사는 거지? 난 그거 기대 중','2차는 카페 말고 디저트 맛집으로 가자']},
+      {k:['nightowl','observer'], L:['밤에 2차로 카페 갈 곳 알아둠. 분위기 좋음','난 2차는 커피 말고 달달한 거']},
+      {k:['organizer','initiator'], L:['그럼 금요일 6시 반, 성수 초밥집으로 예약할게','결정! 내가 예약 링크 공유할게']},
+      {k:['supporter','joker'], L:['총무는 역시 {@organizer} ㅋㅋ 수고비는 맛있는 걸로','콜!! 6시 반 맞춤']},
+      {k:['mediator','supporter','hyper'], L:['이 방엔 {@organizer|가} 있어서 걱정 없다 진짜','금요일 어서 오고 싶다 ㅋㅋ']}
+    ]
+  },
+  {
+    id:'gift', name:'생일 선물 고르기', icon:'🎁',
+    beats:[
+      {k:['initiator','organizer','hyper'], L:['다음 주 {@hero} 생일인데 다들 알고 있지?','야 {@hero} 생일 선물 뭐 살지 정하자']},
+      {k:['supporter','joker'], L:['아 맞다!! 나 뭐 사줄지 고민 중이었음','케이크는 내가 사갈게 ㅋㅋ']},
+      {k:['joker','hyper'], L:['선물은 마음이지 ㅋㅋ 근데 마음만 주면 섭섭하니까 뭐라도 사자','선물 고르는 거 나한테 맡겨 ㅋㅋ']},
+      {k:['foodie'], L:['선물보다 생일 날 맛집 예약이 먼저 아님? ㅋㅋ','생일날 먹을 케이크는 내가 고를게']},
+      {k:['accountant'], L:['5명이서 2만원씩 모으면 10만원','예산 10만원 선으로 맞추자']},
+      {k:['organizer'], L:['그럼 내가 링크 하나 만들어서 다 같이 고르자','내가 공동구매 링크 만들어 올게']},
+      {k:['doubt','procrast'], L:['10만원으로 무선이어폰은 좀 애매하지 않나?','보내는 사람 이름은 누구로 할 거야?']},
+      {k:['analyst'], L:['검색해보니 배송이 2~3일 걸림. 오늘 주문해야 생일 전에 옴','가격 비교해보니까 여기가 제일 싸다']},
+      {k:['ghost'], L:['(한 시간 뒤) ㅇㅇ 뭐 사는데? 나도 보탤게 ㅋㅋ','(두 시간 뒤) 미안 늦었어 ㅋㅋ 나도 낼게']},
+      {k:['hyper','challenger'], L:['그냥 다 같이 모여서 파티하자!! 선물은 모아서 하나 크게 사주자','생일 파티는 크게 하자 ㅋㅋ']},
+      {who:'clashA', L:['{@clashB|는} 뭐가 좋다고 생각해? 무선이어폰? 향수?','{@clashB|는} 선물 뭐로 하는 게 좋을까?']},
+      {who:'clashB', L:['무선이어폰은 이미 있어. 실용적인 걸로 바꾸자','난 향수가 무난할 것 같은데']},
+      {k:['mediator','supporter'], L:['둘 다 일리 있다 ㅋㅋ 예쁜 거면 다 좋아','ㅋㅋㅋ 고르는 거로 싸우는 것도 웃기다']},
+      {k:['joker','supporter'], L:['그럼 {@clashA|와} {@clashB|가} 같이 골라서 센스 보여주기 ㅋㅋ','둘이 쇼핑 가서 고르고 오면 딱 좋겠다 ㅋㅋ']},
+      {k:['observer','accountant'], L:['난 고르는 건 잘 못하니까 결제만 할게 ㅋㅋ','송금은 내가 제일 빨라']},
+      {k:['supporter','nightowl'], L:['손편지도 같이 쓰자!! 다 같이 한 줄씩','카드도 같이 쓰자 ㅋㅋ 다들 한 줄씩']},
+      {k:['nightowl','observer'], L:['생일 당일에 다 같이 사진 찍자 ㅎㅎ','당일날 깜짝 준비하는 거 찬성']},
+      {k:['organizer','initiator'], L:['정리! 예산 10만원, 향수+케이크, 내가 주문 링크 공유할게','좋아 그럼 향수+케이크로 확정하고 내가 주문할게']},
+      {k:['foodie'], L:['파티 장소는 내가 알던 데로 예약해도 돼?','케이크는 내가 맛있는 집으로 고를게 ㅋㅋ']},
+      {k:['supporter','joker','hyper'], L:['{@hero|야} 축하해 미리 ㅋㅋㅋㅋ','당일날 깜짝 이벤트 준비 중 ㅋㅋ 조용히 해']}
+    ]
+  },
+  {
+    id:'burn', name:'밤 12시 급발진 번개', icon:'⚡',
+    beats:[
+      {k:['initiator','hyper','challenger'], L:['안 자는 사람? 지금 당장 나갈 사람?','야 나 지금 갑자기 생각났는데 다들 뭐 해']},
+      {k:['hyper','challenger'], L:['나 지금 나갈 수 있음 ㅋㅋㅋ','오늘 안 나가면 손해다 진짜']},
+      {k:['supporter','joker'], L:['나도!! 이런 거 좋아 ㅋㅋ','잠옷인데 갈아입고 10분만 줘']},
+      {k:['doubt','procrast'], L:['지금 열두 시 넘었어… 진짜로?','내일 출근인데 괜찮겠어?']},
+      {k:['challenger','hyper'], L:['출근은 내일의 나한테 맡기자 ㅋㅋ','이런 게 추억이지 뭐']},
+      {k:['organizer','initiator'], L:['그럼 어디로? 홍대가 제일 가까움','일단 목적지부터 정하자']},
+      {k:['observer','supporter'], L:['ㅇㅇ 나 불려나온 거면 무조건 감 ㅋㅋ','난 어디든 불러만 주면 감']},
+      {k:['analyst'], L:['막차가 12시 40분임. 그거 타셔야 됨','택시비 왕복 3만원 정도 나옴']},
+      {k:['ghost'], L:['(30분 뒤) ㅇㅇ 나도 갈게 지금 나섬!','(20분 뒤) 어디 집합이야? 나 지금 나옴']},
+      {k:['hyper','challenger'], L:['일단 코인노래방 잡고? 야구 직관은 다음에','목적지는 홍대 코인노래방 어때?']},
+      {who:'clashA', L:['{@clashB|는} 오면 안 될 것 같은데? ㅋㅋ 잠 많은 거 아냐?','{@clashB|는} 진짜 나올 거야? 반신반의함 ㅋㅋ']},
+      {who:'clashB', L:['누가 잠 많다고 했어. 나 지금 부르는 거면 바로 나감','아니 난 코인노래방보다 다른 게 하고 싶은데']},
+      {k:['joker','supporter'], L:['ㅋㅋㅋㅋ 이 시각에 이 대화 실환가','이 방은 이 시간에 제일 활발하네 ㅋㅋ']},
+      {k:['mediator'], L:['자자 둘 다 오면 되잖아 ㅋㅋ 다 같이 가','둘 다 나오면 되잖아 ㅋㅋ']},
+      {k:['foodie'], L:['가서 떡볶이 먹자 출출한데','가면 포차부터 가야지 ㅋㅋ']},
+      {k:['nightowl'], L:['이 시간에 나가면 길에 우리밖에 없어 ㅋㅋ 분위기 좋다','밤 공기가 좋아서 지금 나가면 기분 최고임']},
+      {k:['accountant'], L:['택시비는 각자 내자 ㅋㅋ 내일 괴로워질 거 생각 안 하는 게 더 무서움','택시비 각자 내는 걸로. 나는 내일 후회할 예정']},
+      {k:['initiator','organizer'], L:['결론: 10분 뒤 홍대역 앞 집합. 안 오면 스크린샷 공유함 ㅋㅋ','좋아, 10분 뒤 홍대역 앞! 늦으면 단톡방에 박제함']},
+      {k:['supporter','joker'], L:['ㅋㅋㅋㅋ 10분 뒤 출발한다','출발 ㅋㅋㅋ']},
+      {k:['hyper','challenger','joker'], L:['이 방 진짜 미쳤다 ㅋㅋㅋ','오늘 밤 최고의 결정이다']}
+    ]
+  },
+  {
+    id:'mt', name:'모임 MT 잡기', icon:'🏕️',
+    beats:[
+      {k:['initiator','organizer'], L:['이번 달에 모임 MT 한 번 크게 가자','이번 달에 우리 단체로 MT 가자']},
+      {k:['organizer'], L:['장소는 가평이랑 양평 중에 고르면 됨','장소는 가평/양평 두 군데로 좁혀봤어']},
+      {k:['hyper','challenger'], L:['가자!! 나 작년에 못 갔으니까 이번엔 무조건','좋아 무조건 가야지 ㅋㅋ']},
+      {k:['supporter','joker'], L:['오오 좋다 ㅋㅋ 몇 명 오는데?','좋아요!! 몇 명 오는데?']},
+      {k:['accountant'], L:['회비는 1인당 5만원 정도면 충분할 듯','회비 5만원이면 숙소+고기까지 가능함']},
+      {k:['doubt','procrast'], L:['날짜부터 정해야지. 언제가 좋을까?','날짜는 언제로 할 거야?']},
+      {k:['analyst'], L:['가장 좋은 건 다음 달 첫째 주 주말임. 그때 날씨 제일 좋음','날짜는 다음 달 첫째 주가 제일 여유로움']},
+      {k:['foodie'], L:['고기랑 술 얘기 나오면 나 없으면 안 됨 ㅋㅋ','장보기 리스트는 내가 짜도 되지? ㅋㅋ']},
+      {k:['ghost'], L:['(두 시간 뒤) ㅇㅇ 나도 감!!','(세 시간 뒤) 나도 끼워줘 ㅋㅋ']},
+      {k:['challenger','hyper'], L:['그냥 1박 2일로 잡자. 하루는 아깝잖아','1박 2일 콜!']},
+      {who:'clashA', L:['{@clashB|는} 1박 하는 거 어때?','{@clashB|는} 그 날짜 가능해?']},
+      {who:'clashB', L:['전날 회식 있으면 못 감 ㅋㅋ 무조건 참석은 무리지','그 주는 좀 빡세. 다른 날은 안 되나?']},
+      {k:['mediator'], L:['그럼 참석 가능한 날짜 먼저 투표하자','날짜 투표 먼저 돌리자']},
+      {k:['joker','supporter'], L:['투표 링크 만들면 {@ghost|는} 꼭 사흘 뒤에 답함 ㅋㅋ','투표 올리면 {@ghost|가} 제일 늦게 할 듯 ㅋㅋ']},
+      {k:['organizer'], L:['내가 공지 올릴게. 장소 가평, 1박 2일, 회비 5만원','공지 정리해서 올릴게. 가평, 1박 2일, 5만원']},
+      {k:['foodie'], L:['장볼 목록은 내가 짤게 ㅋㅋ 고기는 필수임','장보기 목록 내가 짤게 ㅋㅋ 고기 필수']},
+      {k:['doubt','observer'], L:['비 오면 프로그램은 어디서 할 거야?','우천 시 계획도 있으면 좋겠다']},
+      {k:['accountant'], L:['예약금은 캡처해서 단톡방에 올리자. 정산 깔끔하게','예약금은 캡처해서 공유해 줘. 정산 깔끔하게']},
+      {k:['supporter','joker'], L:['기대된다 진짜 ㅋㅋㅋ','벌써 기대된다 ㅋㅋ']},
+      {k:['initiator','organizer'], L:['그럼 확정! 다들 돈 보내고 공지 확인해','확정! 다들 회비 보내고 공지 확인해']}
+    ]
+  },
+  {
+    id:'news', name:'깜짝 결혼 소식', icon:'💌',
+    beats:[
+      {who:'hero', L:['다들 자고 있나… 나 하루 종일 고민했는데 말할 게 있어','잠깐 다들 들어줄 수 있어? 중요한 얘기가 있어']},
+      {k:['supporter','joker','hyper'], L:['뭐야 왜 이래 무섭게 ㅋㅋ','고백인가요? ㅋㅋㅋ']},
+      {who:'hero', L:['나 다음 달에 결혼해','나 다음 달에 결혼하게 됐어…']},
+      {k:['hyper','challenger'], L:['뭐????? 진짜?????','미쳤다!!! 진짜야??']},
+      {k:['joker','supporter'], L:['ㅋㅋㅋㅋㅋㅋㅋㅋ 축하해ㅠㅠ','미쳤다 진짜 축하해!!']},
+      {k:['analyst'], L:['ㅋㅋㅋ 전혀 예상 못 했는데… 날짜는 언제야?','전혀 예상 못 했어. 날짜는 언제야?']},
+      {k:['doubt','procrast'], L:['다음 달이면 준비 얼마나 남았어? 시간 괜찮나?','다음 달이면 시간이 좀 빠듯한데 괜찮겠어?']},
+      {k:['organizer'], L:['우리가 뭐 도와줄 거 없어? 준비할 거 있으면 말해','우리가 도와줄 게 있으면 말해 ㅋㅋ']},
+      {k:['ghost'], L:['(한 시간 뒤) ㅇㅇ 이거 진짜야?? 축하해!!','(두 시간 뒤) 미안 늦었어 ㅠㅠ 진짜 축하해!!']},
+      {k:['challenger','hyper'], L:['니가 먼저 프러포즈한 거야?','프러포즈는 어떻게 했어?']},
+      {who:'clashA', L:['{@clashB|는} 이 소식 왜 나한테 안 알려준 거야 ㅋㅋ','{@clashB|는} 알고 있었어? 나만 몰랐네 ㅋㅋ']},
+      {who:'clashB', L:['나도 지금 알았어 ㅋㅋ 나만 빼고 다 아는 거 아냐?','나도 방금 알았어 ㅋㅋ']},
+      {k:['mediator','supporter'], L:['ㅋㅋㅋ 다들 놀란 건 같다. 일단 축하부터!','ㅋㅋㅋ 일단 축하부터 하자!']},
+      {k:['foodie'], L:['축하 파티는 내가 아는 집에서 하자 ㅋㅋ','축하 파티 메뉴는 내가 책임진다 ㅋㅋ']},
+      {k:['accountant'], L:['축의금은 얼마 정도 하지… 다들 같은 금액으로 맞추자','축의금 다들 같은 금액으로 맞추자']},
+      {k:['supporter','joker'], L:['다들 몰려가서 선물은 모아서 하나 크게 사주자','선물은 모아서 하나 크게 사주자 ㅋㅋ']},
+      {k:['nightowl','observer'], L:['이런 소식은 밤에 들어야 제맛인데 ㅋㅋ 진심으로 축하해','와 진짜 축하해 ㅎㅎ']},
+      {k:['organizer','initiator'], L:['정리: 다음 주에 모여서 다 같이 선물 준비하자','그럼 다음 주에 모여서 선물 준비하자']},
+      {k:['joker','hyper'], L:['이 방 오늘 뉴스 수준 실환가 ㅋㅋ','오늘 단톡방 레전드다 ㅋㅋ']},
+      {who:'hero', L:['다들 고마워ㅜㅜ 진짜 축하 받으니 실감 난다','고마워 다들ㅜㅜ 진짜 고맙다']}
+    ]
+  }
+];
+
+/* ============================================================
+   5. 시드 랜덤 · 대화 생성
+   ============================================================ */
+function hashStr(s){
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function buildSim(list, pairs, rng){
+  const n = list.length;
+  const hero = Math.floor(rng() * n);
+  const scenario = SCENARIOS[Math.floor(rng() * SCENARIOS.length)];
+  const counts = list.map(() => 0);
+  const kindIdx = {};
+  list.forEach((m, i) => { if (!(m.meta.kind in kindIdx)) kindIdx[m.meta.kind] = i; });
+  const nm = i => list[i].dn;
+  const otherOf = (exclude, r) => {
+    if (n < 2) return exclude;
+    let k = Math.floor(r() * (n - 1));
+    if (k >= exclude) k++;
+    return k;
+  };
+  let last = -1;
+  const lines = [];
+  scenario.beats.forEach(beat => {
+    let sp;
+    if (beat.who === 'hero') sp = hero;
+    else if (beat.who === 'clashA') sp = pairs.clash ? pairs.clash.a : hero;
+    else if (beat.who === 'clashB') sp = pairs.clash ? pairs.clash.b : Math.floor(rng() * n);
+    else {
+      const k = beat.k || [];
+      let cands = [];
+      for (let i = 0; i < n; i++) if (i !== last && k.includes(list[i].meta.kind)) cands.push(i);
+      if (!cands.length) for (let i = 0; i < n; i++) if (k.includes(list[i].meta.kind)) cands.push(i);
+      if (!cands.length) for (let i = 0; i < n; i++) if (i !== last) cands.push(i);
+      if (!cands.length) cands = [0];
+      const w = cands.map(i => 1 / (counts[i] + 1));
+      const tot = w.reduce((a, b) => a + b, 0);
+      let r = rng() * tot, pick = cands[0];
+      for (let j = 0; j < cands.length; j++){ r -= w[j]; if (r <= 0){ pick = cands[j]; break; } pick = cands[j]; }
+      sp = pick;
+    }
+    if (sp === last && n > 1) sp = otherOf(sp, rng);
+    const pool = beat.L;
+    const raw = pool[Math.floor(rng() * pool.length)];
+    const text = raw.replace(/\{@([a-zA-Z]+)(?:\|([가-힣]))?\}/g, (_, key, p) => {
+      let name;
+      if (key === 'hero') name = nm(hero);
+      else if (key === 'clashA') name = nm(pairs.clash ? pairs.clash.a : hero);
+      else if (key === 'clashB') name = nm(pairs.clash ? pairs.clash.b : otherOf(sp, rng));
+      else if (key === 'other') name = nm(otherOf(sp, rng));
+      else if (Object.prototype.hasOwnProperty.call(kindIdx, key)){
+        let idx = kindIdx[key];
+        if (idx === sp) idx = otherOf(sp, rng);
+        name = nm(idx);
+      } else name = nm(otherOf(sp, rng));
+      return p ? josa(name, p) : name;
+    });
+    counts[sp]++; last = sp;
+    lines.push({sp, text});
+  });
+  return {scenario, lines, hero};
+}
+
+/* ============================================================
+   6. 풀버전 분석 — 사주쌤 한마디 · 오래 가는 법
+   ============================================================ */
+function buildVerdict(list, sim){
+  const out = [];
+  const c = {};
+  list.forEach(m => { c[m.meta.el] = (c[m.meta.el] || 0) + 1; });
+  const top = Object.entries(c).sort((a, b) => b[1] - a[1])[0];
+  if (top[1] === 1 && list.length > 1){
+    out.push(`${list.length}명이 각자 다른 오행 — ${Object.keys(c).map(e => EL_KO[e]).join('·')} 기운이 골고루 섞여 서로 부족한 걸 채워주는 방이에요.`);
+  } else {
+    out.push(`${list.length}명 중 ${top[1]}명이 ${EL_KO[top[0]]}(${top[0]}) 기운 — ${EL_VIBE[top[0]]}.`);
+  }
+  if (sim.pairs.harm){
+    out.push(`${josa(list[sim.pairs.harm.a].dn, '와')} ${josa(list[sim.pairs.harm.b].dn, '는')} ${sim.pairs.harm.short} — 방의 온도를 올려주는 조합이에요.`);
+  }
+  if (sim.pairs.clash){
+    out.push(`반대로 ${josa(list[sim.pairs.clash.a].dn, '와')} ${josa(list[sim.pairs.clash.b].dn, '는')} ${sim.pairs.clash.short} — 티격태격해도 이 방이 조용해지지 않는 이유예요.`);
+  }
+  const lead = list.find(m => m.meta.kind === 'organizer' || m.meta.kind === 'initiator') || list[0];
+  out.push(`결국 이 방을 굴리는 사람은 ${lead.dn}(${lead.meta.role}) — ${lead.meta.kind === 'organizer' ? '정리와 마무리는 이 사람에게 맡기면 돼요.' : '결정이 필요할 때 이 사람이 나서면 방이 움직여요.'}`);
+  return out;
+}
+
+const TIP_ORDER = ['organizer','hyper','ghost','analyst','joker','accountant','mediator','foodie','nightowl','challenger','doubt','procrast','observer','supporter','storyteller','initiator'];
+const TIP_TEXT = {
+  initiator:  m => `${josa(m.dn, '가')} "일단 가자" 하면 30분만 고민하고 따라가 보세요. 대부분 재밌습니다.`,
+  organizer:  m => `${josa(m.dn, '가')} 계획을 세우면 미루지 말고 바로 답해 주세요. 이 방의 속도는 ${josa(m.dn, '가')} 만듭니다.`,
+  hyper:      m => `${m.dn}의 급발진은 그날 결정하지 말고 하루 자고 결정하세요. 그래도 절반은 옳습니다.`,
+  challenger: m => `${josa(m.dn, '와')} 의견이 다르면 이유를 한 줄만 말해 주세요. 논리로만 설득됩니다.`,
+  analyst:    m => `${m.dn}의 팩트체크에는 감정 대신 근거로 답해 주세요. 그게 제일 빠릅니다.`,
+  accountant: m => `돈 문제는 ${m.dn}에게 맡기세요. 정산이 깔끔하면 방이 오래 갑니다.`,
+  joker:      m => `${m.dn}의 드립에는 일단 웃어 주세요. 그게 이 방이 유지되는 연료입니다.`,
+  foodie:     m => `메뉴 결정은 ${m.dn}에게 우선권을 주세요. 밥이 맛있어야 대화도 즐겁습니다.`,
+  ghost:      m => `${m.dn}에게는 세 번째 톡까지 기다려 주세요. 마음이 없는 게 아니라 폰을 안 봅니다.`,
+  nightowl:   m => `${m.dn}의 새벽 톡은 "ㅋㅋ" 한 글자라도 답해 주세요. 그거면 충분합니다.`,
+  mediator:   m => `${josa(m.dn, '가')} 말을 꺼내기 전에 한 발 물러서 주세요. 싸움은 대부분 그 전에 끝납니다.`,
+  observer:   m => `${m.dn}에게도 가끔 먼저 물어보세요. "난 아무거나"가 제일 어려운 대답입니다.`,
+  supporter:  m => `${m.dn}의 리액션을 당연하게 여기지 마세요. 이 방의 온도는 ${josa(m.dn, '가')} 올립니다.`,
+  storyteller:m => `${m.dn}의 썰은 끝까지 들어 주세요. 마지막에 반전이 있습니다.`,
+  doubt:      m => `${m.dn}의 걱정을 잔소리로 듣지 마세요. 대부분 진짜 변수입니다.`,
+  procrast:   m => `${m.dn}에게는 마감을 하루 앞당겨 알려 주세요. 그래야 그날 밤에 합니다.`
+};
+const GENERIC_TIPS = [
+  '공지는 한 곳에만 정리해 두세요. 카톡이 길어지면 아무도 안 읽습니다.',
+  '결정은 3일 안에 하세요. 미루면 방이 조용해집니다.',
+  '농담이든 진담이든 마지막엔 "ㅋㅋ"를 붙이면 대부분 해결됩니다.'
+];
+function buildTips(list){
+  const out = [];
+  const used = new Set();
+  for (const kind of TIP_ORDER){
+    if (used.size >= 3) break;
+    const m = list.find(x => x.meta.kind === kind && !used.has(x.id));
+    if (m){ used.add(m.id); out.push(TIP_TEXT[kind](m)); }
+  }
+  for (const g of GENERIC_TIPS){ if (out.length >= 3) break; out.push(g); }
+  return out.slice(0, 3);
+}
+
+function buildCardData(list){
+  const base = list.map(m => m.dn + '|' + m.birth + '|' + m.meta.idx).sort().join(',');
+  const rngPairs = mulberry32(hashStr('ilju-pairs-v2|' + base));
+  const pairs = bestPairs(list, rngPairs);
+  const awards = computeAwards(list, pairs, mulberry32(hashStr('ilju-awards-v2|' + base)));
+  const sim = buildSim(list, pairs, mulberry32(hashStr('ilju-sim-v2|' + base)));
+  sim.pairs = pairs;
+  return {title: roomTitle(list), awards, pairs, sim, preview: sim.lines.slice(0, 3), el: dominantEl(list)};
+}
+
+/* 코어를 외부 노출 (UI 스크립트 + 검증 스크립트용) */
+global.IljuCore = {
+  STEMS, BRANCHES, ILJU_EXTRA, EL_KO, EL_HANJA, EL_LABEL, EL_ORDER, EL_SUFFIX, EL_VIBE, SCENARIOS,
+  jdnFromYMD, iljuIndexFromYMD, iljuFromBirth, metaOf, pairRelation, bestPairs, computeAwards,
+  dominantEl, roomTitle, buildSim, buildVerdict, buildTips, buildCardData, hashStr, mulberry32, josa, hasBatchim
+};
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<script>
+/* ═══════════ 화면(UI) — DOM 렌더 · 이벤트 ═══════════ */
+(() => {
+'use strict';
+const {
+  STEMS, BRANCHES, ILJU_EXTRA, EL_KO, EL_HANJA, EL_LABEL, EL_ORDER, EL_SUFFIX, EL_VIBE, SCENARIOS,
+  jdnFromYMD, iljuIndexFromYMD, iljuFromBirth, metaOf, pairRelation, bestPairs, computeAwards,
+  dominantEl, roomTitle, buildSim, buildVerdict, buildTips, buildCardData, hashStr, mulberry32
+} = window.IljuCore;
+
+/* ============================================================
+   7. 상태 · 저장
+   ============================================================ */
+const LS_MEMBERS = 'ilju.members.v1';
+const LS_UNLOCK  = 'ilju.unlock.v1';
+const SAMPLE = [
+  {name:'정훈', birth:'1993-02-20'},
+  {name:'태오', birth:'1991-02-03'},
+  {name:'수빈', birth:'1995-05-09'},
+  {name:'유진', birth:'1995-11-23'}
+];
+const MAX_MEMBERS = 6;
+
+let members = [];
+let unlocked = false;
+let nextId = 1;
+let currentList = [];
+let cardData = null;
+const expanded = new Set();
+let invitedViaUrl = false;
+
+/* URL 방 이어쓰기: ?m= 뒤에 UTF-8 JSON([[이름, 생년월일], ...])을 Base64URL로 담는다 */
+function encodeRoom(list){
+  try {
+    const payload = JSON.stringify(list.map(m => [String(m.name || '').slice(0, 12), String(m.birth || '')]));
+    const bytes = new TextEncoder().encode(payload);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  } catch(e){ return ''; }
+}
+function decodeRoom(str){
+  if (!str) return null;
+  const normalize = arr => {
+    if (!Array.isArray(arr)) return null;
+    const out = [];
+    arr.slice(0, MAX_MEMBERS).forEach(p => {
+      if (Array.isArray(p)) out.push({name: String(p[0] || '').slice(0, 12), birth: String(p[1] || '')});
+      else if (p && typeof p === 'object') out.push({name: String(p.name || '').slice(0, 12), birth: String(p.birth || '')});
+    });
+    return out.length ? out : null;
+  };
+  const raw = String(str).trim();
+  // 1) Base64URL (기본) — URLSearchParams가 바꿔버린 공백도 '+'로 복원
+  try {
+    let s = raw.replace(/ /g, '+').replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    const bin = atob(s);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const out = normalize(JSON.parse(new TextDecoder().decode(bytes)));
+    if (out) return out;
+  } catch(e){}
+  // 2) URI 인코딩된 JSON 문자열 그대로도 허용 (예: ?m=[["정훈","1993-02-20"]])
+  try { const out = normalize(JSON.parse(raw)); if (out) return out; } catch(e){}
+  return null;
+}
+function roomUrl(list){
+  let base = '';
+  try { base = location.href.split('#')[0].split('?')[0]; } catch(e){}
+  if (!base) base = 'https://eidkim9217-hash.github.io/ilju-chat/';
+  return base + '?m=' + encodeRoom(list);
+}
+function syncUrl(){
+  try {
+    if (typeof history === 'undefined' || !history.replaceState) return;
+    history.replaceState(null, '', roomUrl(members.map(m => ({name: m.name, birth: m.birth}))));
+  } catch(e){}
+}
+
+function loadState(){
+  let stored = null;
+  try { stored = JSON.parse(localStorage.getItem(LS_MEMBERS) || 'null'); } catch(e){}
+  let fromUrl = null;
+  try { fromUrl = decodeRoom(new URLSearchParams(location.search).get('m')); } catch(e){ fromUrl = null; }
+  if (fromUrl && fromUrl.length){
+    members = fromUrl.map(m => ({
+      id: ++nextId,
+      name: String((m && m.name) || '').slice(0, 12),
+      birth: String((m && m.birth) || '')
+    }));
+    invitedViaUrl = true;
+    saveMembers();
+  } else if (Array.isArray(stored) && stored.length){
+    members = stored.slice(0, MAX_MEMBERS).map(m => ({
+      id: ++nextId,
+      name: String((m && m.name) || '').slice(0, 12),
+      birth: String((m && m.birth) || '')
+    }));
+  } else {
+    members = SAMPLE.map(m => ({id: ++nextId, name: m.name, birth: m.birth}));
+  }
+  try { unlocked = localStorage.getItem(LS_UNLOCK) === '1'; } catch(e){ unlocked = false; }
+}
+function saveMembers(){
+  try { localStorage.setItem(LS_MEMBERS, JSON.stringify(members.map(m => ({name: m.name, birth: m.birth})))); } catch(e){}
+  syncUrl();
+}
+function saveUnlock(){
+  try { localStorage.setItem(LS_UNLOCK, unlocked ? '1' : '0'); } catch(e){}
+}
+function activeMembers(){
+  const out = [];
+  members.forEach(m => {
+    const mt = metaOf(m);
+    if (mt) out.push({id: m.id, name: m.name, birth: m.birth, meta: mt});
+  });
+  out.forEach((m, i) => { m.dn = String(m.name || '').trim() || ('멤버' + (i + 1)); });
+  // 동명이인은 구분 번호를 붙임 (예: 서윤, 서윤 (2))
+  const nameCount = {}, seen = {};
+  out.forEach(m => { nameCount[m.dn] = (nameCount[m.dn] || 0) + 1; });
+  out.forEach(m => {
+    if (nameCount[m.dn] > 1){
+      seen[m.dn] = (seen[m.dn] || 0) + 1;
+      if (seen[m.dn] > 1) m.dn = m.dn + ' (' + seen[m.dn] + ')';
+    }
+  });
+  return out;
+}
+
+/* ============================================================
+   8. DOM 유틸
+   ============================================================ */
+const $ = id => document.getElementById(id);
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ============================================================
+   9. 렌더 — 멤버 폼
+   ============================================================ */
+function renderMemberRows(){
+  const box = $('memberList');
+  box.innerHTML = '';
+  members.forEach(m => {
+    const row = document.createElement('div');
+    row.className = 'mrow';
+    row.dataset.id = String(m.id);
+    row.innerHTML =
+      '<div class="m-av" aria-hidden="true">?</div>' +
+      '<div class="mgrid">' +
+        '<label class="field"><span>이름</span><input class="in-name" type="text" maxlength="12" placeholder="이름" autocomplete="off" value="' + esc(m.name) + '"></label>' +
+        '<label class="field"><span>생년월일 (양력)</span><input class="in-birth" type="date" min="1900-01-01" max="2100-12-31" value="' + esc(m.birth) + '"></label>' +
+        '<div class="mchip" aria-live="polite"></div>' +
+      '</div>' +
+      '<button class="mdel" type="button" aria-label="멤버 삭제"' + (members.length <= 1 ? ' disabled' : '') + '>✕</button>';
+    const nameIn = row.querySelector('.in-name');
+    const birthIn = row.querySelector('.in-birth');
+    nameIn.addEventListener('input', e => { m.name = e.target.value; saveMembers(); scheduleRefresh(); });
+    birthIn.addEventListener('input', e => { m.birth = e.target.value; saveMembers(); scheduleRefresh(); });
+    birthIn.addEventListener('change', e => { m.birth = e.target.value; saveMembers(); scheduleRefresh(); });
+    row.querySelector('.mdel').addEventListener('click', () => removeMember(m.id));
+    box.appendChild(row);
+  });
+  $('addMember').disabled = members.length >= MAX_MEMBERS;
+  $('addMember').textContent = members.length >= MAX_MEMBERS ? '멤버 가득 참 (최대 6명)' : '＋ 멤버 추가';
+}
+
+function updateChips(){
+  document.querySelectorAll('.mrow').forEach(row => {
+    const id = +row.dataset.id;
+    const m = members.find(x => x.id === id);
+    if (!m) return;
+    const mt = metaOf(m);
+    const av = row.querySelector('.m-av');
+    const chip = row.querySelector('.mchip');
+    if (mt){
+      av.className = 'm-av el-' + mt.el;
+      av.textContent = mt.emoji;
+      chip.className = 'mchip el-' + mt.el;
+      chip.innerHTML = '<b>' + esc(mt.chars + '(' + mt.hanja + ')') + '</b> · ' + EL_LABEL[mt.el] + ' ' + EL_KO[mt.el] + ' · 「' + esc(mt.role) + '」';
+    } else {
+      av.className = 'm-av';
+      av.textContent = '?';
+      chip.className = 'mchip mchip-empty';
+      chip.textContent = m.birth ? '생년월일을 다시 확인해 주세요' : '생년월일을 입력하면 일주가 나와요';
+    }
+  });
+}
+
+let refreshTimer = null;
+function scheduleRefresh(){
+  clearTimeout(refreshTimer);
+  refreshTimer = setTimeout(refreshResults, 90);
+}
+
+function refreshResults(){
+  currentList = activeMembers();
+  updateChips();
+  renderIljuCards(currentList);
+  cardData = currentList.length >= 2 ? buildCardData(currentList) : null;
+  renderRoomCard(currentList, cardData);
+  renderSim(currentList, cardData);
+}
+
+/* ============================================================
+   10. 렌더 — 일주 카드
+   ============================================================ */
+function renderIljuCards(list){
+  const box = $('iljuCards');
+  if (!list.length){
+    box.innerHTML = '<div class="empty">생년월일을 입력하면 멤버별 일주 카드가 나타나요.</div>';
+    return;
+  }
+  box.innerHTML = list.map(m => {
+    const mt = m.meta;
+    const open = expanded.has(m.id);
+    const kw = mt.kw.map(k => '<span class="kw">' + esc(k) + '</span>').join('');
+    return '<div role="button" tabindex="0" class="icard el-' + mt.el + (open ? ' open' : '') + '" data-id="' + m.id + '" aria-expanded="' + open + '">' +
+      '<div class="icard-top"><span class="ibadge">' + EL_LABEL[mt.el] + ' ' + mt.el + '(' + EL_HANJA[mt.el] + ')</span><span class="ihanja">' + esc(mt.chars) + '(' + esc(mt.hanja) + ')</span></div>' +
+      '<div class="icard-emoji"><span>' + mt.emoji + '</span></div>' +
+      '<div class="icard-name">' + esc(m.dn) + '</div>' +
+      '<div class="icard-char">' + esc(mt.charName) + '</div>' +
+      '<div class="icard-role">「' + esc(mt.role) + '」</div>' +
+      '<div class="icard-more">' +
+        '<div class="kwrow">' + kw + '</div>' +
+        '<div class="blurb">' + esc(mt.blurb) + '</div>' +
+        '<div class="traits"><b>별명</b> ' + esc(mt.nick) + ' · <b>포지션</b> ' + esc(mt.role) + '<br><b>천간</b> ' + esc(mt.st.trait) + '<br><b>지지</b> ' + esc(mt.br.trait) + '</div>' +
+      '</div>' +
+      '<div class="icard-hint">' + (open ? '접기 ▴' : '탭해서 성격 키워드 보기 ▾') + '</div>' +
+    '</div>';
+  }).join('');
+  box.querySelectorAll('.icard').forEach(el => {
+    const toggle = () => {
+      const id = +el.dataset.id;
+      if (expanded.has(id)) expanded.delete(id); else expanded.add(id);
+      const isOpen = expanded.has(id);
+      el.classList.toggle('open', isOpen);
+      el.setAttribute('aria-expanded', String(isOpen));
+      el.querySelector('.icard-hint').textContent = isOpen ? '접기 ▴' : '탭해서 성격 키워드 보기 ▾';
+    };
+    el.addEventListener('click', toggle);
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' '){ if (e.preventDefault) e.preventDefault(); toggle(); }
+    });
+  });
+}
+
+/* ============================================================
+   11. 카드 데이터 · 렌더 — 역할극 카드
+   ============================================================ */
+function renderRoomCard(list, data){
+  const el = $('roomCard');
+  const actions = $('cardActions');
+  if (list.length < 2){
+    const canInvite = list.length >= 1;
+    actions.hidden = !canInvite;
+    actions.classList.toggle('single', canInvite);
+    $('saveCardBtn').hidden = true;
+    $('copyInviteBtn').hidden = !canInvite;
+    const ib = $('inviteBox'); if (ib) ib.hidden = true;
+    el.innerHTML = '<div class="empty-card"><div class="empty-ico">💬</div><p>멤버를 <b>2명 이상</b> 넣으면<br>우리 단톡방 역할극 카드가 완성돼요.' + (canInvite ? '<br><span style="font-size:12.5px">지금 <b>카톡방에 초대 링크 복사</b>로 친구를 불러와도 돼요!</span>' : '') + '</p></div>';
+    return;
+  }
+  actions.hidden = false;
+  actions.classList.remove('single');
+  $('saveCardBtn').hidden = false;
+  $('copyInviteBtn').hidden = false;
+  const rows = list.map(m => {
+    const mt = m.meta;
+    return '<div class="cc-member">' +
+      '<div class="cc-avatar el-' + mt.el + '" aria-hidden="true">' + mt.emoji + '</div>' +
+      '<div class="cc-mtxt">' +
+        '<div class="cc-name">' + esc(m.dn) + ' <span class="cc-ilju">' + esc(mt.chars) + '(' + esc(mt.hanja) + ') · ' + EL_LABEL[mt.el] + ' ' + EL_KO[mt.el] + '</span></div>' +
+        '<div class="cc-role">「' + esc(mt.role) + '」</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  const awards = data.awards.slice(0, 6).map(a =>
+    '<div class="cc-award"><span class="cc-aico">' + a.icon + '</span><span>' + esc(a.text) + '</span></div>'
+  ).join('');
+  const bubbles = data.preview.map(ln => {
+    const m = list[ln.sp];
+    return '<div class="cc-bubrow"><span class="cc-bubname">' + esc(m.dn) + '</span><div class="cc-bubble">' + esc(ln.text) + '</div></div>';
+  }).join('');
+  el.innerHTML = '<div class="chatcard">' +
+    '<div class="cc-top"><span class="cc-ic">◀</span>' +
+      '<div class="cc-ttl"><div class="cc-room">' + esc(data.title) + '</div><div class="cc-cnt">' + list.length + '명 · ' + data.sim.scenario.icon + ' ' + esc(data.sim.scenario.name) + '</div></div>' +
+      '<span class="cc-ic">☰</span></div>' +
+    '<div class="cc-body">' +
+      '<div class="cc-day">오늘 오후 8:12</div>' +
+      rows +
+      '<div class="cc-secttl">이 방의 웃긴 포인트</div>' +
+      '<div class="cc-awards">' + awards + '</div>' +
+      '<div class="cc-secttl">단톡방 미리보기</div>' +
+      '<div class="cc-bubbles">' + bubbles + '</div>' +
+    '</div>' +
+    '<div class="cc-foot">일주단톡방 · 재미로 보는 사주 역할극 · 정훈님의 AI 오피스</div>' +
+  '</div>';
+}
+
+/* ============================================================
+   12. 렌더 — 시뮬레이션 (잠금 / 체험 해제)
+   ============================================================ */
+function msgHTML(list, ln){
+  const m = list[ln.sp], mt = m.meta;
+  return '<div class="msg">' +
+    '<div class="cav el-' + mt.el + '" aria-hidden="true">' + mt.emoji + '</div>' +
+    '<div class="mbody">' +
+      '<div class="mname">' + esc(m.dn) + ' <span class="mtag el-' + mt.el + '">' + esc(mt.role) + '</span></div>' +
+      '<div class="bubble">' + esc(ln.text) + '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function extrasHTML(list, sim){
+  const verdict = buildVerdict(list, sim);
+  const tips = buildTips(list);
+  const rel = [];
+  if (sim.pairs.harm){
+    rel.push('<div class="rel rel-good"><div class="rel-h">💞 케미 1순위 · ' + esc(list[sim.pairs.harm.a].dn) + ' + ' + esc(list[sim.pairs.harm.b].dn) + '</div><p>' + esc(sim.pairs.harm.short) + '.</p></div>');
+  }
+  if (sim.pairs.clash){
+    rel.push('<div class="rel rel-clash"><div class="rel-h">⚡ 충돌 포인트 · ' + esc(list[sim.pairs.clash.a].dn) + ' vs ' + esc(list[sim.pairs.clash.b].dn) + '</div><p>' + esc(sim.pairs.clash.short) + '.</p></div>');
+  }
+  return '<div class="extra"><div class="extra-h">🔮 사주쌤 한마디</div>' +
+      verdict.map(s => '<p>' + esc(s) + '</p>').join('') +
+    '</div>' +
+    '<div class="extra"><div class="extra-h">💞 케미 &amp; 충돌 포인트</div>' + rel.join('') + '</div>' +
+    '<div class="extra"><div class="extra-h">🧭 이 방 오래 가는 법 3</div><ol class="tiplist">' +
+      tips.map(t => '<li>' + esc(t) + '</li>').join('') +
+    '</ol></div>' +
+    '<div class="extra"><div class="extra-h">🎬 다음 편 예고 <span class="soon">990원 풀버전에 포함</span></div>' +
+      '<p>같은 멤버로 <b>상황별 시뮬레이션 3종</b>(여행 계획 · 선물 고르기 · 회식 잡기)과 <b>팀 케미 리포트</b>까지 이어집니다.</p>' +
+    '</div>';
+}
+
+function renderSim(list, data){
+  const titleEl = $('simTitle');
+  const metaEl = $('simMeta');
+  const body = $('simBody');
+  if (list.length < 2 || !data){
+    titleEl.textContent = '우리 단톡방';
+    metaEl.textContent = '';
+    body.innerHTML = '<div class="sim-empty">멤버가 2명 이상이면 단톡방 대화 시뮬레이션이 시작돼요.</div>';
+    return;
+  }
+  const sim = data.sim;
+  const restCount = sim.lines.length - 3;
+  titleEl.textContent = data.title;
+  metaEl.textContent = sim.scenario.icon + ' ' + sim.scenario.name + ' · 오늘 오후 8:12';
+
+  if (!unlocked){
+    body.innerHTML =
+      '<div class="chat">' + sim.lines.slice(0, 3).map(ln => msgHTML(list, ln)).join('') + '</div>' +
+      '<div class="locked-wrap">' +
+        '<div class="locked-lines" aria-hidden="true"><div class="chat">' + sim.lines.slice(3).map(ln => msgHTML(list, ln)).join('') + '</div></div>' +
+        '<div class="lock-overlay">' +
+          '<div class="lock-card">' +
+            '<div class="lock-ico">🔒</div>' +
+            '<div class="lock-title">여기부터 <b>' + restCount + '줄 + 케미 분석</b>은<br>990원 풀버전이에요</div>' +
+            '<div class="lock-sub">누가 먼저 불붙고, 누가 끝까지 결정 못 내리는지 · 사주쌤의 케미 &amp; 충돌 포인트</div>' +
+            '<button type="button" class="btn btn-gold btn-block" id="btnUnlockPay">990원으로 풀버전 열기</button>' +
+            '<div class="pay-notice" id="payNotice" hidden>시제품이라 결제는 아직 연결되지 않았어요. 아래 체험 버튼으로 먼저 열어볼 수 있어요 👇</div>' +
+            '<button type="button" class="btn btn-ghost btn-block" id="btnUnlockProto">🔓 시제품 체험: 990원 잠금 미리 열어보기</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  } else {
+    body.innerHTML =
+      '<div class="unlock-banner">🔓 <b>시제품 체험 모드</b> — 990원 잠금이 열려 있어요. (실제 결제 없음) <button type="button" class="linkbtn" id="relockBtn">다시 잠그기</button></div>' +
+      '<div class="chat">' + sim.lines.map(ln => msgHTML(list, ln)).join('') + '</div>' +
+      '<div class="extras">' + extrasHTML(list, sim) + '</div>' +
+      '<div class="sim-note">이 대화는 사주를 소재로 한 규칙 기반 가상 역할극이에요. 실제 성향·관계를 단정하지 않아요.</div>';
+  }
+
+  const payBtn = body.querySelector('#btnUnlockPay');
+  if (payBtn) payBtn.addEventListener('click', () => {
+    const pn = body.querySelector('#payNotice');
+    const pb = body.querySelector('#btnUnlockProto');
+    if (pn) pn.hidden = false;
+    if (pb){ pb.classList.remove('pulse'); void pb.offsetWidth; pb.classList.add('pulse'); setTimeout(() => pb.classList.remove('pulse'), 2300); }
+  });
+  const protoBtn = body.querySelector('#btnUnlockProto');
+  if (protoBtn) protoBtn.addEventListener('click', () => {
+    unlocked = true; saveUnlock();
+    renderSim(list, data);
+    toast('시제품 체험 모드로 풀버전을 열었어요 🔓');
+  });
+  const relockBtn = body.querySelector('#relockBtn');
+  if (relockBtn) relockBtn.addEventListener('click', () => {
+    unlocked = false; saveUnlock();
+    renderSim(list, data);
+    toast('풀버전을 다시 잠갔어요 🔒');
+  });
+}
+
+/* ============================================================
+   13. Canvas 카드 이미지 (1080px PNG)
+   ============================================================ */
+const CANVAS_EL = {
+  목:{bg:'#DCEFE2', ink:'#1C6A44'},
+  화:{bg:'#FCE4DD', ink:'#B23A26'},
+  토:{bg:'#F7ECCC', ink:'#86620F'},
+  금:{bg:'#ECEEF3', ink:'#535A6B'},
+  수:{bg:'#DFE7F6', ink:'#26417C'}
+};
+function roundRectPath(ctx, x, y, w, h, r){
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+function fillRoundRect(ctx, x, y, w, h, r, fill){
+  roundRectPath(ctx, x, y, w, h, r); ctx.fillStyle = fill; ctx.fill();
+}
+function strokeRoundRect(ctx, x, y, w, h, r, stroke, lw){
+  roundRectPath(ctx, x, y, w, h, r); ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke();
+}
+function wrapText(ctx, text, maxW){
+  const out = [];
+  let line = '';
+  for (const ch of String(text)){
+    if (ch === '\n'){ out.push(line); line = ''; continue; }
+    const test = line + ch;
+    if (ctx.measureText(test).width > maxW && line){ out.push(line); line = (ch === ' ' ? '' : ch); }
+    else line = test;
+  }
+  if (line) out.push(line);
+  return out.length ? out : [''];
+}
+function fitText(ctx, text, maxW){
+  let t = String(text);
+  if (ctx.measureText(t).width <= maxW) return t;
+  while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
+function dateLabel(){
+  const d = new Date();
+  return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+}
+
+function paintCard(ctx, W, data, list, final){
+  const H = final ? ctx.canvas.height : 2400;
+  const C = {bg:'#FAF3E3', ink:'#241C16', soft:'#7A6853', line:'#E3D2B4', gold:'#B08124', goldDeep:'#8C6216', seal:'#C13E2B', white:'#FFFDF8'};
+  const EMOJI = '"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';
+  const SANS = 'Pretendard,"Noto Sans KR",sans-serif';
+
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  let grad = ctx.createRadialGradient(W * 0.86, 30, 10, W * 0.86, 30, 700);
+  grad.addColorStop(0, 'rgba(226,181,69,0.22)'); grad.addColorStop(1, 'rgba(226,181,69,0)');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+  grad = ctx.createRadialGradient(40, H - 40, 10, 40, H - 40, 520);
+  grad.addColorStop(0, 'rgba(193,62,43,0.10)'); grad.addColorStop(1, 'rgba(193,62,43,0)');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(140,105,60,0.05)'; ctx.lineWidth = 1;
+  for (let y = 0; y < H; y += 8){ ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  if (final){
+    strokeRoundRect(ctx, 28, 28, W - 56, H - 56, 34, 'rgba(184,137,43,0.9)', 3);
+    strokeRoundRect(ctx, 42, 42, W - 84, H - 84, 24, 'rgba(184,137,43,0.35)', 1.5);
+    // 붉은 부적 도장
+    ctx.save();
+    ctx.translate(120, 112); ctx.rotate(-0.09);
+    fillRoundRect(ctx, -38, -38, 76, 76, 12, C.seal);
+    ctx.strokeStyle = 'rgba(250,243,227,0.75)'; ctx.lineWidth = 2;
+    roundRectPath(ctx, -31, -31, 62, 62, 7); ctx.stroke();
+    ctx.fillStyle = '#FAF3E3'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 26px Hahmlet, "Noto Serif KR", serif';
+    ctx.fillText('日', 0, -14); ctx.fillText('柱', 0, 14);
+    ctx.restore();
+  }
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  let y = 112;
+  ctx.fillStyle = C.gold; ctx.font = '800 27px ' + SANS;
+  ctx.fillText('일주단톡방 · 우리 방 사주 역할극', W / 2, y);
+  y += 62;
+
+  ctx.fillStyle = C.ink; ctx.font = '400 60px Jua, ' + SANS;
+  const tl = wrapText(ctx, data.title, W - 250).slice(0, 2);
+  tl.forEach((ln, i) => ctx.fillText(ln, W / 2, y + i * 68));
+  y += tl.length * 68 + 4;
+
+  ctx.fillStyle = C.soft; ctx.font = '600 25px ' + SANS;
+  ctx.fillText(list.length + '명 · ' + dateLabel() + ' · ' + data.sim.scenario.icon + ' ' + data.sim.scenario.name, W / 2, y + 18);
+  y += 62;
+
+  // 구분선
+  ctx.strokeStyle = C.line; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(96, y); ctx.lineTo(W - 96, y); ctx.stroke();
+  ctx.fillStyle = C.gold; ctx.font = '700 24px ' + SANS;
+  ctx.fillText('✦', W / 2, y);
+  y += 46;
+
+  // 멤버
+  ctx.textAlign = 'left';
+  const rowH = 108;
+  list.forEach(m => {
+    const mt = m.meta, ec = CANVAS_EL[mt.el];
+    const cy = y + rowH / 2;
+    ctx.beginPath(); ctx.arc(118, cy, 36, 0, Math.PI * 2); ctx.fillStyle = ec.bg; ctx.fill();
+    ctx.strokeStyle = ec.ink; ctx.lineWidth = 2; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.font = '36px ' + EMOJI; ctx.fillStyle = ec.ink;
+    ctx.fillText(mt.emoji, 118, cy + 2);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = C.ink; ctx.font = '700 34px ' + SANS;
+    ctx.fillText(fitText(ctx, m.dn, 250), 176, cy - 20);
+    ctx.fillStyle = C.soft; ctx.font = '500 22px ' + SANS;
+    ctx.fillText(mt.chars + '(' + mt.hanja + ') · ' + EL_LABEL[mt.el] + ' ' + EL_KO[mt.el] + ' ' + mt.br.animal, 176, cy + 8);
+    ctx.fillStyle = C.goldDeep; ctx.font = '700 27px ' + SANS;
+    ctx.fillText(fitText(ctx, '「' + mt.role + '」', W - 176 - 90), 176, cy + 42);
+    y += rowH;
+  });
+  y += 14;
+
+  // 어워드
+  ctx.fillStyle = C.gold; ctx.font = '800 29px ' + SANS;
+  ctx.fillText('이 방의 웃긴 포인트', 96, y + 16);
+  y += 50;
+  data.awards.slice(0, 6).forEach(a => {
+    ctx.font = '600 27px ' + SANS;
+    const lines = wrapText(ctx, a.text, W - 96 - 150);
+    ctx.font = '30px ' + EMOJI; ctx.fillStyle = C.goldDeep;
+    ctx.fillText(a.icon, 96, y + 16);
+    ctx.fillStyle = C.ink; ctx.font = '600 27px ' + SANS;
+    lines.forEach((ln, i) => ctx.fillText(ln, 150, y + 16 + i * 36));
+    y += lines.length * 36 + 14;
+  });
+  y += 14;
+
+  // 미리보기 채팅
+  ctx.fillStyle = C.gold; ctx.font = '800 29px ' + SANS;
+  ctx.fillText('단톡방 미리보기', 96, y + 16);
+  y += 48;
+  data.preview.forEach(ln => {
+    const m = list[ln.sp], mt = m.meta, ec = CANVAS_EL[mt.el];
+    const bx = 150, bw = W - 150 - 84;
+    ctx.font = '500 26px ' + SANS;
+    const lines = wrapText(ctx, ln.text, bw - 44);
+    const top = y + 20;
+    const bh = lines.length * 36 + 26;
+    ctx.beginPath(); ctx.arc(114, top + 22, 25, 0, Math.PI * 2); ctx.fillStyle = ec.bg; ctx.fill();
+    ctx.strokeStyle = ec.ink; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.font = '25px ' + EMOJI; ctx.fillStyle = ec.ink;
+    ctx.fillText(mt.emoji, 114, top + 24);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = C.soft; ctx.font = '700 21px ' + SANS;
+    ctx.fillText(fitText(ctx, m.dn, 300), bx, y + 6);
+    fillRoundRect(ctx, bx, top, bw, bh, 18, C.white);
+    strokeRoundRect(ctx, bx, top, bw, bh, 18, C.line, 1.5);
+    ctx.fillStyle = C.ink; ctx.font = '500 26px ' + SANS;
+    lines.forEach((l, i) => ctx.fillText(l, bx + 22, top + bh / 2 + (i - (lines.length - 1) / 2) * 36));
+    y = top + bh + 14;
+  });
+
+  // 푸터
+  y += 16;
+  ctx.strokeStyle = C.line; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(96, y); ctx.lineTo(W - 96, y); ctx.stroke();
+  y += 44;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = C.soft; ctx.font = '600 23px ' + SANS;
+  ctx.fillText('재미로 보는 사주 역할극 · 실제 성향이나 관계를 단정하지 않아요', W / 2, y); y += 40;
+  ctx.fillStyle = C.goldDeep; ctx.font = '800 24px ' + SANS;
+  ctx.fillText('정훈님의 AI 오피스 · 일주단톡방 시제품 v0.1', W / 2, y); y += 56;
+  return y;
+}
+function drawRoomCard(canvas, data, list){
+  const W = 1080;
+  const probe = document.createElement('canvas');
+  probe.width = W; probe.height = 2400;
+  const endY = paintCard(probe.getContext('2d'), W, data, list, false);
+  const H = Math.max(1200, Math.ceil(endY));
+  canvas.width = W; canvas.height = H;
+  paintCard(canvas.getContext('2d'), W, data, list, true);
+}
+function saveCardImage(){
+  if (!cardData || currentList.length < 2) return;
+  const canvas = document.createElement('canvas');
+  drawRoomCard(canvas, cardData, currentList);
+  const fire = (href, isBlob) => {
+    const a = document.createElement('a');
+    a.href = href; a.download = '일주단톡방_역할극카드.png'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    if (isBlob) setTimeout(() => URL.revokeObjectURL(href), 6000);
+    toast('카드 이미지를 저장했어요 · 공유 시트에서 저장/전송하세요');
+  };
+  let dataUrl = null;
+  try { dataUrl = canvas.toDataURL('image/png'); } catch(e){ dataUrl = null; }
+  if (dataUrl){ fire(dataUrl, false); return; }
+  if (canvas.toBlob){
+    canvas.toBlob(blob => {
+      if (!blob){ toast('이미지 생성에 실패했어요.'); return; }
+      fire(URL.createObjectURL(blob), true);
+    }, 'image/png');
+  } else toast('이미지 생성에 실패했어요.');
+}
+
+/* ============================================================
+   14. 초대 문구 복사
+   ============================================================ */
+function inviteText(data, list){
+  const lines = list.map(m => '· ' + m.dn + '(' + m.meta.chars + ') — ' + m.meta.role);
+  const title = data ? data.title : roomTitle(list);
+  const aw = data ? data.awards.slice(0, 4).map(a => a.icon + ' ' + a.text) : [];
+  const url = roomUrl(list.map(m => ({name: m.name, birth: m.birth})));
+  return ['🔮 일주단톡방 — ' + title, ''].concat(lines, aw.length ? [''] : [], aw, ['', '👉 아래 링크를 누르면 우리 방이 그대로 열려! 링크 열고 내 생년월일만 추가하면 돼:', url]).join('\n');
+}
+async function copyText(text, ta){
+  // 1) 표준 클립보드 API (HTTPS + 일반 브라우저)
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch(e){}
+  // 2) 폴백: 선택 상자 + execCommand('copy')
+  try {
+    if (ta){
+      ta.focus();
+      if (ta.select) ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+      if (document.execCommand && document.execCommand('copy')) return true;
+    }
+  } catch(e){}
+  return false;
+}
+function showInviteBanner(){
+  const box = $('inviteBanner');
+  if (!box) return;
+  const valid = activeMembers();
+  const first = valid.length ? valid[0].dn : '';
+  if (!valid.length){
+    box.innerHTML = '🔗 초대 링크로 열었어요. 아래 멤버 칸에 이름과 생년월일을 넣어 주세요!';
+  } else if (valid.length === 1){
+    box.innerHTML = '🔗 <b>' + esc(first) + '</b>님이 보낸 초대 링크로 열었어요. 아래 <b>＋ 멤버 추가</b>로 내 생년월일을 넣으면 우리 방이 완성돼요!';
+  } else {
+    box.innerHTML = '🔗 <b>' + esc(first) + '</b>님 외 ' + (valid.length - 1) + '명이 담긴 초대 링크로 열었어요. 내 정보를 추가하거나 고친 뒤 <b>카톡방에 초대 링크 복사</b>로 친구들에게 다시 공유해 보세요!';
+  }
+  box.hidden = false;
+}
+
+/* ============================================================
+   15. 이벤트 · 초기화
+   ============================================================ */
+function addMember(){
+  if (members.length >= MAX_MEMBERS){ toast('멤버는 최대 6명까지 넣을 수 있어요'); return; }
+  members.push({id: ++nextId, name: '', birth: ''});
+  saveMembers();
+  renderMemberRows();
+  refreshResults();
+  const inputs = document.querySelectorAll('.mrow .in-name');
+  if (inputs.length) inputs[inputs.length - 1].focus();
+}
+function removeMember(id){
+  if (members.length <= 1) return;
+  members = members.filter(m => m.id !== id);
+  expanded.delete(id);
+  saveMembers();
+  renderMemberRows();
+  refreshResults();
+}
+function resetSample(){
+  members = SAMPLE.map(m => ({id: ++nextId, name: m.name, birth: m.birth}));
+  expanded.clear();
+  saveMembers();
+  renderMemberRows();
+  refreshResults();
+  toast('샘플 4인 단톡방으로 되돌렸어요');
+}
+
+function showInvite(text){
+  const box = $('inviteBox'), ta = $('inviteText');
+  if (!box || !ta) return null;
+  ta.value = text;
+  box.hidden = false;
+  try { ta.focus(); if (ta.select) ta.select(); if (ta.setSelectionRange) ta.setSelectionRange(0, text.length); } catch(e){}
+  return ta;
+}
+async function handleCopyInvite(){
+  if (!currentList.length) return;
+  const text = inviteText(cardData, currentList);
+  const ta = showInvite(text);
+  const ok = await copyText(text, ta);
+  toast(ok ? '초대 링크를 복사했어요 · 카톡방에 붙여넣어 보세요!' : '초대 링크를 준비했어요 · 아래 상자에서 길게 눌러 복사하세요');
+  const box = $('inviteBox');
+  if (box && box.scrollIntoView) box.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function bindStatic(){
+  $('addMember').addEventListener('click', addMember);
+  $('resetSample').addEventListener('click', resetSample);
+  $('saveCardBtn').addEventListener('click', saveCardImage);
+  $('copyInviteBtn').addEventListener('click', handleCopyInvite);
+  const closeInvite = $('closeInvite');
+  if (closeInvite) closeInvite.addEventListener('click', () => { const b = $('inviteBox'); if (b) b.hidden = true; });
+  document.querySelectorAll('.chip[data-go]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = $(btn.dataset.go);
+      if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
+  });
+}
+
+loadState();
+renderMemberRows();
+refreshResults();
+bindStatic();
+if (invitedViaUrl) showInviteBanner();
+})();
+</script>
+</body>
+</html>
