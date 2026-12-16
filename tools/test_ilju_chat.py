@@ -349,17 +349,31 @@ window.__boot = function(bodyHtml, href, stored){
 };
 
 window.__rowEls = function(){ return __queryAll(window.document._root, '.mrow'); };
+window.__rowState = function(r){
+  var nameIn = r.querySelector('.in-name'), birthIn = r.querySelector('.in-birth');
+  var chip = r.querySelector('.mchip');
+  var segs = r.querySelectorAll('.seg-b').map(function(b){ return {cal: b.attrs['data-cal'], on: b.attrs['aria-pressed'] === 'true'}; });
+  var onSeg = segs.filter(function(s){ return s.on; })[0];
+  var leapWrap = r.querySelector('.leap');
+  var leapBox = r.querySelector('.in-leap');
+  var lab = r.querySelector('.birth-lab');
+  return {
+    name: nameIn ? nameIn.value : null,
+    birth: birthIn ? birthIn.value : null,
+    namePh: nameIn ? (nameIn.attrs['placeholder'] || '') : '',
+    birthMax: birthIn ? (birthIn.attrs['max'] || '') : '',
+    chip: chip ? chip.textContent : '',
+    chipHtml: chip ? chip.innerHTML : '',
+    segs: segs,
+    cal: onSeg ? onSeg.cal : null,
+    leap: leapBox ? !!leapBox.checked : null,
+    leapShown: leapWrap ? !leapWrap.hidden : null,
+    leapText: leapWrap ? leapWrap.textContent : '',
+    lab: lab ? lab.textContent : ''
+  };
+};
 window.__state = function(){
-  var rows = __queryAll(window.document._root, '.mrow').map(function(r){
-    var nameIn = r.querySelector('.in-name'), birthIn = r.querySelector('.in-birth');
-    var chip = r.querySelector('.mchip');
-    return {
-      name: nameIn ? nameIn.value : null,
-      birth: birthIn ? birthIn.value : null,
-      namePh: nameIn ? (nameIn.attrs['placeholder'] || '') : '',
-      chip: chip ? chip.textContent : ''
-    };
-  });
+  var rows = __queryAll(window.document._root, '.mrow').map(window.__rowState);
   var cards = __queryAll(window.document._root, '.icard').map(function(c){ return c.textContent; });
   var room = window.document.getElementById('roomCard');
   var actions = window.document.getElementById('cardActions');
@@ -407,6 +421,23 @@ window.__click = function(sel){
   el._fire('click');
   return true;
 };
+window.__clickSeg = function(rowIndex, cal){
+  var row = __queryAll(window.document._root, '.mrow')[rowIndex];
+  if (!row) throw new Error('no row ' + rowIndex);
+  var btn = row.querySelectorAll('.seg-b').filter(function(b){ return b.attrs['data-cal'] === cal; })[0];
+  if (!btn) throw new Error('no segment ' + cal + ' in row ' + rowIndex);
+  btn._fire('click');
+  return true;
+};
+window.__toggleLeap = function(rowIndex, on){
+  var row = __queryAll(window.document._root, '.mrow')[rowIndex];
+  if (!row) throw new Error('no row ' + rowIndex);
+  var el = row.querySelector('.in-leap');
+  if (!el) throw new Error('no leap input in row ' + rowIndex);
+  el.checked = !!on;
+  el._fire('change');
+  return true;
+};
 """
 
 
@@ -442,6 +473,28 @@ def click(ctx, selector):
     ctx.eval("__click(%s)" % json.dumps(selector))
     flush(ctx)
     return state(ctx)
+
+
+def click_seg(ctx, row, cal):
+    ctx.eval("__clickSeg(%s, %s)" % (row, json.dumps(cal)))
+    flush(ctx)
+    return state(ctx)
+
+
+def toggle_leap(ctx, row, on):
+    ctx.eval("__toggleLeap(%s, %s)" % (row, "true" if on else "false"))
+    flush(ctx)
+    return state(ctx)
+
+
+def load_core(html_path):
+    """페이지의 코어 스크립트(DOM 없음)만 V8 에 올린다."""
+    source = pathlib.Path(html_path).read_text(encoding="utf-8")
+    core = re.findall(r"<script>(.*?)</script>", source, re.S)[0]
+    ctx = MiniRacer()
+    ctx.eval("var window = globalThis;")
+    ctx.eval(core)
+    return ctx
 
 
 class Checks:
@@ -618,6 +671,331 @@ def test_deploy_url(label, html_path, c):
     c.ok("?m=" in st["search"], "생년월일 입력 후 ?m= 생성")
 
 
+# ══════════════════════════════════════════════════════════
+#  음력 ↔ 양력 변환 (한국천문연구원 KASI 음력표 내장)
+# ══════════════════════════════════════════════════════════
+LMIN, LMAX = 1900, 2050
+
+
+def _kinfo(y):
+    """KASI 음력표 그 해의 (윤달번호, 평달 12개 크기, 윤달 크기)."""
+    from korean_lunar_calendar import KoreanLunarCalendar as KLC
+    v = KLC.KOREAN_LUNAR_DATA[y - KLC.KOREAN_LUNAR_BASE_YEAR]
+    lm = (v >> 12) & 0xF
+    months = [30 if (v >> (12 - m)) & 1 else 29 for m in range(1, 13)]
+    leapd = 30 if (v >> 16) & 1 else 29
+    return lm, months, leapd
+
+
+def test_lunar_core(label, html_path, c):
+    ctx = load_core(html_path)
+    out = json.loads(ctx.eval(r"""
+    (function(){
+      const C = window.IljuCore;
+      const s = p => p ? (p.y + '-' + String(p.mo).padStart(2,'0') + '-' + String(p.d).padStart(2,'0')) : null;
+      const meta = m => { const x = C.metaOf(m); return x ? {idx:x.idx, chars:x.chars, conv:x.convLabel, leapNote:x.leapNote,
+        solar:x.solar, lunarText:x.lunarText, year:x.yearGanji.chars, zodiac:x.zodiacLabel} : null; };
+      return JSON.stringify({
+        ex: s(C.lunarToSolar(1993,1,29,false)),
+        leap1993: s(C.lunarToSolar(1993,3,1,true)),
+        leap2012: s(C.lunarToSolar(2012,3,1,true)),
+        leap2017: s(C.lunarToSolar(2017,5,1,true)),
+        newYear1988: s(C.lunarToSolar(1988,1,1,false)),
+        newYear1997: s(C.lunarToSolar(1997,1,1,false)),
+        newYear2024: s(C.lunarToSolar(2024,1,1,false)),
+        base1900: s(C.lunarToSolar(1900,1,1,false)),
+        bad: [C.lunarToSolar(1993,1,30,false), C.lunarToSolar(1994,5,1,true), C.lunarToSolar(1899,1,1,false),
+              C.lunarToSolar(2051,1,1,false), C.lunarToSolar(1993,13,1,false), C.lunarToSolar(1993,0,1,false)],
+        back: C.solarToLunar(1993,2,20),
+        backLeap: C.solarToLunar(2012,4,21),
+        backBad: C.solarToLunar(1899,1,1),
+        ymdOk: (function(){ let ok = true;
+          for (let y = 1900; y <= 2100; y += 7) for (let mo = 1; mo <= 12; mo++){
+            const p = C.ymdFromJDN(C.jdnFromYMD(y, mo, 15));
+            if (p.y !== y || p.mo !== mo || p.d !== 15) ok = false;
+          } return ok; })(),
+        metaLunar: meta({name:'정훈', birth:'1993-01-29', cal:'l'}),
+        metaSolar: meta({name:'정훈', birth:'1993-02-20'}),
+        metaLeap: meta({name:'친구', birth:'2012-03-01', cal:'l', leap:true}),
+        metaBad: C.metaOf({name:'x', birth:'1993-01-30', cal:'l'}),
+        issues: [C.lunarIssue('1993-01-30', false), C.lunarIssue('1994-05-01', true),
+                 C.lunarIssue('1899-01-01', false), C.lunarIssue('1993-03-01', false), C.lunarIssue('', false)]
+      });
+    })()
+    """))
+    c.eq(out["ex"], "1993-02-20", "음력 1993-01-29 → 양력 1993-02-20")
+    c.eq(out["leap1993"], "1993-04-22", "음력 1993-윤3-01 → 양력 1993-04-22")
+    c.eq(out["leap2012"], "2012-04-21", "음력 2012-윤3-01 → 양력 2012-04-21 (한국 기준)")
+    c.eq(out["leap2017"], "2017-06-24", "음력 2017-윤5-01 → 양력 2017-06-24 (한국 기준)")
+    c.eq(out["newYear1988"], "1988-02-18", "음력 1988-01-01 → 양력 1988-02-18")
+    c.eq(out["newYear1997"], "1997-02-08", "음력 1997-01-01 → 양력 1997-02-08")
+    c.eq(out["newYear2024"], "2024-02-10", "음력 2024-01-01 → 양력 2024-02-10")
+    c.eq(out["base1900"], "1900-01-31", "음력 1900-01-01 → 양력 1900-01-31 (기산점)")
+    c.ok(all(v is None for v in out["bad"]), f"없는 음력 날짜는 null: {out['bad']}")
+    c.eq(out["back"], {"y": 1993, "mo": 1, "d": 29, "leap": False}, "양력 1993-02-20 → 음력 1993-01-29")
+    c.eq(out["backLeap"], {"y": 2012, "mo": 3, "d": 1, "leap": True}, "양력 2012-04-21 → 음력 2012-윤3-01")
+    c.eq(out["backBad"], None, "음력표 범위 밖 양력은 null")
+    c.eq(out["ymdOk"], True, "JDN ↔ 양력 왕복 변환")
+    ml = out["metaLunar"]
+    c.ok(ml is not None, "음력 멤버도 일주 계산")
+    if ml:
+        c.eq(ml["idx"], 8, "음력 1993-01-29 일주 index = 임신(8)")
+        c.eq(ml["chars"], "임신", "음력 1993-01-29 일주 = 임신")
+        c.eq(ml["year"], "계유", "음력 1993-01-29 년주 = 계유")
+        c.eq(ml["conv"], "음력 1993-01-29 → 양력 1993-02-20", "변환 표시 문구")
+        c.eq(ml["leapNote"], "윤3월", "1993년은 윤3월 안내")
+        c.eq(ml["solar"], "1993-02-20", "meta.solar")
+        c.eq(ml["lunarText"], "1993-01-29", "meta.lunarText")
+        c.ok("닭띠(계유년)" in ml["zodiac"], f"음력 입력도 띠 표시: {ml['zodiac']}")
+    c.eq(out["metaSolar"]["idx"], 8, "양력과 음력 입력이 같은 일주")
+    c.eq(out["metaSolar"]["conv"], "", "양력 입력엔 변환 문구 없음(군더더기 금지)")
+    c.eq(out["metaSolar"]["lunarText"], "1993-01-29", "양력 입력도 음력 상당일 계산")
+    mp = out["metaLeap"]
+    c.eq(mp["lunarText"] if mp else None, "2012-윤3-01", "윤달 표기 2012-윤3-01")
+    c.eq(mp["solar"] if mp else None, "2012-04-21", "윤달 입력 양력 변환")
+    c.eq(mp["conv"] if mp else None, "음력 2012-윤3-01 → 양력 2012-04-21", "윤달 변환 문구")
+    c.eq(out["metaBad"], None, "없는 음력 날짜 멤버는 meta null")
+    c.ok("없는 날짜" in out["issues"][0] and "29일까지" in out["issues"][0], f"없는 날 안내: {out['issues'][0]}")
+    c.ok("윤달이 없어요" in out["issues"][1], f"윤달 없는 해 안내: {out['issues'][1]}")
+    c.ok("1900~2050" in out["issues"][2], f"범위 안내: {out['issues'][2]}")
+    c.eq(out["issues"][3], "", "정상 음력 날짜엔 안내 없음")
+    c.ok("골라" in out["issues"][4], f"빈 값 안내: {out['issues'][4]}")
+
+    # 내장 표 = 생성기 표
+    try:
+        import gen_lunar_data
+        c.eq(gen_lunar_data.current_html_array(), gen_lunar_data.build(), "내장 LUNAR_INFO = 생성기 표(1900~2050)")
+    except Exception as e:
+        c.ok(False, f"음력표 생성기 대조 실패 {type(e).__name__}: {e}")
+
+
+def test_lunar_full(label, html_path, c):
+    """음력 1900~2050 모든 날짜(55k)를 KASI 표와 하루씩 대조하고, 중국 달력과의 차이도 확인."""
+    import datetime
+    from korean_lunar_calendar import KoreanLunarCalendar as KLC
+    ctx = load_core(html_path)
+    blob = ctx.eval(r"""
+    (function(){
+      const C = window.IljuCore;
+      const p2 = n => (n < 10 ? '0' + n : '' + n);
+      let out = '';
+      for (let y = 1900; y <= 2050; y++){
+        const lm = C.lunarLeapMonth(y);
+        for (let mo = 1; mo <= 12; mo++){
+          const n = C.lunarMonthDays(y, mo);
+          for (let d = 1; d <= n; d++){
+            const s = C.lunarToSolar(y, mo, d, false);
+            out += s ? ('' + s.y + p2(s.mo) + p2(s.d)) : '00000000';
+          }
+          if (lm === mo){
+            const ln = C.lunarLeapMonthDays(y);
+            for (let d = 1; d <= ln; d++){
+              const s = C.lunarToSolar(y, mo, d, true);
+              out += s ? ('' + s.y + p2(s.mo) + p2(s.d)) : '00000000';
+            }
+          }
+        }
+      }
+      return out;
+    })()
+    """)
+    kctx = KLC()
+    one = datetime.timedelta(days=1)
+    total = out_of_range = checked = mismatches = 0
+    mism = []
+    prev = None
+    idx = 0
+    for y in range(LMIN, LMAX + 1):
+        lm, months, leapd = _kinfo(y)
+        for mo in range(1, 13):
+            groups = [(False, months[mo - 1])] + ([(True, leapd)] if lm == mo else [])
+            for leap, days in groups:
+                start = None
+                if kctx.setLunarDate(y, mo, 1, leap):
+                    start = datetime.date(*map(int, kctx.SolarIsoFormat().split("-")))
+                for d in range(1, days + 1):
+                    total += 1
+                    got = blob[idx:idx + 8]
+                    idx += 8
+                    if start is not None:
+                        checked += 1
+                        want = (start + datetime.timedelta(days=d - 1)).strftime("%Y%m%d")
+                        if got != want:
+                            mismatches += 1
+                            if len(mism) < 6:
+                                mism.append((y, mo, d, leap, got, want))
+                    else:
+                        out_of_range += 1
+                        if prev is not None and got != (prev + one).strftime("%Y%m%d"):
+                            mismatches += 1
+                            if len(mism) < 6:
+                                mism.append((y, mo, d, leap, got, (prev + one).strftime("%Y%m%d")))
+                    if got != "00000000":
+                        prev = datetime.date(int(got[:4]), int(got[4:6]), int(got[6:8]))
+    c.eq(idx, len(blob), "음력 날짜 수와 결과 길이 일치")
+    c.ok(total > 55000, f"음력 날짜 개수 {total}")
+    c.eq(mismatches, 0, f"음력→양력 전수 대조(KASI) 불일치 0 — {checked}일 확인, 범위 밖 {out_of_range}일 {mism[:3]}")
+
+    # 중국(lunar-python) 달력과의 차이 — 한국·중국 표준시 차이로 생기는 알려진 차이
+    try:
+        from lunar_python import Lunar
+    except Exception as e:
+        print(f"  (skip lunar-python 대조: {type(e).__name__}: {e})")
+        return
+    diff_years = set()
+    one_day = 0
+    big = []
+    for y in range(LMIN, LMAX + 1):
+        lm, months, leapd = _kinfo(y)
+        for mo in range(1, 13):
+            for leap in ([False, True] if lm == mo else [False]):
+                if not kctx.setLunarDate(y, mo, 1, leap):
+                    continue
+                ks = kctx.SolarIsoFormat()
+                try:
+                    lp = Lunar.fromYmd(y, -mo if leap else mo, 1).getSolar().toYmd()
+                except Exception:
+                    continue
+                if ks != lp:
+                    diff_years.add(y)
+                    dd = (datetime.date(*map(int, ks.split("-"))) - datetime.date(*map(int, lp.split("-")))).days
+                    if dd == 1:
+                        one_day += 1
+                    else:
+                        big.append((y, mo, leap, ks, lp, dd))
+    print(f"  중국 달력과 다른 해 {len(diff_years)}개 · 하루 밀린 달 {one_day}개 · 윤달 자리가 다른 해 {sorted({b[0] for b in big})}")
+    c.eq(sorted(b[0] for b in big), [2012, 2017], "윤달 자리가 중국과 다른 해는 2012·2017년")
+    c.eq(len(diff_years), 57, f"중국 달력과 초하루가 다른 해 57개 (찾음 {len(diff_years)}) ")
+    c.ok(2012 in diff_years and 2017 in diff_years and 1988 in diff_years and 1997 in diff_years,
+         "한국 기준으로 바로잡아야 하는 해(1988·1997·2012·2017) 포함")
+
+
+def test_lunar_flow(label, html_path, is_deploy, c):
+    ctx = load_page(html_path)
+    st = state(ctx)
+    c.eq(st["rows"][0]["cal"], "s", "기본은 양력 세그먼트")
+    c.eq(st["rows"][0]["leapShown"], False, "양력일 땐 윤달 토글 숨김")
+    c.ok("(양력)" in st["rows"][0]["lab"], f"라벨 양력: {st['rows'][0]['lab']}")
+
+    # 음력으로 전환 (날짜 없음)
+    st = click_seg(ctx, 0, "l")
+    c.eq(st["rows"][0]["cal"], "l", "음력 세그먼트 선택 상태")
+    c.ok("(음력)" in st["rows"][0]["lab"], f"라벨 음력: {st['rows'][0]['lab']}")
+    c.ok("음력 생일을 넣으면" in st["rows"][0]["chip"], f"음력 빈 칸 안내: {st['rows'][0]['chip']}")
+    c.eq(st["rows"][0]["birthMax"], "2050-12-29", "음력은 2050년까지")
+
+    # 음력 1993-01-29 = 정훈님 양력 생일
+    st = type_text(ctx, 0, "name", "정훈")
+    st = type_text(ctx, 0, "birth", "1993-01-29")
+    chip = st["rows"][0]["chip"]
+    c.ok("음력 1993-01-29 → 양력 1993-02-20" in chip, f"칩에 변환된 양력 날짜: {chip}")
+    c.ok("임신(壬申)" in chip, "칩에 임신 일주")
+    c.ok("닭띠(계유년)" in chip and "원숭이(임신일주)" in chip, f"칩에 띠·일주 구분: {chip}")
+    c.ok("윤3월" in chip, f"1993년 윤3월 안내: {chip}")
+    c.eq(st["rows"][0]["leapShown"], False, "음력 1월엔 윤달 체크 숨김(윤달은 3월)")
+    c.eq(st["cardCount"], 1, "음력 입력으로 일주 카드 생성")
+    c.ok("음력 1993-01-29 → 양력 1993-02-20" in st["cards"][0], f"카드에 변환 표시: {st['cards'][0][:160]}")
+    c.ok("일주(태어난 날) 동물" in st["cards"][0], "음력 입력도 일주 카드 동물 표시")
+    stored = json.loads(st["store"].get("ilju.members.v1", "[]"))
+    c.eq(stored[0].get("cal"), "l", "저장값에 음력 구분")
+    c.eq(stored[0].get("birth"), "1993-01-29", "저장값은 음력 날짜 그대로")
+
+    # 윤달 — 1993-03-01 → 윤달 토글 등장, 켜면 윤3월로 계산
+    st = type_text(ctx, 0, "birth", "1993-03-01")
+    c.eq(st["rows"][0]["leapShown"], True, "1993년 3월엔 윤달 토글 표시")
+    c.ok("윤3월" in st["rows"][0]["leapText"], f"윤달 라벨: {st['rows'][0]['leapText']}")
+    solar_before = st["rows"][0]["chip"]
+    st = toggle_leap(ctx, 0, True)
+    chip = st["rows"][0]["chip"]
+    c.eq(st["rows"][0]["leap"], True, "윤달 체크 상태")
+    c.ok("음력 1993-윤3-01 → 양력 1993-04-22" in chip, f"윤달 변환 표시: {chip}")
+    c.ok(solar_before != chip, "윤달 켜면 결과가 달라짐")
+    c.eq(st["cards"][0].count("계유") > 0, True, f"윤달도 일주 카드 생성(양력 1993-04-22 = 계유): {st['cards'][0][:80]}")
+    stored = json.loads(st["store"].get("ilju.members.v1", "[]"))
+    c.eq(stored[0].get("leap"), True, "저장값에 윤달 표시")
+
+    # 윤달이 없는 해 안내
+    st = type_text(ctx, 0, "birth", "1994-05-10")
+    c.eq(st["rows"][0]["leapShown"], False, "윤달 없는 해엔 토글 없음")
+    c.eq(st["rows"][0]["leap"], False, "달을 바꾸면 윤달 체크는 풀림")
+    c.ok("윤달 없는 해" in st["rows"][0]["chip"], f"윤달 없는 해 안내: {st['rows'][0]['chip']}")
+    c.ok("음력 1994-05-10 → 양력" in st["rows"][0]["chip"], "1994년 음력 변환")
+
+    # 없는 음력 날짜
+    st = type_text(ctx, 0, "birth", "1993-01-30")
+    chip = st["rows"][0]["chip"]
+    c.ok("없는 날짜" in chip and "29일까지" in chip, f"없는 음력 30일 안내: {chip}")
+    c.eq(st["cardCount"], 0, "없는 음력 날짜는 카드 없음")
+    c.eq(st["rows"][0]["leapShown"], False, "없는 날짜엔 윤달 토글 숨김")
+
+    # 양력으로 되돌리면 같은 '날' 유지 (음력 1993-윤3-01 → 양력 1993-04-22)
+    st = type_text(ctx, 0, "birth", "1993-03-01")
+    st = toggle_leap(ctx, 0, True)
+    st = click_seg(ctx, 0, "s")
+    c.eq(st["rows"][0]["cal"], "s", "양력 세그먼트로 복귀")
+    c.eq(st["rows"][0]["birth"], "1993-04-22", f"음력 윤3-01 → 양력 1993-04-22 (got {st['rows'][0]['birth']})")
+    c.eq(st["rows"][0]["leap"], False, "양력에선 윤달 해제")
+    c.ok("음력 →" not in st["rows"][0]["chip"], "양력이 되면 변환 문구 사라짐")
+
+    # 양력 1993-02-20 → 음력으로 바꾸면 1993-01-29
+    st = type_text(ctx, 0, "birth", "1993-02-20")
+    st = click_seg(ctx, 0, "l")
+    c.eq(st["rows"][0]["birth"], "1993-01-29", f"양력 1993-02-20 → 음력 1993-01-29 (got {st['rows'][0]['birth']})")
+    c.ok("음력 1993-01-29 → 양력 1993-02-20" in st["rows"][0]["chip"], "전환 후에도 같은 양력 날짜")
+
+    # 둘째 멤버: 음력 2024-01-01 (설날)
+    st = type_text(ctx, 1, "name", "친구")
+    st = click_seg(ctx, 1, "l")
+    st = type_text(ctx, 1, "birth", "2024-01-01")
+    c.ok("음력 2024-01-01 → 양력 2024-02-10" in st["rows"][1]["chip"], f"2024 설날: {st['rows'][1]['chip']}")
+    c.eq(st["cardCount"], 2, "음력·양력 섞여도 카드 2장")
+    c.ok("🐲" in st["roomHtml"] or "용띠" in st["roomHtml"], "역할극 카드에 음력 멤버 반영")
+    c.ok("음력 2024-01-01 → 양력 2024-02-10" in st["roomHtml"], "역할극 카드에 변환 표시")
+    c.eq(st["chatCards"], 1, "음력·양력 섞여도 역할극 카드 생성")
+
+
+def test_lunar_url(label, html_path, c):
+    """?m= 3원소 포맷 — [이름, 음력, "L"|"LY"]."""
+    payload = [["정훈", "1993-01-29", "L"], ["친구", "2012-03-01", "LY"]]
+    encoded = _encode_room(payload)
+    href = "https://eidkim9217-hash.github.io/ilju-chat/?m=" + encoded
+    ctx = load_page(html_path, href=href)
+    st = state(ctx)
+    c.eq(st["rowCount"], 2, "음력 초대 링크 → 2명")
+    c.eq(st["rows"][0]["cal"], "l", "[이름,음력,\"L\"] → 음력 복원")
+    c.eq(st["rows"][0]["birth"], "1993-01-29", "음력 날짜 그대로 복원")
+    c.eq(st["rows"][1]["cal"], "l", "두 번째도 음력")
+    c.eq(st["rows"][1]["leap"], True, "[\"LY\"] → 윤달 복원")
+    c.eq(st["bannerHidden"], False, "음력 초대 링크 배너")
+    c.ok("음력 1993-01-29 → 양력 1993-02-20" in st["rows"][0]["chip"], "초대 링크에서도 변환 표시")
+    # 2원소(예전 링크)는 그대로 양력
+    old = load_page(html_path, href="https://eidkim9217-hash.github.io/ilju-chat/?m=" + _encode_room([["정훈", "1993-02-20"]]))
+    st_old = state(old)
+    c.eq(st_old["rows"][0]["cal"], "s", "예전 2원소 링크는 양력으로 복원")
+    c.eq(st_old["rows"][0]["birth"], "1993-02-20", "예전 링크 날짜 유지")
+
+    # 내 URL 내보내기: 음력 멤버는 3원소로
+    import base64
+    ctx = load_page(html_path)
+    st = type_text(ctx, 0, "birth", "1993-01-29")
+    st = click_seg(ctx, 0, "l")
+    st = type_text(ctx, 0, "birth", "1993-03-01")
+    st = toggle_leap(ctx, 0, True)
+    c.ok("?m=" in st["search"], "음력 입력 후 ?m= 생성")
+    raw = st["search"].split("?m=")[-1].replace(" ", "+").replace("-", "+").replace("_", "/")
+    raw += "=" * (-len(raw) % 4)
+    payload = json.loads(base64.b64decode(raw).decode("utf-8"))
+    c.eq(payload[0][2], "LY", f"URL에 윤달 3원소 저장: {payload}")
+    # 양력 멤버는 2원소 그대로
+    ctx2 = load_page(html_path)
+    st2 = type_text(ctx2, 0, "birth", "1993-02-20")
+    raw2 = st2["search"].split("?m=")[-1].replace(" ", "+").replace("-", "+").replace("_", "/")
+    raw2 += "=" * (-len(raw2) % 4)
+    payload2 = json.loads(base64.b64decode(raw2).decode("utf-8"))
+    c.eq(payload2, [["", "1993-02-20"]], f"양력은 예전 2원소 형식 유지: {payload2}")
+
+
+# ── 초대 링크 인코딩(테스트용) ──
 def _encode_room(pairs):
     import base64
     raw = json.dumps(pairs, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
@@ -638,16 +1016,19 @@ def main():
             total_fails += 1
             continue
         c = Checks(label)
-        for fn in ("test_static", "test_core"):
+        for fn in ("test_static", "test_core", "test_lunar_core"):
             try:
                 if fn == "test_static":
                     test_static(label, path, c)
-                else:
+                elif fn == "test_core":
                     test_core(label, path, c)
+                else:
+                    test_lunar_core(label, path, c)
             except Exception as e:
                 c.ok(False, f"{fn} raised {type(e).__name__}: {e}")
         for fn, call in (
             ("flow", lambda: test_flow(label, path, is_deploy, c)),
+            ("lunar_flow", lambda: test_lunar_flow(label, path, is_deploy, c)),
         ):
             try:
                 call()
@@ -656,12 +1037,17 @@ def main():
                 traceback.print_exc()
                 c.ok(False, f"{fn} raised {type(e).__name__}: {e}")
         if is_deploy:
-            try:
-                test_deploy_url(label, path, c)
-            except Exception as e:
-                import traceback
-                traceback.print_exc()
-                c.ok(False, f"deploy_url raised {type(e).__name__}: {e}")
+            for fn, call in (
+                ("deploy_url", lambda: test_deploy_url(label, path, c)),
+                ("lunar_url", lambda: test_lunar_url(label, path, c)),
+                ("lunar_full", lambda: test_lunar_full(label, path, c)),
+            ):
+                try:
+                    call()
+                except Exception as e:
+                    import traceback
+                    traceback.print_exc()
+                    c.ok(False, f"{fn} raised {type(e).__name__}: {e}")
         print(f"  passed={c.passes} failed={len(c.fails)}")
         total_fails += len(c.fails)
     print("ALL PASS" if total_fails == 0 else f"{total_fails} FAILURES")
