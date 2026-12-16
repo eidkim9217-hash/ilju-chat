@@ -244,7 +244,7 @@
   .paid-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap}
   .paid-badge{font-size:10px; letter-spacing:.2em; color:var(--muted); border:0; padding:0}
   .locked-wrap{position:relative; margin-top:22px; overflow:hidden}
-  .locked-wrap.locked{max-height:320px; border-top:0; border-bottom:1px solid var(--rule)}
+  .locked-wrap.locked{max-height:300px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
   .locked-wrap.open{border:0; overflow:visible}
   .paid-body{min-width:0}
   .blurred{filter:blur(5px) saturate(.5); opacity:.42; user-select:none; -webkit-user-select:none; pointer-events:none}
@@ -2007,11 +2007,15 @@ function t1PaidHTML(rep){
 }
 
 function paidWrapHTML(inner, unlocked, btnId, btnText, teaser, value, linkId){
+  /* 제목은 잠금 위에 그대로 두고, 본문만 가린다 */
+  var cut = inner.indexOf('<div class="paid-section"');
+  var head = cut > 0 ? inner.slice(0, cut) : '';
+  var rest = cut > 0 ? inner.slice(cut) : inner;
   if (unlocked){
-    return '<div class="unlock-banner">풀이가 열렸습니다 — 시제품 기간에는 결제 없이 열립니다</div>' +
-      '<div class="locked-wrap open"><div class="paid-body">' + inner + '</div></div>';
+    return head + '<div class="unlock-banner">풀이가 열렸습니다 — 시제품 기간에는 결제 없이 열립니다</div>' +
+      '<div class="locked-wrap open"><div class="paid-body">' + rest + '</div></div>';
   }
-  return '<div class="locked-wrap locked"><div class="paid-body blurred" aria-hidden="true">' + inner + '</div>' +
+  return head + '<div class="locked-wrap locked"><div class="paid-body blurred" aria-hidden="true">' + rest + '</div>' +
     '<div class="lock-overlay"><div class="lock-icon" aria-hidden="true">緘</div>' +
     '<div class="lock-title">여기서부터는 전체 풀이입니다</div>' +
     '<div class="lock-teaser">' + teaser + '</div>' +
